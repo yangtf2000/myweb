@@ -1,148 +1,99 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>生成式人工智能原理 · 目录与导读</title><style>
 :root{--bg:#0b0f14;--panel:#111820;--card:#16202b;--text:#dce6f0;--muted:#9fb3c8;--c1:#4fc3f7;--c2:#4dd0c1;--c3:#b39ddb;--line:#233244;--soft:#1a2836}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--c1);z-index:99}
 .wrap{max-width:780px;margin:0 auto;padding:0 24px 90px}
-header{padding:60px 0 34px;border-bottom:1px solid var(--line)}
+header{padding:56px 0 30px;border-bottom:1px solid var(--line)}
 header .kicker{color:var(--c2);font-size:13px;letter-spacing:.1em;margin:0 0 12px}
-header h1{font-size:32px;font-weight:700;color:#f0f6fc;margin:0 0 10px;letter-spacing:.02em}
+header h1{font-size:32px;font-weight:700;color:#f0f6fc;margin:0 0 10px}
 header .sub{color:var(--muted);font-size:15px;margin:0}
-.topnav{display:flex;gap:18px;flex-wrap:wrap;margin:22px 0 0;font-size:14px}
+.topnav{display:flex;gap:18px;flex-wrap:wrap;margin:20px 0 0;font-size:14px}
 .topnav a{color:var(--c1);text-decoration:none;border-bottom:1px dotted var(--c1)}
-.lead{background:var(--panel);border-left:3px solid var(--c3);padding:16px 20px;margin:30px 0;border-radius:4px;color:#cfe0ee;font-size:15px}
-.resbox{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:28px 0 46px}
-.resbox h2{font-size:17px;color:var(--c1);margin:0 0 6px;font-weight:600}
-.resbox .note{color:var(--muted);font-size:14px;margin:0 0 16px;line-height:1.7}
-.resbox h3{font-size:14px;color:var(--c2);margin:16px 0 8px;font-weight:600}
-.resbox ul{list-style:none;margin:0;padding:0}
-.resbox li{border-top:1px solid var(--soft);padding:10px 0;font-size:14px;line-height:1.65}
-.resbox li:first-child{border-top:none}
-.resbox a{color:var(--c1);text-decoration:none}
-.resbox .why{color:var(--muted);font-size:13px;display:block;margin-top:2px}
-.resbox .badge{display:inline-block;background:var(--soft);color:var(--c2);font-size:12px;padding:1px 7px;border-radius:3px;margin-left:8px}
-section{margin:0 0 64px}
-section>h2{font-size:25px;color:#f0f6fc;margin:0 0 4px;font-weight:700}
+.lead{background:var(--panel);border-left:3px solid var(--c3);padding:16px 20px;margin:28px 0;border-radius:4px;color:#cfe0ee;font-size:15px}
+section{margin:0 0 60px}section>h2{font-size:25px;color:#f0f6fc;margin:0 0 4px;font-weight:700}
 section>h2 .num{color:var(--c1);font-size:18px;margin-right:12px}
 section .rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:14px 0 30px}
-.sec{margin:0 0 44px}
-.sec>h3{font-size:20px;color:#eaf4ff;margin:0 0 4px;font-weight:600}
+
+/* 章概述：整章脉络，没时间只读这里 */
+.chapter-nav{background:linear-gradient(135deg,#132a2c,#141d28);border:1px solid #1d4b48;border-left:4px solid var(--c2);border-radius:8px;padding:20px 24px;margin:26px 0 40px}
+.chapter-nav .cn-lbl{font-size:12px;color:var(--c2);letter-spacing:.08em;display:block;margin-bottom:14px}
+.chapter-nav .cn-row{margin:0 0 14px;color:#d5e8e4;font-size:15px;line-height:1.8}
+.chapter-nav .cn-row b{color:var(--c2)}
+.chapter-nav .cn-map{border-top:1px solid #214b47;padding-top:12px;margin-top:4px}
+.chapter-nav .cn-map .mt{font-size:12px;color:#7fd8c6;margin-bottom:8px}
+.chapter-nav .cn-map ol{margin:0;padding-left:20px;color:#bcd4cf;font-size:14px;line-height:1.8}
+.chapter-nav .cn-map li{margin-bottom:2px}
+.chapter-nav .cn-take{color:#e0f3ee;font-size:14px;margin:12px 0 0;border-top:1px solid #214b47;padding-top:12px}
+
+.sec{margin:0 0 50px;scroll-margin-top:16px}
+.sec>h3{font-size:21px;color:#eaf4ff;margin:0 0 16px;font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .sec>h3 .sn{color:var(--c1);font-size:14px;margin-right:10px}
-.sec .base{display:inline-block;font-size:12px;color:var(--c3);border:1px solid var(--c3);border-radius:3px;padding:1px 8px;margin:4px 0 14px}
-.answer{background:#12252c;border-left:3px solid var(--c2);border-radius:4px;padding:14px 18px;margin:0 0 18px;color:#dff2ec}
-.answer .lbl{font-size:12px;color:var(--c2);display:block;margin-bottom:5px;letter-spacing:.06em}
-.hook{color:#cfe0ee;margin:0 0 16px}
-.steps{margin:0 0 18px;padding-left:0;list-style:none;counter-reset:st}
-.steps li{counter-increment:st;position:relative;padding:0 0 10px 34px;color:#cfe0ee;line-height:1.72}
-.steps li::before{content:counter(st);position:absolute;left:0;top:2px;width:22px;height:22px;background:var(--soft);color:var(--c1);border-radius:50%;text-align:center;line-height:22px;font-size:12px}
-.terms{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0 0 18px}
-.terms .lbl{font-size:12px;color:var(--c3);margin-bottom:8px}
-.terms dl{margin:0}
-.terms dt{display:inline;color:var(--c1);background:#1a3a4a;padding:0 4px;border-radius:2px;font-weight:600}
-.terms dd{display:inline;margin:0 0 6px;color:#cfe0ee}
-.terms dd::after{content:"";display:block}
-.figure{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 14px 10px;margin:0 0 18px}
+
+/* 第一层：通俗讲透——主体，字号最大 */
+.layer{position:relative;border-radius:8px;padding:18px 22px;margin:0 0 16px}
+.layer .lb{font-size:12px;letter-spacing:.06em;display:inline-block;padding:2px 10px;border-radius:3px;margin-bottom:14px;font-weight:600}
+.l-plain{background:#13202b;border:1px solid #1d3a4a;border-left:4px solid var(--c1)}
+.l-plain .lb{background:#15384a;color:#7fd4f5}
+.l-plain p{margin:0 0 15px;color:#dbeaf5;font-size:16.5px;line-height:1.9}
+.l-plain p:last-child{margin-bottom:0}
+.l-plain p:first-of-type::first-letter{}
+
+/* 第二层：专业延伸——收敛，小字，灰调 */
+.l-pro{background:#121722;border:1px solid #262436;border-left:4px solid var(--c3);padding:15px 20px}
+.l-pro .lb{background:#2e2742;color:#c9b8f0}
+.l-pro p{margin:0 0 11px;color:#bcc8da;font-size:14.5px;line-height:1.75}
+.l-pro p:last-child{margin-bottom:0}
+.l-pro b{color:#cbb8ef;font-weight:600}
+
+/* 第三层：接着看——紧凑 */
+.l-next{background:transparent;border:1px solid var(--line);border-radius:8px;padding:13px 18px}
+.l-next .lb{background:#163b38;color:#7fd8c6;margin-bottom:10px}
+.l-next ul{list-style:none;margin:0;padding:0}
+.l-next li{padding:6px 0;border-top:1px solid var(--soft);font-size:13.5px;line-height:1.6;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.l-next li:first-child{border-top:none}
+.l-next a{color:var(--c1);text-decoration:none;font-weight:600}
+.l-next .meta{color:var(--muted);font-size:12px}
+.l-next .why{color:#9db4c6;font-size:12.5px;flex-basis:100%}
+
+.figure{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 14px 10px;margin:16px 0 4px}
 .figure svg{display:block;width:100%;height:auto}
-.figure .cap{color:var(--muted);font-size:13px;line-height:1.65;margin-top:10px;border-top:1px solid var(--soft);padding-top:9px}
+.figure .cap{color:var(--muted);font-size:13px;line-height:1.6;margin-top:9px;border-top:1px solid var(--soft);padding-top:8px}
 .figure .cap b{color:var(--c2)}
-.pit{background:#1a1620;border-left:3px solid var(--c3);border-radius:4px;padding:12px 18px;margin:0 0 18px;color:#d8cfe8;font-size:15px}
-.pit .lbl{font-size:12px;color:var(--c3);display:block;margin-bottom:4px}
-.vids{margin:0 0 18px}
-.vids .lbl{font-size:12px;color:var(--c2);margin-bottom:8px}
-.vcard{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c1);border-radius:5px;padding:12px 16px;margin:0 0 9px;font-size:14px;line-height:1.6}
-.vcard a{color:var(--c1);text-decoration:none;font-weight:600;font-size:15px}
-.vcard .meta{color:var(--muted);font-size:12px;margin:3px 0 6px}
-.vcard .why{color:#cfe0ee}
-.vcard .why b{color:var(--c2);font-weight:600}
-.selfcheck{background:#12252c;border:1px solid var(--soft);border-radius:5px;padding:12px 18px;color:#cfe0ee;font-size:14px}
-.selfcheck .lbl{font-size:12px;color:var(--c2);display:block;margin-bottom:4px}
-.realimg{background:#eef3f7;border:1px solid #cfdae4;border-radius:6px;padding:16px 16px 12px;margin:0 0 18px}
+.realimg{background:#eef3f7;border:1px solid #cfdae4;border-radius:6px;padding:16px 16px 12px;margin:16px 0 4px}
 .realimg img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#fff;border-radius:4px}
-.realimg .cap{color:#33475b;font-size:13px;line-height:1.65;margin-top:12px;border-top:1px solid #cfdae4;padding-top:9px}
+.realimg .cap{color:#33475b;font-size:13px;line-height:1.6;margin-top:10px;border-top:1px solid #cfdae4;padding-top:8px}
 .realimg .cap b{color:#185fa5}
 .realimg .src{color:#6b7f92;font-size:11.5px;display:block;margin-top:3px}
-.imgs{color:var(--muted);font-size:12.5px;line-height:1.6;margin:10px 0 0;border-top:1px dashed var(--soft);padding-top:8px}
-.imgs b{color:var(--c3)}
-.pager{display:flex;justify-content:space-between;gap:12px;margin:50px 0 0;border-top:1px solid var(--line);padding-top:22px;font-size:14px}
-.pager a{color:var(--c1);text-decoration:none}
-.pager .dis{color:#4a5a68}
-footer{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;color:var(--muted);font-size:13px;text-align:center;line-height:1.8}
+
+/* 章末资源：紧凑 */
+.resbox{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:34px 0 0}
+.resbox h2{font-size:16px;color:var(--c1);margin:0 0 6px;font-weight:600}
+.resbox .note{color:var(--muted);font-size:13.5px;margin:0 0 12px;line-height:1.7}
+.resbox h3{font-size:13px;color:var(--c2);margin:12px 0 6px;font-weight:600}
+.resbox ul{list-style:none;margin:0;padding:0}
+.resbox li{border-top:1px solid var(--soft);padding:7px 0;font-size:13.5px;line-height:1.6}
+.resbox li:first-child{border-top:none}
+.resbox a{color:var(--c1);text-decoration:none}
+.resbox .why{color:var(--muted);font-size:12.5px;display:block;margin-top:1px}
+.resbox .badge{display:inline-block;background:var(--soft);color:var(--c2);font-size:12px;padding:1px 7px;border-radius:3px;margin-left:8px}
 
 .overview{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 16px 10px;margin:26px 0 44px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .overview svg{min-width:620px}
 .overview .cap{color:var(--muted);font-size:13px;line-height:1.7;margin-top:10px;border-top:1px solid var(--soft);padding-top:9px}
-.chapter-nav{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c2);border-radius:6px;padding:15px 18px;margin:26px 0 34px}
-.chapter-nav .cn-lbl{font-size:12px;color:var(--c2);letter-spacing:.06em;display:block;margin-bottom:8px}
-.chapter-nav p{margin:0 0 8px;color:#cfe0ee;font-size:14.5px;line-height:1.75}
-.chapter-nav p:last-child{margin-bottom:0}
-.chapter-nav b{color:var(--c2)}
-@media(max-width:600px){body{font-size:15px}.wrap{padding:0 16px 60px}header h1{font-size:25px}section>h2{font-size:21px}.sec>h3{font-size:18px}}
-
-
-/* MOBILE-ENHANCED · 手机适配 */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:46px 0 0;border-top:1px solid var(--line);padding-top:20px;font-size:14px}
+.pager a{color:var(--c1);text-decoration:none}.pager .dis{color:#4a5a68}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:22px;color:var(--muted);font-size:13px;text-align:center;line-height:1.8}
 .mobilenav{display:none}
 @media(max-width:600px){
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  body{font-size:16px;line-height:1.75;overflow-x:hidden}
-  .wrap{padding:0 15px 84px}
-  header{padding:32px 0 24px}
-  header .kicker{font-size:12px;letter-spacing:.06em}
-  header h1{font-size:24px;line-height:1.35;letter-spacing:0}
-  header .sub{font-size:14px;line-height:1.65}
-  .topnav{gap:8px 18px;margin-top:18px}
-  .topnav a{display:inline-block;padding:6px 0;font-size:14px}
-  .lead,.resbox{padding:15px 15px;margin:24px 0 36px}
-  .lead{font-size:15px;line-height:1.75}
-  .resbox h2{font-size:17px}
-  .resbox .note{font-size:14px;line-height:1.7}
-  .resbox h3{font-size:14px;margin:18px 0 8px}
-  .resbox li{font-size:14.5px;line-height:1.65;padding:12px 0;overflow-wrap:anywhere}
-  .resbox .why{font-size:13px}
-  .resbox .badge{margin-left:6px;font-size:11.5px}
-  section{margin-bottom:52px}
-  section>h2{font-size:22px;line-height:1.4}
-  section>h2 .num{font-size:16px;margin-right:9px}
-  section .rule{margin:12px 0 26px}
-  .sec{margin-bottom:40px}
-  .sec>h3{font-size:19px;line-height:1.45}
-  .sec>h3 .sn{font-size:13px;margin-right:8px}
-  .sec .base{font-size:11.5px;margin:6px 0 12px}
-  .answer,.pit{padding:13px 14px;font-size:15px}
-  .hook,.selfcheck{font-size:15px}
-  .steps{margin-bottom:18px}
-  .steps li{padding-left:31px;padding-bottom:12px;font-size:15px;line-height:1.72}
-  .steps li::before{width:23px;height:23px;line-height:23px;font-size:12px}
-  .terms{padding:13px 14px}
-  .terms dt,.terms dd{font-size:14.5px;line-height:1.7}
-  .figure{padding:10px 10px 8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-  .figure svg{width:auto;min-width:620px;max-width:none}
-  .figure .cap{font-size:13px;line-height:1.7}
-  .realimg{padding:11px 11px 9px}
-  .realimg img{max-height:300px}
-  .realimg .cap{font-size:13px;line-height:1.7}
-  .realimg .src{font-size:11.5px;line-height:1.6}
-  .imgs{font-size:12.5px;line-height:1.7}
-  .vcard{padding:12px 13px}
-  .vcard a{display:inline-block;padding:3px 0;font-size:15px;overflow-wrap:anywhere}
-  .vcard .meta{font-size:12px;line-height:1.6}
-  .vcard .why{font-size:14px;line-height:1.7}
-  .selfcheck{padding:13px 14px}
-  .pager{flex-wrap:wrap;justify-content:space-between;gap:8px 14px;margin-top:38px;font-size:14px}
-  .pager a{display:inline-block;padding:7px 0}
-  footer{font-size:12.5px;line-height:1.8;padding-top:20px}
-  .mobilenav{display:flex;position:fixed;right:13px;bottom:18px;z-index:98;flex-direction:column;gap:9px}
-  .mobilenav a{width:45px;height:45px;border-radius:50%;background:rgba(17,24,32,.95);border:1px solid var(--line);color:var(--c1);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
-  .mobilenav a:active{background:var(--soft)}
+ body{font-size:15px}.wrap{padding:0 16px 70px}header{padding:40px 0 24px}header h1{font-size:25px}
+ section>h2{font-size:21px}.sec>h3{font-size:18px}
+ .l-plain,.l-pro,.l-next,.chapter-nav{padding:15px 15px}
+ .l-plain p{font-size:15.5px;line-height:1.85}.l-pro p{font-size:14px}
+ .figure svg{min-width:560px}.figure{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .mobilenav{display:flex;position:fixed;right:14px;bottom:18px;gap:8px;z-index:40}
+ .mobilenav a{width:45px;height:45px;border-radius:50%;background:#173b4a;color:#8fe0f5;border:1px solid #2a6178;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:12px;box-shadow:0 3px 12px rgba(0,0,0,.4)}
 }
-@media(max-width:380px){
-  header h1{font-size:22px}
-  section>h2{font-size:20px}
-  .sec>h3{font-size:17.5px}
-  .figure svg{min-width:560px}
-  .pager{font-size:13px}
-}
-@media print{.mobilenav{display:none!important}}
-</style></head><body><div id="progress"></div><div class="mobilenav"><a href="index.html" aria-label="目录">目录</a><a href="#top" aria-label="回到顶部">↑</a></div><div class="wrap"><header><p class="kicker">大学课程听课笔记 · 形象解释原理</p><h1>生成式人工智能原理 · 目录与导读</h1><p class="sub">十三章看清全貌与结构 · 算法细节懂更好不懂无妨 · 视频补深度</p><nav class="topnav"><a href="index.html">目录</a><a href="#top">回到顶部</a></nav></header><div id="top"></div><div class="lead"><b>这门课想给你什么。</b>一张地图，不是一本手册。目标是让你看完就能说清生成式 AI 这整片领域长什么样：有哪些大块、各块之间怎么接上、为什么从这个走到那个。十三章按认知顺序铺开，先打数学地基，补上神经网络这一层，再看生成式版图、词怎么变数字、注意力怎么算、模型怎么学和怎么生成，接着把同一套机制搬到图像视频与语音，再讲怎么跑起来、怎么让它干活，最后落到影响与产业前沿。<br><br><b>读到什么程度算够。</b>每节开头的「本节回答」那段，是这一节你真正要带走的东西——把它记住，这一节就算读成了。至于链式怎么乘、公式怎么推、参数怎么调，知道怎么回事当然更好；不知道也没关系，不影响你读懂全书的结构。想深挖的，每节末尾都配了视频，精确到看哪一套的第几集，点开就能补。<br><br><b>为什么现在学这个。</b>这些内容再过几年，就是大学生的基础常识，像今天的高等数学一样普通。现在先把全貌和结构立住，将来无论深入哪个方向——做模型、做应用、做研究、还是只做个明白的读者——你脚下都有一张不会迷路的图。<br><br><b>关于前沿那章。</b>第 13 章写的是正在发生的事，版本号与榜单几个月一换，全章信息截至 2026 年 12 月，具体规格请以各公司官方发布为准——这一章教的正是怎么自己判断，而不是背一份会过期的名单。</div><section><h2>全书结构 · 一张图看清十三章</h2><div class="rule"></div><div class="overview"><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="全书十三章结构图" style="width:100%;height:auto"><rect x="0" y="0" width="760" height="430" fill="#0f1720" rx="6"/><rect x="18" y="18" width="724" height="130" rx="8" fill="#16202b" stroke="#185FA5" stroke-width="1"/><text x="34" y="42" font-size="15" font-weight="700" fill="#0C447C">地基</text><rect x="105" y="54" width="610" height="27" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><text x="118" y="67" dominant-baseline="central" font-size="13.5" fill="#0C447C">01 数学地基</text><rect x="105" y="88" width="610" height="27" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><text x="118" y="101" dominant-baseline="central" font-size="13.5" fill="#0C447C">02 神经网络</text><rect x="105" y="122" width="610" height="27" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><text x="118" y="135" dominant-baseline="central" font-size="13.5" fill="#0C447C">03 生成式版图</text><path d="M380 148 L380 160" stroke="#4fc3f7" stroke-width="1.6"/><path d="M375 154 L380 160 L385 154" fill="none" stroke="#4fc3f7" stroke-width="1.6"/><rect x="18" y="160" width="724" height="164" rx="8" fill="#16202b" stroke="#0F6E56" stroke-width="1"/><text x="34" y="184" font-size="15" font-weight="700" fill="#085041">主干</text><rect x="105" y="196" width="610" height="27" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/><text x="118" y="209" dominant-baseline="central" font-size="13.5" fill="#085041">04 词与向量</text><rect x="105" y="230" width="610" height="27" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/><text x="118" y="243" dominant-baseline="central" font-size="13.5" fill="#085041">05 注意力·Transformer</text><rect x="105" y="264" width="610" height="27" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/><text x="118" y="277" dominant-baseline="central" font-size="13.5" fill="#085041">06 模型怎么学</text><rect x="105" y="298" width="610" height="27" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/><text x="118" y="311" dominant-baseline="central" font-size="13.5" fill="#085041">07 模型怎么生成</text><path d="M380 324 L380 336" stroke="#4fc3f7" stroke-width="1.6"/><path d="M375 330 L380 336 L385 330" fill="none" stroke="#4fc3f7" stroke-width="1.6"/><rect x="18" y="336" width="724" height="164" rx="8" fill="#16202b" stroke="#534AB7" stroke-width="1"/><text x="34" y="360" font-size="15" font-weight="700" fill="#3C3489">应用</text><rect x="105" y="372" width="610" height="27" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/><text x="118" y="385" dominant-baseline="central" font-size="13.5" fill="#3C3489">08 图像视频</text><rect x="105" y="406" width="610" height="27" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/><text x="118" y="419" dominant-baseline="central" font-size="13.5" fill="#3C3489">09 智能语音</text><rect x="105" y="440" width="610" height="27" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/><text x="118" y="453" dominant-baseline="central" font-size="13.5" fill="#3C3489">10 推理与部署</text><rect x="105" y="474" width="610" height="27" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/><text x="118" y="487" dominant-baseline="central" font-size="13.5" fill="#3C3489">11 工具·RAG·Agent</text><path d="M380 500 L380 512" stroke="#4fc3f7" stroke-width="1.6"/><path d="M375 506 L380 512 L385 506" fill="none" stroke="#4fc3f7" stroke-width="1.6"/><rect x="18" y="512" width="724" height="96" rx="8" fill="#16202b" stroke="#B8860B" stroke-width="1"/><text x="34" y="536" font-size="15" font-weight="700" fill="#8A5A00">收束</text><rect x="105" y="548" width="610" height="27" rx="5" fill="#FFF4E0" stroke="#B8860B" stroke-width="1"/><text x="118" y="561" dominant-baseline="central" font-size="13.5" fill="#8A5A00">12 影响与社会</text><rect x="105" y="582" width="610" height="27" rx="5" fill="#FFF4E0" stroke="#B8860B" stroke-width="1"/><text x="118" y="595" dominant-baseline="central" font-size="13.5" fill="#8A5A00">13 产业与前沿</text></svg><div class="cap">四组十三章：地基搭工具，主干讲语言模型怎么建怎么学怎么用，应用把同一套办法搬到图像、声音与部署，收束落到社会影响与产业前沿。看这张图就知道自己读到哪儿、下一块是什么。</div></div></section><section><h2>完整学习教程 · 可替代讲义</h2><div class="rule"></div><div class="resbox"><ul><li><a href="https://www.bilibili.com/video/BV1KUNjzpEpM" target="_blank" rel="noopener">李宏毅·生成式 AI 导论（2025）</a><span class="badge">41 集</span><span class="why">从生成式 AI 是什么讲到影像生成，覆盖全书大半主线，最适合替代阅读</span></li><li><a href="https://www.bilibili.com/video/BV1idpkzsEwZ" target="_blank" rel="noopener">3Blue1Brown·深度学习合集</a><span class="badge">9 集</span><span class="why">神经网络、梯度下降、反向传播、注意力、GPT——几何直觉最佳</span></li><li><a href="https://www.bilibili.com/video/BV1mqrTBvEaf" target="_blank" rel="noopener">Andrej Karpathy·从零构建 GPT</a><span class="badge">11 集</span><span class="why">一行行实现，从分词到生成，想看懂内部机制首选</span></li><li><a href="https://www.bilibili.com/video/BV1hMRUYPEbJ" target="_blank" rel="noopener">李宏毅·AI 全栈系统课程（2025）</a><span class="badge">6 讲</span><span class="why">预训练对齐、Agent、Transformer 竞争者，偏体系</span></li><li><a href="https://github.com/Lordog/dive-into-llms" target="_blank" rel="noopener">上海交大·动手学大模型（GitHub 6.2万星）</a><span class="badge">11 章</span><span class="why">中文编程实践教程，边读边做</span></li><li><a href="https://github.com/datawhalechina/happy-llm" target="_blank" rel="noopener">datawhale·happy-llm 从零构建大模型（3.5万星）</a><span class="badge">8 章</span><span class="why">中文教程，含 2025 年强化学习前沿</span></li><li><a href="https://github.com/datawhalechina/llm-cookbook" target="_blank" rel="noopener">datawhale·llm-cookbook 吴恩达中文版（2.5万星）</a><span class="badge">140+ 文档</span><span class="why">应用与 RAG 方向的系统中文资料</span></li><li><a href="https://github.com/datawhalechina/easy-rl" target="_blank" rel="noopener">蘑菇书·easy-rl 强化学习（1.5万星）</a><span class="badge">57 文档</span><span class="why">补强化学习基础，对齐与推理模型那两章用得上</span></li></ul></div></section><section><h2>全书目录 · 十三章</h2><div class="rule"></div><div class="resbox"><ul><li><a href="ch01.html">第01章 数学地基</a><span class="badge">4 节</span><span class="why">线性代数 · 概率论 · 信息论 · 微积分与优化</span></li><li><a href="ch02.html">第02章 神经网络与深度学习</a><span class="badge">10 节</span><span class="why">从人工神经元到经典网络 · 看懂生成式 AI 的地基是怎么打起来的</span></li><li><a href="ch03.html">第03章 生成式 AI 的版图</a><span class="badge">3 节</span><span class="why">判别式 vs 生成式 · 模型谱系 · 涌现与规模</span></li><li><a href="ch04.html">第04章 词与向量</a><span class="badge">4 节</span><span class="why">分词 · 分布假说 · Word2Vec · 意义空间</span></li><li><a href="ch05.html">第05章 注意力与 Transformer</a><span class="badge">5 节</span><span class="why">长距离依赖 · QKV · 多头 · 位置编码 · 结构</span></li><li><a href="ch06.html">第06章 模型怎么学</a><span class="badge">4 节</span><span class="why">预训练 · 监督微调 · 偏好对齐 · 推理模型</span></li><li><a href="ch07.html">第07章 模型怎么生成</a><span class="badge">3 节</span><span class="why">解码 · 温度与核采样 · 幻觉</span></li><li><a href="ch08.html">第08章 图像与视频生成</a><span class="badge">4 节</span><span class="why">扩散模型 · 潜空间 · DiT · 视频</span></li><li><a href="ch09.html">第09章 智能语音</a><span class="badge">3 节</span><span class="why">语音识别 · 语音合成 · 音色克隆</span></li><li><a href="ch10.html">第10章 推理与部署</a><span class="badge">4 节</span><span class="why">推理本质 · KV缓存 · 量化 · MoE · 服务框架</span></li><li><a href="ch11.html">第11章 工具、RAG 与 Agent</a><span class="badge">4 节</span><span class="why">工具调用 · 检索增强 · 智能体闭环</span></li><li><a href="ch12.html">第12章 影响：社会、心理与经济</a><span class="badge">4 节</span><span class="why">认知鸿沟 · 就业教育 · 心理社会 · 经济金融</span></li><li><a href="ch13.html">第13章 产业版图与前沿成果</a><span class="badge">5 节</span><span class="why">研究成果 · 国内外公司 · 产品形态 · 时间戳 2026 年 12 月</span></li></ul></div></section><section><h2>本书参考了哪些教程</h2><div class="rule"></div><div class="resbox"><ul><li><b style="color:#b39ddb">大学课程</b><span class="why">西安大略 CS 9840 概率生成式 AI（13 周：变分推断→VAE→流→自回归→Transformer→能量→扩散→分数）</span></li><li><b style="color:#b39ddb">大学课程</b><span class="why">MIT 6.S191 深度学习导论、Stanford CS229 与 CS324</span></li><li><b style="color:#b39ddb">公开课</b><span class="why">李宏毅生成式 AI 导论与 AI 全栈课程、吴恩达 Agentic AI 与 LLMOps、3Blue1Brown 深度学习系列</span></li><li><b style="color:#b39ddb">GitHub 中文教程</b><span class="why">上海交大《动手学大模型》、datawhale《happy-llm》《llm-cookbook》《easy-rl》——章节结构已核对，正文中逐章标注</span></li><li><b style="color:#b39ddb">论文</b><span class="why">Attention Is All You Need (2017)、DDPM (2020)、LDM (2022) 等原论文</span></li></ul></div></section><div class="pager"><span class="dis">← 上一章</span><a href="index.html">目录</a><a href="ch01.html">第1章 数学地基 →</a></div><footer>生成式人工智能原理 · 大学课程讲义　|　形象解释原理 · 术语保留 · 不堆算法推导</footer></div><script>
+</style></head><body><div id="progress"></div><div class="wrap"><header><p class="kicker">大学通识讲义 · 先看全貌再看细节</p><h1>生成式人工智能原理 · 目录与导读</h1><p class="sub">十三章看清全貌与结构 · 通俗讲透为主 · 专业延伸与视频供深挖</p><nav class="topnav"><a href="index.html">目录</a><a href="#top">回到顶部</a></nav></header><div id="top"></div><div class="lead"><b>这是一张地图，不是一本手册。</b>目标是让你看完就能说清生成式 AI 这片领域长什么样：有哪些大块、各块之间怎么接、为什么从这个走到那个。十三章按认知顺序铺开，先打数学地基，补上神经网络，再看生成式版图、词怎么变数字、注意力怎么算、模型怎么学怎么生成，接着把同一套办法搬到图像视频与语音，再讲怎么跑起来、怎么让它干活，最后落到社会影响与产业前沿。<br><br><b>怎么读，按你的时间定。</b>只有几分钟：读每章开头的「本章概述」，知道这章解决什么、怎么解决、按什么顺序讲。有半小时：再读每节的「通俗讲透」，这是全书主体，用生活里的比方和当下的真实例子把一件事讲明白。有余力：看「专业延伸」，从专业角度再说一遍，篇幅短，看不懂跳过不影响。感兴趣：点「接着看」里的视频，按集标好了，自己去深挖。<br><br><b>读到什么程度算够。</b>各层的第一段通常是结论，记住它就够；术语、公式、推导忘记无妨，不影响读懂全书结构。这些内容再过几年就是大学生的基础常识，现在先把全貌立住，将来深入哪个方向都不迷路。<br><br><b>关于前沿那章。</b>第 13 章写的是正在发生的事，版本与榜单几个月一换，信息截至 2026 年 12 月，规格以各公司官方发布为准——这章教的是怎么自己判断，不是背一份会过期的名单。</div><section><h2>全书结构 · 一张图看清十三章</h2><div class="rule"></div><div class="overview"><svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="全书十三章结构图" style="width:100%;height:auto"><rect x="0" y="0" width="760" height="430" fill="#0f1720" rx="6"/><rect x="18" y="18" width="724" height="130" rx="8" fill="#16202b" stroke="#185FA5" stroke-width="1"/><text x="34" y="42" font-size="15" font-weight="700" fill="#0C447C">地基</text><rect x="105" y="54" width="610" height="27" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><text x="118" y="67" dominant-baseline="central" font-size="13.5" fill="#0C447C">01 数学地基</text><rect x="105" y="88" width="610" height="27" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><text x="118" y="101" dominant-baseline="central" font-size="13.5" fill="#0C447C">02 神经网络</text><rect x="105" y="122" width="610" height="27" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/><text x="118" y="135" dominant-baseline="central" font-size="13.5" fill="#0C447C">03 生成式版图</text><path d="M380 148 L380 160" stroke="#4fc3f7" stroke-width="1.6"/><path d="M375 154 L380 160 L385 154" fill="none" stroke="#4fc3f7" stroke-width="1.6"/><rect x="18" y="160" width="724" height="164" rx="8" fill="#16202b" stroke="#0F6E56" stroke-width="1"/><text x="34" y="184" font-size="15" font-weight="700" fill="#085041">主干</text><rect x="105" y="196" width="610" height="27" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/><text x="118" y="209" dominant-baseline="central" font-size="13.5" fill="#085041">04 词与向量</text><rect x="105" y="230" width="610" height="27" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/><text x="118" y="243" dominant-baseline="central" font-size="13.5" fill="#085041">05 注意力·Transformer</text><rect x="105" y="264" width="610" height="27" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/><text x="118" y="277" dominant-baseline="central" font-size="13.5" fill="#085041">06 模型怎么学</text><rect x="105" y="298" width="610" height="27" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/><text x="118" y="311" dominant-baseline="central" font-size="13.5" fill="#085041">07 模型怎么生成</text><path d="M380 324 L380 336" stroke="#4fc3f7" stroke-width="1.6"/><path d="M375 330 L380 336 L385 330" fill="none" stroke="#4fc3f7" stroke-width="1.6"/><rect x="18" y="336" width="724" height="164" rx="8" fill="#16202b" stroke="#534AB7" stroke-width="1"/><text x="34" y="360" font-size="15" font-weight="700" fill="#3C3489">应用</text><rect x="105" y="372" width="610" height="27" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/><text x="118" y="385" dominant-baseline="central" font-size="13.5" fill="#3C3489">08 图像视频</text><rect x="105" y="406" width="610" height="27" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/><text x="118" y="419" dominant-baseline="central" font-size="13.5" fill="#3C3489">09 智能语音</text><rect x="105" y="440" width="610" height="27" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/><text x="118" y="453" dominant-baseline="central" font-size="13.5" fill="#3C3489">10 推理与部署</text><rect x="105" y="474" width="610" height="27" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/><text x="118" y="487" dominant-baseline="central" font-size="13.5" fill="#3C3489">11 工具·RAG·Agent</text><path d="M380 500 L380 512" stroke="#4fc3f7" stroke-width="1.6"/><path d="M375 506 L380 512 L385 506" fill="none" stroke="#4fc3f7" stroke-width="1.6"/><rect x="18" y="512" width="724" height="96" rx="8" fill="#16202b" stroke="#B8860B" stroke-width="1"/><text x="34" y="536" font-size="15" font-weight="700" fill="#8A5A00">收束</text><rect x="105" y="548" width="610" height="27" rx="5" fill="#FFF4E0" stroke="#B8860B" stroke-width="1"/><text x="118" y="561" dominant-baseline="central" font-size="13.5" fill="#8A5A00">12 影响与社会</text><rect x="105" y="582" width="610" height="27" rx="5" fill="#FFF4E0" stroke="#B8860B" stroke-width="1"/><text x="118" y="595" dominant-baseline="central" font-size="13.5" fill="#8A5A00">13 产业与前沿</text></svg><div class="cap">四组十三章：地基搭工具，主干讲语言模型怎么建怎么学怎么用，应用把同一套办法搬到图像、声音与部署，收束落到社会影响与产业前沿。看这张图就知道自己读到哪儿、下一块是什么。</div></div></section><section><h2>全书目录 · 十三章</h2><div class="rule"></div><div class="resbox"><ul><li><a href="ch01.html">第01章 数学地基</a><span class="badge">4 节</span><span class="why">机器只认数字。这一章把世界变成数字的四样工具：向量、矩阵、概率、梯度。</span></li><li><a href="ch02.html">第02章 神经网络与深度学习</a><span class="badge">10 节</span><span class="why">从数学工具到能自己长本事的机器：神经元、深度、训练，以及两代主力网络。</span></li><li><a href="ch03.html">第03章 生成式 AI 的版图</a><span class="badge">3 节</span><span class="why">从只会判断的 AI，到会自己创造的 AI：分野、流派、规模带来的意外。</span></li><li><a href="ch04.html">第04章 词与向量</a><span class="badge">4 节</span><span class="why">机器只认数字，可人用的是词。这一章让词带上意思。</span></li><li><a href="ch05.html">第05章 注意力与 Transformer</a><span class="badge">5 节</span><span class="why">让词与词互相找到对方，而且算得够快——这就是注意力与 Transformer。</span></li><li><a href="ch06.html">第06章 模型怎么学</a><span class="badge">4 节</span><span class="why">从什么都不会，到会听人话、会推理：预训练、微调、对齐、推理模型四步。</span></li><li><a href="ch07.html">第07章 模型怎么生成</a><span class="badge">3 节</span><span class="why">模型练好了，说话时怎么挑字？为什么它会一本正经地编。</span></li><li><a href="ch08.html">第08章 图像与视频生成</a><span class="badge">4 节</span><span class="why">同一套生成思路搬到图像和视频：从噪点里擦出画面。</span></li><li><a href="ch09.html">第09章 智能语音</a><span class="badge">3 节</span><span class="why">声音和文字怎么互相翻译，机器怎么既听得懂又开口说。</span></li><li><a href="ch10.html">第10章 推理与部署</a><span class="badge">4 节</span><span class="why">把大模型从实验室搬到手机和服务器上，那些又快又省的门道。</span></li><li><a href="ch11.html">第11章 工具、RAG 与 Agent</a><span class="badge">4 节</span><span class="why">让模型翻资料、调工具、把一件事从头办到尾。</span></li><li><a href="ch12.html">第12章 影响：社会、心理与经济</a><span class="badge">4 节</span><span class="why">能力进了现实，对人的脑子、工作、心理和钱袋子各有什么影响。</span></li><li><a href="ch13.html">第13章 产业版图与前沿成果</a><span class="badge">5 节</span><span class="why">今天谁在做、做成了什么、下一步往哪走——学会看懂前沿消息。</span></li></ul></div></section><section><h2>想系统跟视频学 · 完整教程清单</h2><div class="rule"></div><div class="resbox"><ul><li><a href="https://www.bilibili.com/video/BV1KUNjzpEpM" target="_blank" rel="noopener">李宏毅·生成式 AI 导论（2025）</a><span class="badge">41 集</span><span class="why">从生成式 AI 讲到影像生成，覆盖全书大半主线</span></li><li><a href="https://www.bilibili.com/video/BV1idpkzsEwZ" target="_blank" rel="noopener">3Blue1Brown·深度学习合集</a><span class="badge">9 集</span><span class="why">神经网络、梯度下降、反向传播、注意力、GPT，几何直觉最佳</span></li><li><a href="https://www.bilibili.com/video/BV1mqrTBvEaf" target="_blank" rel="noopener">Andrej Karpathy·从零构建 GPT</a><span class="badge">11 集</span><span class="why">一行行实现，从分词到生成，想看懂内部机制首选</span></li><li><a href="https://www.bilibili.com/video/BV1hMRUYPEbJ" target="_blank" rel="noopener">李宏毅·AI 全栈系统课程（2025）</a><span class="badge">6 讲</span><span class="why">预训练对齐、Agent、Transformer 竞争者，偏体系</span></li><li><a href="https://github.com/Lordog/dive-into-llms" target="_blank" rel="noopener">上海交大·动手学大模型（GitHub 6.2万星）</a><span class="badge">11 章</span><span class="why">中文编程实践教程，边读边做</span></li><li><a href="https://github.com/datawhalechina/happy-llm" target="_blank" rel="noopener">datawhale·happy-llm 从零构建大模型（3.5万星）</a><span class="badge">8 章</span><span class="why">中文教程，含 2025 年强化学习前沿</span></li><li><a href="https://github.com/datawhalechina/llm-cookbook" target="_blank" rel="noopener">datawhale·llm-cookbook 吴恩达中文版（2.5万星）</a><span class="badge">140+ 文档</span><span class="why">应用与 RAG 方向的系统中文资料</span></li><li><a href="https://github.com/datawhalechina/easy-rl" target="_blank" rel="noopener">蘑菇书·easy-rl 强化学习（1.5万星）</a><span class="badge">57 文档</span><span class="why">补强化学习基础，对齐与推理那两章用得上</span></li></ul></div></section><section><h2>本书参考了哪些教程</h2><div class="rule"></div><div class="resbox"><ul><li><b style="color:#b39ddb">大学课程</b><span class="why">西安大略 CS 9840 概率生成式 AI；MIT 6.S191 深度学习导论；Stanford CS229 与 CS324</span></li><li><b style="color:#b39ddb">公开课</b><span class="why">李宏毅生成式 AI 导论与 AI 全栈课程、吴恩达 Agentic AI 与 LLMOps、3Blue1Brown 深度学习系列</span></li><li><b style="color:#b39ddb">GitHub 中文教程</b><span class="why">上海交大《动手学大模型》、datawhale《happy-llm》《llm-cookbook》《easy-rl》</span></li><li><b style="color:#b39ddb">论文</b><span class="why">Attention Is All You Need (2017)、DDPM (2020)、LDM (2022) 等原论文</span></li></ul></div></section><div class="pager"><span class="dis">← 上一章</span><a href="index.html">目录</a><a href="ch01.html">第1章 数学地基 →</a></div><footer>生成式人工智能原理 · 大学通识讲义　|　先看通俗讲透，再看专业延伸，最后看视频</footer><div class="mobilenav"><a href="index.html">目录</a><a href="#top">↑</a></div></div><script>
 window.addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById('progress').style.width=p+'%';});
 </script></body></html>
