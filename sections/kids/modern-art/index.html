@@ -23,13 +23,13 @@ body{margin:0;background:var(--bg-page);color:var(--ink-1);
 .hero{position:relative;overflow:hidden;border:1px solid rgba(200,164,90,.24);
   border-radius:2px;background:#0d0f14;
   height:clamp(320px,36vw,540px)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
-  filter:saturate(.92) contrast(1.04)}
-/* 暗角与压暗层，保证文字在图上可读 */
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% center;
+  filter:saturate(.94) contrast(1.06)}
+/* 只压左侧暗部，右侧展厅保持亮 */
 .hero .scrim{position:absolute;inset:0;
   background:
-    radial-gradient(120% 88% at 50% 52%,rgba(9,11,15,.66) 0%,rgba(9,11,15,.42) 46%,rgba(9,11,15,.16) 72%,rgba(9,11,15,.34) 100%),
-    linear-gradient(180deg,rgba(9,11,15,.52) 0%,rgba(9,11,15,.06) 34%,rgba(9,11,15,.06) 66%,rgba(9,11,15,.58) 100%)}
+    linear-gradient(96deg,rgba(9,11,15,.62) 0%,rgba(9,11,15,.34) 20%,rgba(9,11,15,0) 33%),
+    linear-gradient(180deg,rgba(9,11,15,.14) 0%,rgba(9,11,15,0) 22%,rgba(9,11,15,0) 78%,rgba(9,11,15,.30) 100%)}
 .hero .frame{position:absolute;inset:13px;border:1px solid rgba(200,164,90,.26);pointer-events:none}
 .hero .corner{position:absolute;width:15px;height:15px;border:1px solid rgba(200,164,90,.6)}
 .hero .corner.tl{top:6px;left:6px;border-right:0;border-bottom:0}
@@ -37,19 +37,31 @@ body{margin:0;background:var(--bg-page);color:var(--ink-1);
 .hero .corner.bl{bottom:6px;left:6px;border-right:0;border-top:0}
 .hero .corner.br{bottom:6px;right:6px;border-left:0;border-top:0}
 
-.hero .txt{position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;padding:26px 22px}
-.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;color:rgba(230,222,205,.72);
-  margin-bottom:clamp(14px,2.4vw,26px)}
-.hero h1{font-family:var(--serif);font-size:clamp(30px,6.8vw,62px);line-height:1.2;
-  letter-spacing:.1em;font-weight:400;color:#f1ece0;margin:0;
-  text-shadow:0 2px 18px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.6)}
+.hero .txt{position:absolute;left:0;top:0;bottom:0;width:27%;display:flex;flex-direction:column;
+  align-items:flex-start;justify-content:center;text-align:left;
+  padding:clamp(16px,2.6vw,34px) clamp(12px,1.6vw,22px)}
+.kicker{font-family:var(--mono);font-size:9px;letter-spacing:.18em;line-height:1.9;
+  color:rgba(230,222,205,.64);margin-bottom:clamp(10px,1.6vw,18px)}
+.hero h1{font-family:var(--serif);font-size:clamp(24px,3.5vw,44px);line-height:1.28;
+  letter-spacing:.04em;font-weight:400;color:#f1ece0;margin:0;
+  text-shadow:0 2px 16px rgba(0,0,0,.7),0 1px 3px rgba(0,0,0,.5)}
 .hero h1 .l2{display:block;color:#eadec4}
-.hero .sub{font-family:var(--kai);font-style:italic;font-size:clamp(13px,2.6vw,16px);
-  color:rgba(226,219,203,.86);max-width:600px;margin:clamp(16px,2.6vw,26px) 0 0;line-height:1.85;
-  text-shadow:0 1px 10px rgba(0,0,0,.8)}
-.hero .credit{position:absolute;right:16px;bottom:14px;font-family:var(--mono);
-  font-size:9.5px;letter-spacing:.16em;color:rgba(200,190,168,.6)}
+.lede{font-family:var(--kai);font-style:italic;font-size:14px;line-height:1.95;
+  color:#9f9a91;margin:20px 0 0;max-width:760px}
+.lede em{font-style:normal;color:#c8c2b6}
+.hero .credit{position:absolute;left:clamp(24px,4.6vw,62px);right:auto;bottom:18px;font-family:var(--mono);
+  font-size:9.5px;letter-spacing:.16em;color:rgba(200,190,168,.5)}
+/* 窄屏：标题收进画面左侧，副题落到图下 */
+@media (max-width:640px){
+  .hero{height:clamp(300px,72vw,430px)}
+  .hero img{object-position:24% center}
+  .hero .txt{width:44%;padding:14px 12px;
+    background:linear-gradient(90deg,rgba(9,11,15,.94) 0%,rgba(9,11,15,.72) 62%,rgba(9,11,15,0) 100%)}
+  .hero h1{font-size:clamp(20px,5.4vw,30px);letter-spacing:.04em}
+  .kicker{font-size:8px;letter-spacing:.14em;margin-bottom:8px}
+  .hero .credit{left:14px;bottom:10px;font-size:8px}
+  .lede{font-size:13px;margin-top:14px}
+}
 
 /* 目录 */
 .toc{margin:34px 0 0}
@@ -75,10 +87,10 @@ body{margin:0;background:var(--bg-page);color:var(--ink-1);
 <div class="txt">
 <div class="kicker">十堂课　从落选者沙龙到小便器</div>
 <h1>扒着门缝<span class="l2">看现代艺术</span></h1>
-<div class="sub">写给完全不懂、但想在美术馆里说得出两句话的人。十讲正文，每一讲从时代条件讲到作品，再讲到这些作品共同改变了什么。</div>
 </div>
-<div class="credit">底图　印象派光点／立体主义碎片／极简白瓷</div>
+<div class="credit">底图　一只手、一道缝，和一屋子画</div>
 </div>
+<div class="lede" style="max-width:660px">写给完全不懂、却想在美术馆里说得出两句话的人。<br>吹牛专用宝典：每天十分钟，现代艺术尽收眼底。<br>“艺术大师”速成，<em>带引号的那种</em>。</div>
 <div class="toc"><div class="head">目录</div><a class="it" href="前言.html"><span class="no">前言</span><span class="tt">为什么要了解现代艺术</span><span class="yy">读前必看</span></a><a class="it" href="第一讲.html"><span class="no">第一讲</span><span class="tt">门缝：谁有权判定一幅画算完成</span><span class="yy">1789—1878</span></a><a class="it" href="第二讲.html"><span class="no">第二讲</span><span class="tt">光在动：一次被骂出来的画派</span><span class="yy">1860—1886</span></a><a class="it" href="第三讲.html"><span class="no">第三讲</span><span class="tt">把感觉做成结构</span><span class="yy">1886—1905</span></a><a class="it" href="第四讲.html"><span class="no">第四讲</span><span class="tt">把世界拆开</span><span class="yy">1905—1914</span></a><a class="it" href="第五讲.html"><span class="no">第五讲</span><span class="tt">不要对象</span><span class="yy">1913—1933</span></a><a class="it" href="第六讲.html"><span class="no">第六讲</span><span class="tt">小便器凭什么进美术馆</span><span class="yy">1917—1930</span></a><a class="it" href="第七讲.html"><span class="no">第七讲</span><span class="tt">艺术家站哪边</span><span class="yy">1929—1945</span></a><a class="it" href="第八讲.html"><span class="no">第八讲</span><span class="tt">美国的世纪</span><span class="yy">1945—1962</span></a><a class="it" href="第九讲.html"><span class="no">第九讲</span><span class="tt">超市里的艺术</span><span class="yy">1962—1975</span></a><a class="it" href="第十讲.html"><span class="no">第十讲</span><span class="tt">谁的艺术</span><span class="yy">1975—2000</span></a><a class="it" href="终章.html"><span class="no">终章</span><span class="tt">另一条时间线：中国</span><span class="yy">1979—2000</span><span class="wk">作品 64 件</span></a><a class="it" href="术语表.html"><span class="no">附录</span><span class="tt">术语表</span><span class="yy">64 条</span></a></div>
 <div class="note">文中作品图片取自公有领域图库与博物馆公开资源，按说明性引用使用。</div>
 </div></body></html>
