@@ -39,3 +39,8 @@ Thumbs.db
 !sections/kids/modern-art/**/*.jpg
 !sections/kids/modern-art/**/*.jpeg
 !sections/kids/modern-art/**/*.png
+# ===== kids/genai-lecture 讲义配图（assets/ 引用）=====
+!sections/kids/genai-lecture/assets/*.png
+!sections/kids/genai-lecture/assets/*.jpg
+!sections/kids/genai-lecture/assets/*.svg
+
