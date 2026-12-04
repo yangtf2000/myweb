@@ -37,30 +37,35 @@ body{margin:0;background:var(--bg-page);color:var(--ink-1);
 .hero .corner.bl{bottom:6px;left:6px;border-right:0;border-top:0}
 .hero .corner.br{bottom:6px;right:6px;border-left:0;border-top:0}
 
-.hero .txt{position:absolute;left:0;top:0;bottom:0;width:27%;display:flex;flex-direction:column;
-  align-items:flex-start;justify-content:center;text-align:left;
-  padding:clamp(16px,2.6vw,34px) clamp(12px,1.6vw,22px)}
+.hero .txt{position:absolute;left:clamp(20px,4.2vw,54px);top:0;bottom:0;width:31%;display:flex;flex-direction:column;
+  align-items:flex-start;justify-content:flex-start;text-align:left;
+  padding:clamp(18px,4.6vw,46px) 0 0 clamp(2px,.5vw,7px)}
+.hero .txt::before{content:"";position:absolute;left:-9%;top:2%;width:118%;height:62%;z-index:-1;
+  background:radial-gradient(ellipse at 30% 40%,rgba(6,8,12,.82) 0%,rgba(6,8,12,.5) 46%,rgba(6,8,12,0) 74%);
+  pointer-events:none}
 .kicker{font-family:var(--mono);font-size:9px;letter-spacing:.18em;line-height:1.9;
   color:rgba(230,222,205,.64);margin-bottom:clamp(10px,1.6vw,18px)}
-.hero h1{font-family:var(--serif);font-size:clamp(24px,3.5vw,44px);line-height:1.28;
+.hero h1{font-family:var(--serif);font-size:clamp(28px,4.6vw,52px);line-height:1.24;
   letter-spacing:.04em;font-weight:400;color:#f1ece0;margin:0;
-  text-shadow:0 2px 16px rgba(0,0,0,.7),0 1px 3px rgba(0,0,0,.5)}
+  text-shadow:0 3px 20px rgba(0,0,0,.82),0 1px 4px rgba(0,0,0,.6)}
 .hero h1 .l2{display:block;color:#eadec4}
-.lede{font-family:var(--kai);font-style:italic;font-size:14px;line-height:1.95;
-  color:#9f9a91;margin:20px 0 0;max-width:760px}
-.lede em{font-style:normal;color:#c8c2b6}
+.lede{font-family:var(--kai);font-style:italic;font-size:clamp(12px,1.2vw,14px);line-height:1.9;
+  color:#a8a299;margin:24px 0 0;max-width:1084px;letter-spacing:0;white-space:nowrap}
+.lede em{font-style:normal;color:#cfc9bc}
 .hero .credit{position:absolute;left:clamp(24px,4.6vw,62px);right:auto;bottom:18px;font-family:var(--mono);
   font-size:9.5px;letter-spacing:.16em;color:rgba(200,190,168,.5)}
+@media (max-width:900px){ .lede{white-space:normal} }
 /* 窄屏：标题收进画面左侧，副题落到图下 */
 @media (max-width:640px){
   .hero{height:clamp(300px,72vw,430px)}
   .hero img{object-position:24% center}
-  .hero .txt{width:44%;padding:14px 12px;
+  .hero .txt{width:48%;padding:20px 10px 0 12px;
     background:linear-gradient(90deg,rgba(9,11,15,.94) 0%,rgba(9,11,15,.72) 62%,rgba(9,11,15,0) 100%)}
-  .hero h1{font-size:clamp(20px,5.4vw,30px);letter-spacing:.04em}
+  .hero .txt::before{display:none}
+  .hero h1{font-size:clamp(23px,6.2vw,34px);letter-spacing:.04em}
   .kicker{font-size:8px;letter-spacing:.14em;margin-bottom:8px}
   .hero .credit{left:14px;bottom:10px;font-size:8px}
-  .lede{font-size:13px;margin-top:14px}
+  .lede{font-size:13px;margin-top:16px;white-space:normal;line-height:1.85}
 }
 
 /* 目录 */
@@ -90,7 +95,7 @@ body{margin:0;background:var(--bg-page);color:var(--ink-1);
 </div>
 <div class="credit">底图　一只手、一道缝，和一屋子画</div>
 </div>
-<div class="lede" style="max-width:660px">写给完全不懂、却想在美术馆里说得出两句话的人。<br>吹牛专用宝典：每天十分钟，现代艺术尽收眼底。<br>“艺术大师”速成，<em>带引号的那种</em>。</div>
+<div class="lede">写给完全不懂、却想在美术馆里说得出两句话的人。吹牛专用宝典：每天十分钟，现代艺术尽收眼底。“艺术大师”速成，<em>带引号的那种</em>。</div>
 <div class="toc"><div class="head">目录</div><a class="it" href="前言.html"><span class="no">前言</span><span class="tt">为什么要了解现代艺术</span><span class="yy">读前必看</span></a><a class="it" href="第一讲.html"><span class="no">第一讲</span><span class="tt">门缝：谁有权判定一幅画算完成</span><span class="yy">1789—1878</span></a><a class="it" href="第二讲.html"><span class="no">第二讲</span><span class="tt">光在动：一次被骂出来的画派</span><span class="yy">1860—1886</span></a><a class="it" href="第三讲.html"><span class="no">第三讲</span><span class="tt">把感觉做成结构</span><span class="yy">1886—1905</span></a><a class="it" href="第四讲.html"><span class="no">第四讲</span><span class="tt">把世界拆开</span><span class="yy">1905—1914</span></a><a class="it" href="第五讲.html"><span class="no">第五讲</span><span class="tt">不要对象</span><span class="yy">1913—1933</span></a><a class="it" href="第六讲.html"><span class="no">第六讲</span><span class="tt">小便器凭什么进美术馆</span><span class="yy">1917—1930</span></a><a class="it" href="第七讲.html"><span class="no">第七讲</span><span class="tt">艺术家站哪边</span><span class="yy">1929—1945</span></a><a class="it" href="第八讲.html"><span class="no">第八讲</span><span class="tt">美国的世纪</span><span class="yy">1945—1962</span></a><a class="it" href="第九讲.html"><span class="no">第九讲</span><span class="tt">超市里的艺术</span><span class="yy">1962—1975</span></a><a class="it" href="第十讲.html"><span class="no">第十讲</span><span class="tt">谁的艺术</span><span class="yy">1975—2000</span></a><a class="it" href="终章.html"><span class="no">终章</span><span class="tt">另一条时间线：中国</span><span class="yy">1979—2000</span><span class="wk">作品 64 件</span></a><a class="it" href="术语表.html"><span class="no">附录</span><span class="tt">术语表</span><span class="yy">64 条</span></a></div>
 <div class="note">文中作品图片取自公有领域图库与博物馆公开资源，按说明性引用使用。</div>
 </div></body></html>
