@@ -37,6 +37,7 @@
     'cet':           S + '<path d="M9 13 C13.5 11 20 11 24 13.5 C28 11 34.5 11 39 13 V34 C34.5 32 28 32 24 34.5 C20 32 13.5 32 9 34 Z"/><path d="M24 13.5 V34.5"/><path d="M14 19 H20"/><path d="M14 24 H20"/><path d="M28 19 H34"/><path d="M28 24 H34"/>' + E,
     'chem':         S + '<path d="M20 8 H28"/><path d="M22 8 V18 L13 33 A4 4 0 0 0 16.5 39 H31.5 A4 4 0 0 0 35 33 L26 18 V8"/><path d="M17.5 27 H30.5" opacity=".6"/><circle cx="23" cy="33.5" r="1.1"/><circle cx="28" cy="35.5" r=".9" opacity=".7"/>' + E,
     'daxue':        S + '<path d="M9 36 H17 V30 H25 V24 H33 V18 H39"/><path d="M9 36 V41 H41"/><path d="M17 30 H25"/><path d="M25 24 H33"/><path d="M33 18 H39" opacity=".6"/>' + E,
+    'modern-art':   S + '<rect x="10" y="10" width="28" height="24" rx="2"/><path d="M10 31 L18 23 L24 29 L31 21 L38 27"/><circle cx="30" cy="17" r="2.2"/><path d="M14 40 H34" opacity=".45"/>' + E,
     '_fallback':     S + '<circle cx="24" cy="24" r="6"/>' + E
   };
 

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第五讲　不要对象：抽象与它的乌托邦</title>
+<style>
+:root{
+  --bg-page:#12141a; --card-1:#1e222b; --card-2:#252b36; --card-3:#2d343f;
+  --line:#333a45; --ink-1:#d8d5cd; --ink-2:#aaa79f; --ink-3:#7d7a73;
+  --gold:#c8a45a; --teal:#6fa8a0; --rust:#b5645a;
+  --s1:.4rem; --s2:.75rem; --s3:1.3rem; --s4:1.8rem;
+  --serif:"Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC",sans-serif;
+  --kai:"STKaiti","KaiTi","楷体",serif;
+  --mono:"JetBrains Mono","Consolas",monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg-page);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg-page);color:var(--ink-1);font-family:var(--serif);
+     font-size:15.5px;font-weight:330;line-height:1.68;letter-spacing:.02em;
+     -webkit-font-smoothing:antialiased;overflow-x:hidden}
+b,strong{font-weight:500;color:#eae6dd}
+.shell{max-width:1280px;margin:0 auto;padding:0 16px 48px}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(18,20,26,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  margin:0 -16px;padding:7px 16px;display:flex;gap:6px;overflow-x:auto;
+  scrollbar-width:none;font-family:var(--mono);font-size:11px}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{flex:0 0 auto;color:var(--ink-3);text-decoration:none;padding:4px 9px;
+  border:1px solid var(--line);border-radius:14px;white-space:nowrap}
+.topnav a.on{color:var(--gold);border-color:rgba(200,164,90,.55)}
+.topnav a.gl{margin-left:auto;color:var(--teal);border-color:rgba(111,168,160,.4)}
+.masthead{padding:26px 0 16px;border-bottom:1px solid var(--line);margin-bottom:var(--s3)}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);margin-bottom:9px}
+h1{font-family:var(--sans);font-size:clamp(28px,8vw,40px);line-height:1.28;
+   letter-spacing:.05em;margin:0 0 11px;font-weight:400;color:#e6e2d9}
+.judge{border-left:1px solid rgba(200,164,90,.5);padding-left:12px;font-family:var(--kai);
+  color:#cfae74;font-size:16.5px;line-height:1.7;margin:0 0 8px}
+/* 层级铁律：任何标题字号必须大于正文 15.5px，层级越高越大 */
+h2{font-family:var(--sans);font-size:clamp(22px,5vw,26px);line-height:1.4;
+   letter-spacing:.08em;font-weight:500;color:#e8e4db;margin:var(--s4) 0 var(--s1);position:relative}
+h2::before{content:"";display:block;width:24px;height:1px;background:rgba(200,164,90,.75);margin-bottom:11px}
+h3{font-family:var(--sans);font-size:clamp(18px,4vw,21px);line-height:1.45;
+   letter-spacing:.05em;font-weight:500;color:#ddd9d0;margin:var(--s3) 0 var(--s1)}
+h4{font-family:var(--sans);font-size:18.5px;letter-spacing:.04em;color:#ddd9d0;
+   line-height:1.45;margin:0 0 8px;font-weight:500}
+h4.gold{color:var(--gold)}
+h5{font-family:var(--sans);font-size:17px;letter-spacing:.03em;color:#d5d1c8;
+   line-height:1.45;margin:0 0 8px;font-weight:400}
+p{margin:0 0 var(--s2);color:var(--ink-1)}
+ul{margin:0 0 var(--s2);padding-left:1.1em}
+ul li{margin-bottom:5px;color:var(--ink-2);font-size:15px}
+.block{background:var(--card-1);border-radius:6px;padding:15px 16px;margin:var(--s2) 0;
+  border-left:2px solid var(--gold);border-top:1px solid var(--line)}
+.note{background:var(--card-3);border-radius:4px;padding:11px 13px;margin:var(--s2) 0;border-left:2px solid var(--rust)}
+.lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;color:var(--teal);margin:0 0 8px;font-weight:500}
+.lab.gold{color:var(--gold)}
+.account .row{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;align-items:baseline;
+  font-size:14.5px;margin-bottom:7px;line-height:1.62}
+/* 图版组 */
+.plate{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0 8px}
+.plate figure{margin:0;background:var(--card-1);border-radius:5px;overflow:hidden;border:1px solid rgba(51,58,69,.9)}
+.plate img{width:100%;height:190px;object-fit:cover;display:block;background:#0e1015}
+.plate figcaption{margin:0;padding:8px 10px 9px;font-size:11.5px;line-height:1.55;color:var(--ink-3)}
+.vfig{margin:14px 0 10px}
+.vfig img{display:block;max-width:100%;max-height:560px;width:auto;height:auto;margin:0 auto;border-radius:4px;background:#0e1015}
+.vfig figcaption{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--ink-3)}
+.vfig .vnote{margin-top:7px;padding-left:10px;border-left:2px solid rgba(200,164,90,.35)}
+.vfig .vnote p{margin:0 0 6px;font-size:13px;line-height:1.78;color:#b3afa7}
+/* 要点框 */
+.points{background:rgba(111,168,160,.055);border-left:2px solid rgba(111,168,160,.55);
+  border-radius:4px;padding:11px 14px;margin:12px 0 16px}
+.points .lab{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--teal);margin-bottom:6px}
+.points ul{margin:0;padding-left:0}
+.points li{list-style:none;font-size:14.5px;line-height:1.7;color:#b6b2a9;margin-bottom:4px;
+  padding-left:12px;position:relative}
+.points li::before{content:"·";position:absolute;left:0;color:rgba(200,164,90,.7)}
+/* 鉴赏：五条小标题式点评 */
+.acct{margin:16px 0 4px;padding-top:14px;border-top:1px solid rgba(51,58,69,.85)}
+.acct h5{display:flex;align-items:baseline;gap:8px;font-family:var(--sans);font-size:16.5px;
+  line-height:1.5;color:#d9d4ca;font-weight:500;letter-spacing:.04em;margin:14px 0 4px}
+.acct h5::before{content:"";width:12px;height:1px;background:rgba(200,164,90,.6);flex:0 0 auto;
+  transform:translateY(-3px)}
+.acct p{margin:0 0 4px;font-size:15px;line-height:1.72;color:#b4b0a7;padding-left:20px}
+.acct p.cap{margin:9px 0 0;font-size:12px;line-height:1.7;color:var(--ink-3);letter-spacing:.01em}
+.account .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em}
+.tag.good{color:var(--gold)}.tag.hype{color:var(--ink-2)}.tag.limit{color:var(--rust)}
+.logic{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:var(--s2) 0;
+  font-size:12px;font-family:var(--mono)}
+.cond{background:var(--card-2);border:1px solid var(--line);border-radius:4px;padding:6px 9px}
+.result{background:rgba(200,164,90,.12);border:1px solid rgba(200,164,90,.5);border-radius:4px;
+  padding:6px 9px;color:var(--gold)}
+.arrow{color:var(--gold)}
+.summary{border:1px dashed var(--line);border-radius:5px;padding:13px 15px;margin:var(--s2) 0;
+  background:rgba(255,255,255,.015);position:relative}
+.summary::before{content:"本章小结";position:absolute;top:-9px;left:13px;background:var(--bg-page);
+  padding:0 6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3)}
+.summary p{margin:0 0 .5em;font-family:var(--kai);font-style:italic;font-size:17px;line-height:1.78;color:#c6bda8}
+.summary p:last-child{margin:0}
+figure{margin:var(--s3) -16px var(--s2)}
+figure img{width:100%;display:block;background:#0e1015}
+figcaption{margin:7px 16px 0;font-size:11px;line-height:1.55;color:var(--ink-3)}
+figcaption b{color:var(--ink-2);font-weight:500}
+/* 人物主卡 */
+.pcard{background:var(--card-2);border-radius:8px;padding:16px 16px 6px;margin:var(--s3) 0;
+  border-top:2px solid rgba(111,168,160,.55)}
+.pcard .who{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--teal);margin-bottom:9px}
+.pcard .who span{color:var(--ink-3);letter-spacing:.01em;font-size:11.5px}
+.pcard .who b{color:#e6e2d9;font-family:var(--sans);font-size:19px;letter-spacing:.05em}
+/* 作品卡：置于时段之下时按容器宽度自适应两栏；嵌在人物主卡内时回落单栏 */
+.work{background:var(--card-1);border-radius:6px;padding:15px 16px;margin:0 1.2% 12px 0;
+  border-left:2px solid var(--gold);display:inline-block;width:48.4%;vertical-align:top}
+.pcard .work{display:block;width:auto;margin:0 0 12px;vertical-align:baseline}
+/* 带作品图的卡：单栏大图，宽度占满容器，竖幅按高度封顶，不裁切不变形 */
+.work.hasimg{display:block;width:auto;margin:0 0 14px}
+.work figure img{width:auto;max-width:100%;max-height:640px;display:block;margin:0 auto}
+@media (max-width:820px){.work{display:block;width:auto;margin:0 0 12px}}
+.work .no{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.14em;margin-bottom:5px}
+.work figure{margin:12px 0 4px}
+.work figure img{border-radius:4px}
+.res{padding-left:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 18px}
+.res li{margin-bottom:10px;list-style:none;padding-left:9px;border-left:1px solid rgba(200,164,90,.22)}
+@media (min-width:760px){.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res a{color:#cfae74;text-decoration:none;border-bottom:1px solid rgba(200,164,90,.35);word-break:break-all}
+.res .meta{display:block;color:var(--ink-2);font-size:14px;line-height:1.62;margin-top:2px}
+@media (min-width:760px){
+  .pcard .work{margin-left:14px}
+}
+@media (min-width:1080px){
+  .layout{display:grid;grid-template-columns:172px minmax(0,1fr);gap:44px;align-items:start}
+  .topnav{position:sticky;top:32px;display:block;background:none;border:0;padding:0;
+    margin:0;font-size:11.5px;line-height:1.75}
+  .topnav a{display:block;padding:5px 9px;border:0;border-left:2px solid transparent;border-radius:0;
+    color:var(--ink-3);white-space:normal;word-break:break-all}
+  .topnav a.on{color:var(--gold);border-left-color:var(--gold)}
+  figure{margin-right:0;margin-left:0}
+  figcaption{margin-left:0}
+}
+/* 装饰分隔 */
+.orn{display:flex;align-items:center;gap:12px;margin:38px 0 6px;color:rgba(200,164,90,.55);
+  font-family:var(--mono);font-size:10px;letter-spacing:.3em}
+.orn::before,.orn::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(200,164,90,0),rgba(200,164,90,.42),rgba(200,164,90,0))}
+/* 作品索引：章首紧凑两栏，点击跳卡 */
+.windex{margin:22px 0 8px;border-top:1px solid rgba(200,164,90,.28);border-bottom:1px solid rgba(200,164,90,.16);padding:12px 0}
+.windex .lab{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold);margin-bottom:9px}
+.windex .wl{display:grid;grid-template-columns:minmax(0,1fr);gap:3px 18px}
+@media (min-width:760px){.windex .wl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.windex a{display:block;text-decoration:none;font-size:13px;line-height:1.6;color:var(--ink-2);padding:1px 0}
+.windex a:hover .t{color:var(--gold)}
+.windex .n{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.06em;margin-right:7px}
+.windex .y{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-left:7px}
+/* 术语链接 */
+a.term{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(200,164,90,.55)}
+a.term:hover{border-bottom-color:var(--gold)}
+/* 联图（拼合块）：2/3/4 联，同一图注带，图下各自短注 */
+.gal{display:grid;gap:8px;margin:var(--s3) 0;padding:14px 16px;background:var(--card-2);border-radius:7px}
+.gal.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gal.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gal .galnote{grid-column:1/-1;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  color:var(--gold);padding-bottom:6px;border-bottom:1px solid rgba(200,164,90,.22)}
+.gal figure.gi{margin:0}
+.gal figure.gi img{width:100%;height:auto;max-height:420px;object-fit:contain;background:#0e1015;border-radius:3px}
+.gal figure.gi figcaption{margin:5px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink-3)}
+@media (max-width:900px){.gal.g2,.gal.g3,.gal.g4{grid-template-columns:minmax(0,1fr)}}
+/* 时段分隔带 */
+.band{display:flex;align-items:center;gap:14px;margin:34px 0 16px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold)}
+.band span{white-space:nowrap}
+.band::before,.band::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(200,164,90,0),rgba(200,164,90,.5),rgba(200,164,90,0))}
+/* 对位表 */
+.tw{overflow-x:auto;margin:var(--s2) 0;-webkit-overflow-scrolling:touch;
+  border-left:2px solid rgba(200,164,90,.28)}
+.tbl{width:100%;min-width:640px;border-collapse:collapse}
+.tbl th{text-align:left;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.12em;
+  color:var(--gold);padding:9px 10px;border-bottom:1px solid rgba(200,164,90,.38);white-space:nowrap}
+.tbl td{padding:10px;vertical-align:top;font-size:13.5px;line-height:1.7;color:var(--ink-2);
+  border-bottom:1px solid rgba(255,255,255,.055)}
+.tbl td:first-child{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+  color:var(--gold);white-space:nowrap}
+/* 章末分隔带 */
+.chapfoot{margin:8px 0 0;padding-bottom:56px}
+.chapfoot .rule{height:1px;margin-bottom:20px;
+  background:linear-gradient(90deg,rgba(200,164,90,.55),rgba(200,164,90,.14),rgba(200,164,90,0))}
+.chapfoot .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.chapfoot .side{flex:1 1 42%;min-width:180px}
+.chapfoot .side.next{text-align:right}
+.chapfoot .tag{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:5px}
+.chapfoot a{display:inline-block;color:#cfae74;text-decoration:none;font-family:var(--sans);
+  font-size:16px;letter-spacing:.04em;border-bottom:1px solid rgba(200,164,90,.2);padding-bottom:2px}
+.chapfoot .none{color:var(--ink-3);font-size:13px}
+.chapfoot .idx{text-align:center;flex:0 0 auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="layout"><nav class="topnav"><a href="#s1">一·这一讲覆盖哪一段</a><a href="#s2">二·时代断面：四条条件</a><a href="#s3">三·先做出来的人和画</a><a href="#s4">四·同一时间的其他门类</a><a href="#s5">五·思潮汇总：这批人共同改变了什么</a><a href="#s6">六·反方与争议</a><a href="#s7">七·观念的移交</a><a href="#s8">八·延伸资源</a><a class="gl" href="术语表.html">术语表</a></nav><main>
+<div class="masthead"><div class="kicker">十讲之五　1913—1933　抽象同时是美学纲领与社会纲领</div><h1>第五讲　不要对象：抽象与它的乌托邦</h1><div class="judge">取消对象之后，抽象一头连着画布内部的形与色，一头连着住房、校舍、宣传画和城市生活；本讲要回答它在 1915 至 1933 年间解决了什么，又被哪些体制条件收口。</div><div class="windex"><div class="lab">本讲作品索引　共 17 件</div><div class="wl"><a href="#w-05-01"><span class="n">05-01</span><span class="t">《黑方块》</span><span class="y">1915</span></a><a href="#w-05-09"><span class="n">05-09</span><span class="t">《画家式构图》</span><span class="y">1917</span></a><a href="#w-05-02"><span class="n">05-02</span><span class="t">《白上之白》</span><span class="y">1918</span></a><a href="#w-05-10"><span class="n">05-10</span><span class="t">《纯红、纯黄、纯蓝》</span><span class="y">1921</span></a><a href="#w-05-12"><span class="n">05-12</span><span class="t">《构成八号》</span><span class="y">1923</span></a><a href="#w-05-03"><span class="n">05-03</span><span class="t">《第三国际纪念塔》模型</span><span class="y">1919—1920</span></a><a href="#w-05-04"><span class="n">05-04</span><span class="t">《以红楔击白》</span><span class="y">1919—1920</span></a><a href="#w-05-11"><span class="n">05-11</span><span class="t">《普龙 19D》</span><span class="y">1920—1921</span></a><a href="#w-05-15"><span class="n">05-15</span><span class="t">布兰德 茶壶</span><span class="y">1924</span></a><a href="#w-05-14"><span class="n">05-14</span><span class="t">《光-空间调制器》</span><span class="y">1930</span></a><a href="#w-05-05"><span class="n">05-05</span><span class="t">《红黄蓝的构成》</span><span class="y">1921</span></a><a href="#w-05-13"><span class="n">05-13</span><span class="t">《第 13 号对立构成》</span><span class="y">1925—1926</span></a><a href="#w-05-06"><span class="n">05-06</span><span class="t">施罗德住宅</span><span class="y">1924</span></a><a href="#w-05-07"><span class="n">05-07</span><span class="t">包豪斯德绍校舍</span><span class="y">1925—1926</span></a><a href="#w-05-08"><span class="n">05-08</span><span class="t">萨伏伊别墅</span><span class="y">1929—1931</span></a><a href="#w-05-16"><span class="n">05-16</span><span class="t">巴塞罗那德国馆</span><span class="y">1929</span></a><a href="#w-05-17"><span class="n">05-17</span><span class="t">《立体主义与抽象艺术》谱系图表</span><span class="y">1936</span></a></div></div></div>
+<h2 id="s1">一　这一讲覆盖哪一段</h2>
+<p>这一讲覆盖<a class="term" href="术语表.html#t-15">至上主义</a>与<a class="term" href="术语表.html#t-14">构成主义</a>成形，到 1933 年<a class="term" href="术语表.html#t-17">包豪斯</a>被关闭、苏联先锋派被体制收编之间的二十余年。十七件作品分属两条线：一条从画布内部取消对象，从黑方块走到纯色三联与几何构成；一条把几何语言搬到纪念碑、宣传画、住宅、校舍、器物和展馆空间。两条线共享同一个判断：形式不是对世界的装饰，而是重建生活秩序的材料。</p>
+<p>- 1915 年 12 月，彼得格勒"0.10"末届未来派画展，马列维奇把《黑方块》挂在两墙交接的墙角，三十余件至上主义作品第一次集体露面。</p>
+<p>- 1917 年十月革命后，先锋派进入教育人民委员部与新设的工作室、学校，承担公共美术、博物馆改组和街头宣传工作。</p>
+<p>- 1919 年，格罗皮乌斯在魏玛合并<a class="term" href="术语表.html#t-38">美术学院</a>与工艺学校，包豪斯开学；同年塔特林开始第三国际纪念塔的模型设计。</p>
+<p>- 1921 年，莫斯科艺术文化研究所（INKhUK）内部围绕"构成"与"构图"分裂，生产艺术主张占据上风，一部分人转向工业设计。</p>
+<p>- 1932 年 4 月联共（布）中央通过改组文艺团体的决议；1933 年包豪斯在柏林关闭；1937 年慕尼黑举办"堕落艺术"展，<a class="term" href="术语表.html#t-40">抽象</a>作品被列为反面样本。</p>
+<p>这一讲真正被改写的，不是某一种画法，而是"艺术离开对象之后可以做什么"这个问题的答案：取消描绘之后，形式被拿来组织住房、校舍、<a class="term" href="术语表.html#t-64">海报</a>和日常用品，艺术从画布延伸到生产与生活。</p>
+<figure class="vfig"><img src="第五讲_files/v00_05-20_0.10展览现场_1915.jpg" alt="" loading="lazy"><figcaption>"0.10"末届未来派画展现场，彼得格勒，1915 年 12 月</figcaption><div class="vnote"><p>展厅墙面挂着至上主义新作，《黑方块》位于两墙交接的高处墙角；墙面与布置由艺术家自己决定，没有学院评审介入。抽象作品第一次以自办展览的方式集体露面，展出权来自艺术家群体，而不是既有机构。</p></div></figure>
+<h2 id="s2">二　时代断面：四条条件</h2>
+<h3>条件一　革命之后需要一套新的公共视觉语言</h3>
+<p>1917 年十月革命之后，新政权接手的是一套旧图像系统：圣像、贵族肖像、历史画和教堂<a class="term" href="术语表.html#t-63">壁画</a>。沙皇被推翻，这套图像的权威跟着失效；新政权要向识字率不高的民众传达口号，需要一种不依赖旧含义、可以大量印刷和张贴的视觉材料。先锋派画家进入教育人民委员部的美术部门，参与博物馆改组、学校教学和街头宣传。1920 年，莫斯科与彼得格勒的高等工艺工作室合并为 VKhUTEMAS，成为这一代艺术家的教学阵地。</p>
+<p>这一条是制度条件。抽象图形之所以被允许进入公共空间，是因为旧的委托方与审查体系暂时松动，新的宣传需求还没有形成固定风格。这批人不是被政权预先选中的御用画家；他们拿到岗位，靠的是旧体系留下的空缺。</p>
+<h3>条件二　战后住房短缺与标准化生产</h3>
+<p>第一次世界大战结束后的德国与荷兰，城市住房缺口以十万套计。魏玛共和国 1920 年代每年新建住宅的数量仍赶不上需求；手工雕花、定制木作既贵又慢，只有标准构件、预制构件和批量生产才能压低造价。建筑师与设计师因此回到材料和尺寸本身：承重墙怎么分，隔墙能不能滑动，窗用什么规格，家具能不能用钢管批量复制。</p>
+<p>装饰在这个条件下不再是审美趣味问题，而是成本问题：每一道线脚、每一块雕花都要额外人工，住房短缺的环境不负担这笔开销。这一条解释了几何化住宅为何先出现在战后重建压力大的荷兰与德国。</p>
+<h3>条件三　通神学与"回到本质"的信念</h3>
+<p>这批抽象画家多数不是先做实验、再补一套理论。他们中的相当一部分人读通神学和当时的精神科学著作，相信可见的自然世界只是表象，背后有一套恒定秩序：直线、原色、基本形才是本质。蒙德里安 1909 年加入荷兰通神学会；马列维奇把自己的体系称为"至上主义"，取最高、无对象之意；康定斯基在 1911 年前后写作《论艺术的精神》，把色彩与声音并列。</p>
+<p>这个信念提供了取消对象的依据：画一棵树是画表象，画红、黄、蓝和横竖线是在接近本质。今天读来玄学成分很重，但在当时它是认真的认识论。</p>
+<h3>条件四　印刷、海报与排印的新需求</h3>
+<p>1910 至 1920 年代，报纸、杂志、展览会海报和街头宣传画的发行量扩大。一张海报要在几秒内被路人读懂，无衬线字体、粗重的几何形、三原色与黑白对比，比旧的装饰纹样更有效。书籍封面、展览布置、舞台服装都被纳入同一套设计问题。</p>
+<p>这一条是市场与传播条件：抽象图形不只挂在美术馆里，它被印在纸上、贴在墙上，传播范围比架上绘画大得多。李西茨基的宣传画、包豪斯的海报与书籍设计，都是在这个条件下出现的。</p>
+<div class="logic"><div class="cond">旧图像系统失效</div><div class="arrow">→</div><div class="cond">新政权需要可印刷的公共视觉</div><div class="arrow">→</div><div class="result">抽象图形进入宣传与教学</div></div><div class="logic"><div class="cond">住房短缺</div><div class="arrow">→</div><div class="cond">标准构件批量生产</div><div class="arrow">→</div><div class="cond">装饰成为成本问题</div><div class="arrow">→</div><div class="result">建筑回到平面、构件与尺寸</div></div><div class="logic"><div class="cond">通神学与精神理论</div><div class="arrow">→</div><div class="cond">相信基本形与原色是本质</div><div class="arrow">→</div><div class="result">绘画可以离开自然对象</div></div><div class="logic"><div class="cond">报刊与海报发行量扩大</div><div class="arrow">→</div><div class="cond">几何形与无衬线字体提高阅读速度</div><div class="arrow">→</div><div class="result">抽象语言进入平面设计</div></div>
+<h2 id="s3">三　先做出来的人和画</h2>
+<p>这一节按问题分三组：第一组留在画布内部，看对象被取消之后画面还剩下什么；第二组离开画布，看抽象形如何转成构件、宣传画、<a class="term" href="术语表.html#t-24">装置</a>与器物；第三组进入建筑、日常用品与博物馆制度。人物卡平铺在各组作品之后，不再包住作品卡。</p>
+<h3>组一　取消对象：至上主义、纯色与几何构成（1915—1923）</h3>
+<p>这一组处理画布内部的问题：对象取消之后，画面还剩下什么。从 1915 年的黑方块到 1921 年的纯色三联，几条路线把绘画里的再现、情感抒发和颜色含义依次抽掉；康定斯基同期在包豪斯把形与色整理成可讲授的形式语法。</p>
+<div class="work hasimg" id="w-05-01"><div class="no">05-01</div><h4>《黑方块》｜1915</h4>
+<p>1915 年 12 月 19 日，彼得格勒"0.10"末届未来派画展开幕，马列维奇把《黑方块》挂在两面墙交接的高处墙角——俄国家庭里这个位置原本供圣像。三十余件至上主义作品集体露面，目录里他写了宣言式文字，宣布绘画旧秩序清零。画布 79.5 厘米见方，布面油画；黑块不是匀净平涂，宽笔触留下厚薄，颜料干裂出细纹，边缘用白灰色几种色料收边。画面没有人、没有风景、没有故事，黑方块压住中心。次年本努瓦撰文把展览称为渎神；按当时常识，一幅画应有可辨认题材与完整素描。这张画的位置比画面更关键：它占据了旧画像所在的位置，而不是把旧画像变得更抽象。</p><figure><img src="第五讲_files/w02_05-01_黑方块_整幅_tretyakov.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>证明一幅画可以什么都不像，仍作为一幅画成立。</p><h5>好在哪（可指认的地方）</h5><p>黑块边缘不齐，笔触与裂纹可见；无透视、无光源方向，重量全靠色块在白底上的位置压住。</p><h5>吹在哪（可疑之处）</h5><p>"极简主义的祖宗"是后来追认；他要做的是精神开端，不是设计意义上的简洁。</p><h5>影响为何大</h5><p>为此后取消对象的作品提供先例，接过去的更多是设计师与建筑师。</p><h5>局限在哪</h5><p>冲击很大程度来自墙角位置；离开 1915 年展厅语境，复制品上只剩一块黑。</p><p class="cap"><b>你去看的时候</b>：边缘是否齐整；笔触与裂纹；边框用了哪几种颜色。</p><p class="cap"><b>图注</b>：卡济米尔·马列维奇，《黑方块》，1915，布面油画，79.5×79.5 厘米，莫斯科特列季亚科夫画廊。</p></div>
+<div class="work hasimg" id="w-05-09"><div class="no">05-09</div><h4>《画家式构图》｜1917</h4>
+<p>布面油画，80×98 厘米，纽约现代艺术博物馆藏（藏品号 14.1958）。</p>
+<p>波波娃 1916 年加入马列维奇的至上主义小组，这组"画家式构图"把<a class="term" href="术语表.html#t-10">立体主义</a>分解来的平面叠成浅容器式结构。红、灰、粉与白的几何面互相切入，黑色竖条压在红色大三角之后；与至上主义常见的敞亮白底不同，她的形被收紧在很浅的空间里，边缘朝外顶出。1921 年之后她转向纺织与舞台服装设计。后来美术史把她看作构成主义先声之一，但这张画仍停留在画面内部，没有进入生产。</p>
+<p><b>图注</b>：柳博芙·波波娃，《画家式构图》，1917，布面油画，80×98 厘米，纽约现代艺术博物馆。</p><figure><img src="第五讲_files/w04_05-09_波波娃画家式构图_整幅_moma.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-05-02"><div class="no">05-02</div><h4>《白上之白》｜1918</h4>
+<p>1918 年，革命进入第二年，马列维奇把同一条路又往前推了一步。《白上之白》画一个白方块，放在微微偏暖的白底上，方块略微倾斜。画面减到只剩两种白：区分形不靠线条、不靠黑边，只靠两块白之间极细微的冷暖差别和笔触方向——方块的白偏冷偏亮，底的白偏暖偏灰；退后几步看边界几乎溶化，凑近看画布纹理和笔痕把形留在那里。画面 79.4 厘米见方，1935 年由纽约现代艺术博物馆购入。黑方块还承认"黑"是一种颜色；这张画把颜色也抽掉了，对象减到零之后还能减到白与白的关系。它在印刷品和屏幕上几乎失效，两块白的冷暖差只有在原作灯光下才能读出来。</p><figure><img src="第五讲_files/w05_05-02_白上之白_整幅_moma.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>把对象减到零之后再减一层，证明绘画可以只保留颜色之间的细微关系。</p><h5>好在哪（可指认的地方）</h5><p>两块白的冷暖差是唯一边界；笔触方向与画布纹理把倾斜方块留在白底上，无线条勾边。</p><h5>吹在哪（可疑之处）</h5><p>"绘画的终结"是后人判断；他要的不是没有画，而是不指涉外部世界的画。</p><h5>影响为何大</h5><p>先例通向后来的单色画与<a class="term" href="术语表.html#t-20">极少主义</a>，也影响雕塑对空间重量的处理。</p><h5>局限在哪</h5><p>复制品无法还原色差，离开原作几乎无法判断；信息量极低，评价依赖上下文。</p><p class="cap"><b>你去看的时候</b>：退后看边界是否还在；凑近看两块白的冷暖差别；方块倾斜的方向朝哪一边。</p><p class="cap"><b>图注</b>：卡济米尔·马列维奇，《至上主义构成：白上之白》，1918，布面油画，79.4×79.4 厘米，纽约现代艺术博物馆。</p></div>
+<div class="work hasimg" id="w-05-10"><div class="no">05-10</div><h4>《纯红、纯黄、纯蓝》｜1921</h4>
+<p>三联画，布面油画，每幅 62.5×52.5 厘米，藏莫斯科罗德琴科与斯捷潘诺娃档案。</p>
+<p>1921 年 9 月莫斯科"5×5=25"展览上，罗德琴科展出红、黄、蓝三块纯色画布。他后来回忆，自己把绘画推到逻辑终点，只留下基本颜色，"每一块面就是一块面，不再有再现"。这与马列维奇的精神取向不同：黑方块指向形而上开端，纯色三联指向材料与颜色本身的分析。展览之后，罗德琴科基本放弃架上绘画，转入摄影、海报、书籍设计与工业布置。后来的单色画与极少主义常把这件作品引为先例，但它在 1921 年的直接后果，是作者自己走出画室。</p>
+<p><b>图注</b>：亚历山大·罗德琴科，《纯红、纯黄、纯蓝》，1921，布面油画三联，每幅 62.5×52.5 厘米，莫斯科罗德琴科与斯捷潘诺娃档案。</p><figure><img src="第五讲_files/w07_05-10_罗德琴科纯色三联_整幅_1921.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-05-12"><div class="no">05-12</div><h4>《构成八号》｜1923</h4>
+<p>布面油画，140.3×200.7 厘米，所罗门·古根海姆博物馆纽约藏（藏品号 37.262）。</p>
+<p>康定斯基 1922 年到魏玛包豪斯任教，教壁画与形式理论；《构成八号》完成于 1923 年 7 月，是他战后自认的高峰之一。画面铺满圆、半圆、三角、直线与棋盘格，左上深色圆盘压住构图，其余形沿斜线与弧线往来；颜色不再服务情绪表现，而像乐谱音符按位置和重量排列。他同期写作《点线面》，把这些元素整理成可讲授的形式语法。这件作品 1929 年由古根海姆一行在德绍画室购得，是该馆收藏的第一幅康定斯基。</p>
+<p><b>图注</b>：瓦西里·康定斯基，《构成八号》，1923 年 7 月，布面油画，140.3×200.7 厘米，所罗门·古根海姆博物馆纽约。</p><figure><img src="第五讲_files/w08_05-12_构成八号_整幅_guggenheim.jpg" alt="" loading="lazy"></figure></div>
+<div class="pcard"><div class="who"><b>卡济米尔·马列维奇</b><span>　1879—1935　俄国，至上主义的提出者</span></div><p>马列维奇生于基辅，波兰裔家庭。早年画<a class="term" href="术语表.html#t-05">印象派</a>，转入立体主义与<a class="term" href="术语表.html#t-11">未来主义</a>式的形体分解。1915 年前后他判定绘画继续模仿自然已走到头，必须把对象整个拿掉，只留形、色与白底的关系；这套体系称为至上主义。十月革命后在维捷布斯克与莫斯科的学校任教，是李西茨基的老师。1920 年代后期画面重新出现人物与农民形象，这一段转向至今有不同评价。</p></div>
+<div class="pcard"><div class="who"><b>亚历山大·罗德琴科</b><span>　1891—1956　俄国，构成主义画家、摄影师与平面设计师</span></div><p>罗德琴科生于圣彼得堡附近，早年在莫斯科绘画雕塑建筑学校学习，先接触至上主义，1918 年前后做黑上加黑系列。1921 年 INKhUK 分裂时他站在构成与生产一边，宣布作为审美装置的构图已经过时，转而设计海报、摄影与展览布置。他的摄影放弃平视，用斜俯与仰拍把街道和建筑拍成对角线结构。1920 年代中期之后逐渐被体制边缘化，后期主要从事摄影与广告设计。</p></div>
+<div class="band"><span>组二 · 从画布到构件、宣传画与器物</span></div>
+<h3>组二　离开画布：构成主义与平面传播（1919—1930）</h3>
+<p>这一组离开画布：材料被做成悬挂构件，抽象形被印上宣传画，再转译为介于平面与建筑之间的空间构成；到 1920 年代后期，这套语言进入机械装置与日用器物。</p>
+<div class="work hasimg" id="w-05-03"><div class="no">05-03</div><h4>《第三国际纪念塔》模型｜1919—1920</h4>
+<p>1919 年起，塔特林受革命美术委员会委托，为第三国际设计一座纪念性建筑；1920 年 11 月模型在彼得格勒展出，缩尺模型高约六米。设计图上是一座向一侧倾斜的钢架螺旋塔，计划高约四百米，超过当时的埃菲尔铁塔；两条金属螺旋线缠绕上升，内部悬挂三个玻璃体：立方体每年自转一周作会议大厅，金字塔每月转一周，圆柱体每天转一周作信息发布与广播空间。这座塔没有建成，战后材料短缺，原模型后来佚失；今天看到的是后世按图纸与照片的复原模型。作品要解决的问题是：纪念塔能不能不用柱式、不用雕像，用结构本身表达革命。加博曾批评这种把实用与纯艺术混在一起的做法。</p><figure><img src="第五讲_files/w12_05-03_第三国际纪念塔模型_整幅_pompidou.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>证明纪念性可以由结构与功能承担，不必借助柱式、雕像和古典符号。</p><h5>好在哪（可指认的地方）</h5><p>螺旋钢架把上升动势做成结构本身；三个玻璃体按年、月、日三种转速分层。</p><h5>吹在哪（可疑之处）</h5><p>从未建成，影响发生在图纸、模型与记录里；四百米尺度在当时技术条件下近乎不可行。</p><h5>影响为何大</h5><p>构成主义的样板，后来"结构即形式"的建筑与装置都从这条线索取法。</p><h5>局限在哪</h5><p>纸面建筑无法验证使用；转动机构、广播设备与钢架的结合停留在设想阶段。</p><p class="cap"><b>你去看的时候</b>：螺旋线缠绕的方向；三个玻璃体分别挂在什么高度；钢架与内部空间怎么穿插。</p><p class="cap"><b>图注</b>：弗拉基米尔·塔特林，《第三国际纪念塔》模型，1919—20 年设计，现存为后世复原模型（木与金属，蓬皮杜中心藏 1979 年复原件，高 420 厘米；特列季亚科夫画廊藏 1993—94 年复原件）。</p></div>
+<div class="work hasimg" id="w-05-04"><div class="no">05-04</div><h4>《以红楔击白》｜1919—1920</h4>
+<p>1919 至 1920 年俄国内战期间，李西茨基在维捷布斯克为西线政治部出版机构制作宣传画。画面用红、黑两色石版印刷：白色圆被红色楔形从左上方刺入，楔形切断圆周，旁边散落短线、小点和小三角，四角排着俄文标语。它不画士兵、不画旗帜，进攻的意思完全靠形与形的关系完成：红楔是锐角，方向明确；白圆是闭合整体，被突破之后裂开。作品由 UNOVIS 群体在维捷布斯克印行，早期印本分藏莫斯科俄罗斯国家图书馆、伦敦泰特美术馆等机构。在它之前宣传画的标准做法是<a class="term" href="术语表.html#t-39">写实</a>人物加标语；李西茨基证明不需要人物，几何关系本身就能传达冲突与胜负。这张画的含义依赖标题与内战语境，脱离题名，两个形只是两块几何。</p><figure><img src="第五讲_files/w14_05-04_以红楔击白_整幅_lithograph.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>让抽象图形直接承担政治宣传，证明不画人物、不画旗帜也能传达冲突胜负。</p><h5>好在哪（可指认的地方）</h5><p>红楔锐角方向明确，白圆被切断后裂开；对比全靠形的关系，无写实细节。</p><h5>吹在哪（可疑之处）</h5><p>常被简化成"先锋艺术支持革命"的图解；这批人此后很快被体制边缘化，宣传身份不等于庇护。</p><h5>影响为何大</h5><p>平面设计转折点：海报、封面、展览布置从此可以用纯几何。</p><h5>局限在哪</h5><p>含义依赖题名与内战语境；早期印本少，传播主要靠后世重印与画册。</p><p class="cap"><b>你去看的时候</b>：楔形的角度和刺入方向；红与白、黑三块的面积比例；俄文标语排在什么位置。</p><p class="cap"><b>图注</b>：埃尔·李西茨基，《以红楔击白》，1919—20，彩色石版宣传画，多版本分藏莫斯科俄罗斯国家图书馆、伦敦泰特美术馆等机构。</p></div>
+<div class="work hasimg" id="w-05-11"><div class="no">05-11</div><h4>《普龙 19D》｜1920—1921</h4>
+<p>综合材料（石膏底、油彩、清漆、蜡笔、彩纸、砂纸、坐标纸、卡纸、金属漆与金属箔）贴于胶合板，97.5×97.2 厘米，纽约现代艺术博物馆藏（藏品号 172.1953，凯瑟琳·S·德雷尔遗赠）。</p>
+<p>"普龙"（Proun）是李西茨基自造的缩写，大意是"为确立新事物而作的设计"。这张画把至上主义的方块与圆画成轴测投影：杆件悬浮在浅灰空间里，圆环斜穿画面，形与形之间留出可进入的深度。它既不是平面构图，也不是建筑图纸，而是两者之间的转译样本。1922 年李西茨基到柏林，普龙系列通过刊物与展览传到荷兰与德国，直接影响<a class="term" href="术语表.html#t-16">风格派</a>周围的建筑师与包豪斯早期教学。</p>
+<p><b>图注</b>：埃尔·李西茨基，《普龙 19D》，1920 或 1921，综合材料贴于胶合板，97.5×97.2 厘米，纽约现代艺术博物馆。</p><figure><img src="第五讲_files/w16_05-11_普龙19D_整幅_moma.jpg" alt="" loading="lazy"></figure></div>
+<figure class="vfig"><img src="第五讲_files/v17_05-29_普龙房间_1923复原.jpg" alt="" loading="lazy"><figcaption>李西茨基《普龙房间》1923 年展览布置的后世复原（凡·阿贝博物馆）</figcaption><div class="vnote"><p>墙面由黑、灰、白的横竖块与木条组成，杆件从左右墙体伸到房间内部；顶面有天窗光线。这个空间是普龙系列的三维版本：抽象形不再挂在墙上，而是被布置成观众可以走进去的房间，抽象由此进入展览设计。</p></div></figure>
+<div class="work hasimg" id="w-05-15"><div class="no">05-15</div><h4>布兰德 茶壶｜1924</h4>
+<p>镍银与乌木，17.8×22.8 厘米，纽约现代艺术博物馆藏（藏品号 186.1958.1a-c），包豪斯金属车间制作。</p>
+<p>布兰德 1923 年进入包豪斯金属车间，这把壶是她早期设计：半圆壶身、拱形提梁配乌木握把、短直流嘴、十字形三足，没有纹饰，形体由几个基本几何面拼成。它是车间作业进入日用品的样本，几何语言第一次落到一件可使用的器物上。当时包豪斯多数产品仍停留在课堂原型阶段，批量生产有限；这把壶后来成为现代设计史常被引用的物件，也常被简化为"包豪斯风格"的符号。它作为经典设计被反复复制，是战后设计史追认的结果。</p>
+<p><b>图注</b>：玛丽安·布兰德，茶壶，1924，镍银与乌木，17.8×22.8 厘米，纽约现代艺术博物馆，包豪斯金属车间。</p><figure><img src="第五讲_files/w18_05-15_布兰德茶壶_整幅_moma.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-05-14"><div class="no">05-14</div><h4>《光-空间调制器》｜1930</h4>
+<p>金属、木材、玻璃与电动机；原作藏哈佛布施-赖辛格博物馆，1974 年复原件藏柏林包豪斯档案，复原件约 201×75×75 厘米。</p>
+<p>这件装置在圆盘上竖起穿孔金属圆片、玻璃棒、金属网与螺旋，底部电动机带动三组部件转动，光线穿过构件在墙面投下变化的影子。莫霍利-纳吉 1923 年接手包豪斯金属车间，主张艺术研究材料、光与工业技术，不再追求个人手感。作品 1930 年完成并首次公开展出；原作后来材料老化、机械失灵，今天展出的多为按图纸与照片复原的版本。美术史把它看作最早的动态雕塑之一，也是抽象从视觉对象转向机械与光环境的环节。</p>
+<p><b>图注</b>：拉兹洛·莫霍利-纳吉，《光-空间调制器》（舞台光具），1930 年设计，金属、木材、玻璃与电动机，哈佛布施-赖辛格博物馆藏原作，柏林包豪斯档案藏 1974 年复原件。</p><figure><img src="第五讲_files/w19_05-14_光空间调制器_整幅_harvard.jpg" alt="" loading="lazy"></figure></div>
+<div class="pcard"><div class="who"><b>弗拉基米尔·塔特林</b><span>　1885—1953　俄国，构成主义的早期代表</span></div><p>塔特林生于乌克兰，早年当过水手，学过绘画与舞台布景。1913 年前后接触毕加索的<a class="term" href="术语表.html#t-27">拼贴</a>与立体构成，开始把木头、金属、线等真实材料组合成脱离画幅的构件。他反对把艺术当作个人情感抒发，主张研究材料本身的表现力，自称"材料文化"。十月革命后在雕塑与建筑之间工作，第三国际纪念塔是他最出名的设计。</p></div>
+<div class="pcard"><div class="who"><b>埃尔·李西茨基</b><span>　1890—1941　俄国，画家、建筑师与平面设计师</span></div><p>李西茨基生于斯摩棱斯克，学过建筑，也做过教师。1919 年到维捷布斯克艺术学校任教，跟随马列维奇接触至上主义，同时把几何语言转成可印刷、可传播的平面形式。普龙系列把抽象形画成轴测投影，介于平面与建筑之间。他承担宣传画、书籍装帧、展览布置与字体设计，是把抽象从架上搬进日常传播的关键人物，1941 年去世。</p></div>
+<div class="pcard"><div class="who"><b>拉兹洛·莫霍利-纳吉</b><span>　1895—1946　匈牙利，包豪斯金属车间导师，摄影师与装置作者</span></div><p>莫霍利-纳吉生于匈牙利，参加过一战，战后在柏林接触构成主义与<a class="term" href="术语表.html#t-12">达达</a>。1923 年接替伊顿主持包豪斯金属车间，参与基础课教学和丛书编辑；与妻子露西娅做物影照片，研究光、材料与机械。1928 年离开包豪斯到柏林开平面设计工作室，1934 年流亡英国，1937 年赴芝加哥创办新包豪斯，1946 年去世。他把艺术当作材料与技术的实验，而不是个人表现。</p></div>
+<div class="band"><span>组三 · 抽象进入住宅、器物与展览制度</span></div>
+<h3>组三　落成秩序：住宅、校舍、展馆与博物馆谱系（1917—1936）</h3>
+<p>这一组处理抽象如何落成生活秩序：先在绘画上确立普遍平衡的规则，再由建筑师转译成住宅、校舍与展馆空间；1936 年巴尔在纽约的展览把这批欧洲作品编成谱系，抽象由此进入博物馆的收藏与展览制度。</p>
+<div class="work hasimg" id="w-05-05"><div class="no">05-05</div><h4>《红黄蓝的构成》｜1921</h4>
+<p>1917 年《风格》杂志在荷兰创刊，蒙德里安是理论核心。他主张艺术脱离个别自然物象，转向普遍关系；画里只保留横竖线、原色和中性色，不对称地安排色块，靠重量的平衡而不是对称达到稳定。1921 年秋天他在巴黎画下这张 59.5 厘米见方的布面油画，今藏海牙库斯博物馆。画面被黑线切成大小不等的格子：左上大红压住画面，右上黄，右下蓝，左下黑，其余是白与灰；格子面积不均，线的粗细有别，大红块被周边的白、黑与蓝托住。这张画解决的问题是：一幅画能不能只靠直线与三原色达到平衡。它后来被简化成"格子"标签，通神学依据和构图推敲常被抹掉；三原色加网格被市场与媒体转成通行视觉语言，一旦变成墙纸和时装图案，张力就被稀释成风格。</p><figure><img src="第五讲_files/w24_05-05_红黄蓝的构成_整幅_kunstmuseum.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>证明只靠横竖线与三原色、中性色，可以在不对称安排下达到画面平衡。</p><h5>好在哪（可指认的地方）</h5><p>格子面积不均、黑线粗细有别，大红块的重量由周边白、黑、蓝压住。</p><h5>吹在哪（可疑之处）</h5><p>被简化成"格子"之后，通神学依据和构图推敲被抹掉；它追求普遍秩序，不是装饰图案。</p><h5>影响为何大</h5><p>同行取法、进入设计教学、被市场媒体转成通行语言、被追认成几何抽象源头。</p><h5>局限在哪</h5><p>语言普及为图案后失去张力；复制到墙纸和包装上，只剩形式套路。</p><p class="cap"><b>你去看的时候</b>：比较各格面积是否相等；黑线粗细有没有差别；大红块为什么偏在左上而画面不歪。</p><p class="cap"><b>图注</b>：皮特·蒙德里安，《以大红色平面、黄、黑、灰与蓝构成》，1921，布面油画，59.5×59.5 厘米，海牙库斯博物馆（原市立博物馆）。</p></div>
+<div class="work hasimg" id="w-05-13"><div class="no">05-13</div><h4>《第 13 号对立构成》｜1925—1926</h4>
+<p>布面油画，49.9×50 厘米，佩吉·古根海姆收藏，威尼斯藏（藏品号 76.2553.41）。</p>
+<p>凡·杜斯堡是《风格》杂志创办人之一，1924 年前后他放弃蒙德里安坚持的横竖线，把斜线和菱形引入构图，自称"元素主义"，主张用斜向方向的正负中和制造动态。这张画由黑、白、灰、浅蓝、红、黄的等腰三角形切成，重心偏在左侧中轴之外，画面保持平衡但不稳定。蒙德里安认为这是对新造型主义的背叛，不久退出风格派群体。它说明几何抽象内部关于"静态普遍秩序"与"动态张力"的分歧，是对抽象目的的不同判断。</p>
+<p><b>图注</b>：特奥·凡·杜斯堡，《第 13 号对立构成》，1925—26，布面油画，49.9×50 厘米，佩吉·古根海姆收藏，威尼斯。</p><figure><img src="第五讲_files/w26_05-13_第13号对立构成_整幅_guggenheim.jpg" alt="" loading="lazy"></figure></div>
+<figure class="vfig"><img src="第五讲_files/v27_05-24_风格杂志创刊号封面_1917.jpg" alt="" loading="lazy"><figcaption>《风格》杂志创刊号封面，1917 年 10 月，胡扎尔设计，代尔夫特出版</figcaption><div class="vnote"><p>绿色几何字形与方块构成封面，下方排印刊物全名与编辑、出版信息；封面设计本身已是风格派图形语言。这份刊物是风格派的组织载体：理论、作品与平面设计通过同一本杂志传播到荷兰之外。</p></div></figure>
+<div class="work hasimg" id="w-05-06"><div class="no">05-06</div><h4>施罗德住宅｜1924</h4>
+<p>1924 年乌得勒支，施罗德住宅落成。业主特鲁斯·施罗德-施拉德带着三个孩子，希望一栋能展示荷兰先锋艺术、同时方便日常使用的住宅。里特维尔德把房子做成一组穿插的平面：外墙以白、灰为主，窗与门边框用红、黄、蓝、黑标出，水平板与竖板向外挑出，互相错开。室内更关键：二层没有砌死的隔墙，用滑动墙板分隔，白天打开连成一片，晚上合上分成几间卧室；家具与隔墙、开口一起设计，空间随使用方式改变。它把蒙德里安式构图变成可使用的空间，色块与直线不是贴在墙上的装饰，而是平面、构件和开口本身。房子后来被列为世界遗产，是风格派建筑最完整的实物样本。批评也很实在：居住体验被几何语言压过，家具必须定制；这套做法普及之后，开放平面变成现代住宅套路，激进感就淡了。</p><figure><img src="第五讲_files/w28_05-06_施罗德住宅_外观_utrecht.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>把风格派平面构图转成可居住的三维空间，证明开放平面与滑动隔墙可以满足家庭使用。</p><h5>好在哪（可指认的地方）</h5><p>水平板与竖板互相挑出错开；色彩只点在边框和杆件上；隔墙可滑动，空间随开合改变。</p><h5>吹在哪（可疑之处）</h5><p>常被当作"<a class="term" href="术语表.html#t-33">形式主义</a>"样板，实际上滑动隔墙来自家庭生活的实际考虑。</p><h5>影响为何大</h5><p>现代住宅开放平面由此定调，战后大量住宅与公共建筑沿用这套组织方式。</p><h5>局限在哪</h5><p>生活习惯被几何秩序约束，家具必须配套定制；普及后实验性让位于标准化套路。</p><p class="cap"><b>你去看的时候</b>：外墙的线框和色块标在哪些构件上；水平板与竖板怎么错开；二层隔墙能不能滑动、开合后空间怎么变。</p><p class="cap"><b>图注</b>：赫里特·里特维尔德，施罗德住宅，1924，乌得勒支，现为世界遗产与可参观住宅。</p></div>
+<div class="work hasimg" id="w-05-07"><div class="no">05-07</div><h4>包豪斯德绍校舍｜1925—1926</h4>
+<p>1919 年格罗皮乌斯在魏玛合并美术学院与工艺学校，包豪斯开学。学生先上基础课，摸材料、做色轮、练构成，再进木工、金工、纺织、印刷、壁画等车间跟师傅做实物。1923 年学校办第一次公开展览，主题"艺术与技术：一个新的统一"。1925 年学校被迫迁到德绍，新校舍 1926 年落成。建筑群按功能分成车间翼、行政与教学翼、学生宿舍，各有独立入口；车间朝街一面是整面玻璃幕墙，室内工作从街上就能看见；屋顶平，外墙没有线脚与雕刻。这栋建筑解决的问题是：一所学校能不能把教学法直接盖成建筑，体块划分对应课程与生产分区。需要澄清，"包豪斯风格"作为商业样式是战后营销造出来的；学校办学十四年，多数产品是课堂作业而非量产商品。</p><figure><img src="第五讲_files/w30_05-07_包豪斯德绍校舍_外观_gropius.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>把教学法落成建筑：基础课、车间与功能分区直接体现在体块、入口和玻璃面上。</p><h5>好在哪（可指认的地方）</h5><p>车间翼整面玻璃幕墙展示室内工作；体块各有入口，平屋顶、无线脚。</p><h5>吹在哪（可疑之处）</h5><p>"包豪斯风格"是战后商业营销标签；办学十四年，多数产品是课堂作业。</p><h5>影响为何大</h5><p>设计教育基本模型——基础课加车间加展览——由此确立，全球沿用。</p><h5>局限在哪</h5><p>教学设想与社会现实脱节，学校最终被政治关闭；方法被简化成样式后，反风格主张被反过来消费。</p><p class="cap"><b>你去看的时候</b>：三个体块怎么分开、入口各在哪一面；玻璃幕墙朝哪一面；外墙有没有一处装饰线脚。</p><p class="cap"><b>图注</b>：瓦尔特·格罗皮乌斯，包豪斯德绍校舍，1925—26，德国德绍，现为世界遗产与包豪斯档案机构所在地。</p></div>
+<div class="gal g2"><div class="galnote">包豪斯车间：基础课之后，学生在木工与编织车间做实物</div><figure class="gi"><img src="第五讲_files/g32_0_05-25_包豪斯木工工坊学生_1928.jpg" alt="" loading="lazy"><figcaption>木工工坊，埃德蒙·科莱恩摄，德绍，1928—29</figcaption></figure><figure class="gi"><img src="第五讲_files/g32_1_05-26_包豪斯编织工坊_1928.jpg" alt="" loading="lazy"><figcaption>编织工坊学生合影，德绍，1928</figcaption></figure></div>
+<figure class="vfig"><img src="第五讲_files/v33_05-28_法古斯工厂_1913历史照片.jpg" alt="" loading="lazy"><figcaption>格罗皮乌斯与迈耶合作设计的法古斯工厂，阿尔费尔德，1911 年建成，1913 年前后历史照片</figcaption><div class="vnote"><p>转角用整片玻璃幕墙包住，柱肋收在转角内侧，立面没有传统檐口与基座。包豪斯校舍的平面与体量做法已有工业建筑先例：玻璃转角和标准构件先出现在工厂，再进入学校与住宅。</p></div></figure>
+<div class="work hasimg" id="w-05-08"><div class="no">05-08</div><h4>萨伏伊别墅｜1929—1931</h4>
+<p>1928 年柯布西耶在巴黎近郊普瓦西接受萨伏伊夫妇委托，1929 年动工，1931 年建成。别墅是他"新建筑五点"的样本：底层用柱子架空，主体退进；屋顶做成平台花园；室内平面自由分隔；立面开连续横向长条窗；外墙不承重，自由布置。房子是白色长方体量，搁在一排底层柱上，横向窗把草地和树林切成长卷；二层动线沿中轴展开，屋顶平台留作日光活动。这套做法把住宅按机器逻辑组织：标准化构件、功能分区、可复制原型，不再受传统立面约束。建成之后的记录并不全是赞美：业主长期抱怨屋顶漏水、墙面潮湿，供暖与密封在当时材料条件下没有解决好。房子 1959 年一度被列入拆除计划，经抗议才保住，后列为法国国家古迹，2016 年列入世界遗产。局限在于，生活习惯、地方气候和材料条件被简化成功能条目，这套模式在湿热多雨地区屡屡出现漏水与隔热问题。</p><figure><img src="第五讲_files/w34_05-08_萨伏伊别墅_外观_poissy.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>把住宅组织成可复制的现代原型：架空、自由平面、横向长条窗、屋顶平台与自由立面。</p><h5>好在哪（可指认的地方）</h5><p>主体退进底层柱上，白色长方体量完整；横向长窗把景色切成长卷；动线沿中轴贯穿。</p><h5>吹在哪（可疑之处）</h5><p>被当作"现代生活样板"，但业主长期受漏水和潮气困扰，工程性能在当时材料条件下并不成熟。</p><h5>影响为何大</h5><p>国际风格住宅范本，战后欧洲与第三世界住宅建设大量取法这套体量与平面。</p><h5>局限在哪</h5><p>生活习惯、地方气候被简化成功能条目；离开特定材料和气候条件复制后易出围护与隔热问题。</p><p class="cap"><b>你去看的时候</b>：底层与二层的体量关系；屋顶平台留作什么用；横向长条窗的比例和连续长度。</p><p class="cap"><b>图注</b>：勒·柯布西耶与皮埃尔·让纳雷，萨伏伊别墅，1929—31，普瓦西，法国国家古迹，2016 年列入世界遗产。</p></div>
+<div class="work hasimg" id="w-05-16"><div class="no">05-16</div><h4>巴塞罗那德国馆｜1929</h4>
+<p>1929 年巴塞罗那国际博览会德国馆，密斯·凡·德·罗与莉莉·赖希合作设计；原为临时建筑，1930 年 1 月拆除，1983—1986 年按图纸与原址基础重建。</p>
+<p>德国馆为一战后的德国提供一个现代文化形象：水平挑出的平屋顶，石灰华石墙、绿色大理石与玻璃隔墙自由分段，水池里立科尔贝雕塑。空间不靠房间划分，而由墙面和柱位引导穿行，材料本身成为装饰。它原本是临时展亭，博览会结束后拆除，只存图纸与照片；1980 年代密斯·凡·德·罗基金会在原址重建，重建在建筑史里一直有真伪争议。馆内用的是昂贵石材与手工工艺，极简是材料与节点的奢侈结果，不是成本压缩的产物。</p>
+<p><b>图注</b>：密斯·凡·德·罗、莉莉·赖希，巴塞罗那德国馆，1929，巴塞罗那，1983—86 年原址重建，密斯·凡·德·罗基金会管理。</p><figure><img src="第五讲_files/w36_05-16_巴塞罗那德国馆_外观_mies.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-05-17"><div class="no">05-17</div><h4>《立体主义与抽象艺术》谱系图表｜1936</h4>
+<p>展览图录护封，纽约现代艺术博物馆 1936 年第 46 号展览，3 月 2 日至 4 月 19 日。</p>
+<p>这不是一件绘画，而是一张展览制度的样本。MoMA 首任馆长巴尔为《立体主义与抽象艺术》展览准备了谱系图：横向年份从 1890 排到 1935，塞尚、修拉、立体主义、未来主义、至上主义、构成主义、风格派、包豪斯各成节点，红线标出两条抽象线索。展览汇集近四百件绘画、雕塑、建筑、家具、舞台设计与印刷品。图表把十几年分散的流派编成一部可讲解的现代艺术史，此后博物馆陈列与教材大体沿用这条叙事；先锋派原本各自宣言、互相争执，进入<a class="term" href="术语表.html#t-29">白盒子</a>展厅之后，被排成一条有先后、有谱系的发展线。</p>
+<p><b>图注</b>：阿尔弗雷德·H·巴尔 Jr.，《抽象艺术的发展》谱系图表，载《立体主义与抽象艺术》展览图录护封，纽约现代艺术博物馆，1936。</p><figure><img src="第五讲_files/w37_05-17_巴尔抽象艺术发展图表_图录封面_moma.jpg" alt="" loading="lazy"></figure></div>
+<div class="pcard"><div class="who"><b>皮特·蒙德里安</b><span>　1872—1944　荷兰，新造型主义的提出者</span></div><p>蒙德里安生于阿默斯福特，父亲是小学教师。早年是荷兰风景画家，1911 年到巴黎接触立体主义，画面逐步分解为方块与直线。1917 年与凡·杜斯堡等人创办《风格》杂志，提出新造型主义：只用水平线、垂直线和红黄蓝三原色，加黑白灰，追求普遍平衡。他 1909 年加入通神学会，相信直线与原色指向可见世界背后的恒定秩序，1944 年在纽约去世。</p></div>
+<div class="pcard"><div class="who"><b>特奥·凡·杜斯堡</b><span>　1883—1931　荷兰，风格派创办人之一，元素主义提出者</span></div><p>凡·杜斯堡出身画家，1917 年在莱顿创办《风格》杂志，团结蒙德里安、乌德、胡扎尔等人。他同时写作、排印、做建筑与舞台设计，是群体的理论组织者。1924 年前后引入斜线，另立元素主义，与蒙德里安的横竖教条分裂；1926 年设计奥贝特舞厅的色彩与墙面构成。1931 年在达沃斯去世，风格派刊物随他停办。</p></div>
+<div class="pcard"><div class="who"><b>赫里特·里特维尔德</b><span>　1888—1964　荷兰，家具匠出身的风格派建筑师</span></div><p>里特维尔德是乌得勒支人，早年随父做家具，受过木作训练。1918 年为风格派设计红黄蓝椅，把蒙德里安式色块与直线用到家具上。1924 年为施罗德-施拉德一家设计乌得勒支住宅，把平面构图转成三维空间。他不是学院训练出来的建筑师，设计方法来自材料、节点和使用方式。</p></div>
+<div class="pcard"><div class="who"><b>瓦尔特·格罗皮乌斯</b><span>　1883—1969　与　勒·柯布西耶　1887—1965　两种现代主义建筑</span></div><p>格罗皮乌斯生于柏林，建筑师家庭，1911 年设计法古斯工厂，把玻璃幕墙用于工业建筑；1919 年创办包豪斯，路线是学校、车间与标准化生产。柯布西耶是瑞士人，少年时学过雕刻与制表，后自学建筑，1920 年代提出"住宅是居住的机器"，路线是住宅原型、模数与城市规划。两人都用白墙、平屋顶、横向窗和几何体量；差别在于格罗皮乌斯把<a class="term" href="术语表.html#t-01">现代主义</a>做成教学与集体工作方法，柯布西耶把它做成可复制的住宅范型。</p></div>
+<div class="pcard"><div class="who"><b>密斯·凡·德·罗</b><span>　1886—1969　德国，现代主义建筑师，包豪斯末任校长</span></div><p>密斯生于亚琛，未受学院完整训练，早年在柏林建筑事务所工作，1920 年代初参与柏林先锋建筑圈子。1929 年与赖希合作巴塞罗那德国馆，1930 年接任包豪斯校长，1933 年学校关闭后离开德国，1937 年赴美国，后主持伊利诺伊理工学院建筑系。他把建筑简化到柱、板、玻璃与材料本色，追求节点与比例的精确，更看重单个空间与材料品质。</p></div>
+<h2 id="s4">四　同一时间的其他门类</h2>
+<p>绘画之外，同一个年代的其他门类也在处理同一道题：去掉既有叙事与装饰形式，按结构、材料或关系重新组织。</p>
+<h3>建筑：去掉柱式与线脚之后</h3>
+<p>除了本讲三件住宅与校舍，密斯·凡·德·罗 1929 年在巴塞罗那为世博会设计的德国馆，用自由平面、大理石与玻璃隔墙把空间打开；这座馆后来拆除，只存图纸与照片。现代建筑的共同选择是去掉柱式、线脚与浮雕，让体量、材料和开窗方式自己说话。</p>
+<h3>音乐：取消调性中心</h3>
+<p>音乐在同一时期取消调性中心。勋伯格 1920 年代初发展出十二音技法：十二个半音按预先排定的序列使用，不再围绕主音协和展开。听众的反应与看抽象画相近——旋律找不到着落，和声不再提供稳定感。可辨识的主题与传统曲式，对应绘画里的风景、人物与故事。</p>
+<h3>文学与戏剧：抽掉因果</h3>
+<p>文学上，卡夫卡 1915 年出版《变形记》，人醒来变成甲虫，日常因果被抽掉，只剩下处境。戏剧与舞台上，施莱默 1922 年在斯图加特首演《三人芭蕾》，演员穿上几何形状的服装，身体被改成圆盘、圆柱和条纹柱，舞台按数学调度；它不演情节，只展示形体与空间的关系。</p>
+<figure class="vfig"><img src="第五讲_files/v43_05-23_三人芭蕾_1922.jpg" alt="" loading="lazy"><figcaption>奥斯卡·施莱默，《三人芭蕾》，1922 年首演于斯图加特，舞台服装与场面历史照片</figcaption><div class="vnote"><p>台上演员的服装被改成圆盘、竖条和球体，头部与四肢隐在构件后面；队形分组排列，没有可以辨认的剧情人物。它与抽象绘画处理的是同一道题：去掉叙事与写实形象之后，形体、颜色和动作本身能不能成立。</p></div></figure>
+<h3>摄影：镜头被当成构成工具</h3>
+<p>摄影在 1920 年代进入构成主义实验。罗德琴科等人放弃平视角度，从楼顶斜俯、从地面仰拍，用对角线与不对称构图把日常建筑和街道拍成几何结构。莫霍利-纳吉在包豪斯做物影照片，不经过镜头直接把物件放在相纸上曝光，摄影不再负责记录体面场面，而是参与形式研究。</p>
+<figure class="vfig"><img src="第五讲_files/v44_05-27_罗德琴科消防梯_1925.jpg" alt="" loading="lazy"><figcaption>亚历山大·罗德琴科，《消防梯》，选自《米亚斯尼茨卡亚大街的房子》系列，1925 年，银盐照片</figcaption><div class="vnote"><p>仰视角度下消防梯的杆件直插画面上方，人物攀在梯架之间，建筑边缘压在左右两侧；地平线被刻意放倒，稳定感交给斜线和网格。构成主义的几何语言已经离开画布，进入日常街景的观看方式。</p></div></figure>
+<figure class="vfig"><img src="第五讲_files/v45_05-21_包豪斯1923展览海报_schmidt.jpg" alt="" loading="lazy"><figcaption>约斯特·施密特，包豪斯 1923 年魏玛展览海报，石版与排印设计</figcaption><div class="vnote"><p>画面由红、黑、灰的圆弧、直线和色块拼成，展览名称、日期与地点嵌在几何形里；字体没有装饰笔画。抽象语言已经进入平面传播：海报先靠形与色被读到，文字信息排在其次。</p></div></figure>
+<h3>电影：剪辑承担意思</h3>
+<p>电影把"构成"用在剪辑上。爱森斯坦 1925 年拍《战舰波将金号》，敖德萨阶梯一段约六分钟：沙皇军队沿阶梯列队向下推进，市民向上逃，镜头一个接一个切换。机位有全景纵深、母亲抱中弹儿子的中景、老妇的近景和婴儿车滑落的镜头；每个镜头停留一两秒，上下两个方向的运动始终对冲。这段方法他称为<a class="term" href="术语表.html#t-28">蒙太奇</a>冲突：两个镜头相撞产生第三个意思，这个意思不在任何单镜头里。</p>
+<figure class="vfig"><img src="第五讲_files/v46_05-22_战舰波将金号_敖德萨阶梯_1925.jpg" alt="" loading="lazy"><figcaption>《战舰波将金号》，爱森斯坦导演，1925 年，敖德萨阶梯段落剧照</figcaption><div class="vnote"><p>阶梯上躺卧着逃散的人群，婴儿车停在台阶中段；画面是黑白默片质感，人群沿纵深排列。它与构成主义共享同一条方法：单个构件不承担全部意义，意义在构件之间的关系里生成。</p><p>1929 年维尔托夫拍《持摄影机的人》，把摄影机自己写进片子：分屏、定格、快慢速和跳切。两部片子对应本讲两条线：一条把形式当工程，剪辑按力学安排；一条把形式当宣言。它们都不是抽象画，但都取消了"如实记录"这个前提。</p></div></figure>
+<h2 id="s5">五　思潮汇总：这批人共同改变了什么</h2>
+<p>这批人共享的做法成形于 1915 至 1925 年：画面上取消自然对象，只保留基本形、原色与中性色；作品从画布延伸到材料、构件、家具、海报和建筑；强调实验、车间与教学，而不是个人天才的表现。三条线索各有名称：至上主义是马列维奇 1915 年前后提出的；构成主义在 1920 年前后的俄国工作小组里成形，强调构件与材料；新造型主义是蒙德里安与《风格》群体 1917 年之后使用的名称，主张横竖线与原色的普遍平衡。这些词起初都是内部自称，后来被教科书收编为流派标签。</p>
+<p>制度这一层，当时就生效。1915 年 0.10 展览由艺术家自己布展；1923 年包豪斯展览把车间作品与建筑模型公开展出。学院评审在这些圈子里不起作用，展出权靠自办展览和群体刊物。赞助上，俄国岗位来自教育部门，包豪斯经费来自地方政府，荷兰风格派主要靠私人订购与杂志传播。到 1936 年，巴尔在纽约现代艺术博物馆的展览把分散流派纳入统一陈列，白盒子展厅开始承担筛选、命名和写史的职能。</p>
+<p>教学这一层也当时落地。VKhUTEMAS 与包豪斯把基础课、车间制写进课程，材料研究、构成练习成为入学后的第一轮训练，这一条沿用到战后设计教育。</p>
+<p>市场这一层在当时最弱。俄国先锋作品在国内几乎没有画商市场，包豪斯多数产品是课堂作业；几何抽象进入画廊与<a class="term" href="术语表.html#t-43">拍卖</a>体系，主要是 1930 年代以后经巴黎与纽约转手。</p>
+<div class="points"><div class="lab">本节要点</div><ul><li>共同点不是画得空，而是取消对象之后，用形、色、材料和构件重新组织画面与日常</li><li>三条线索：至上主义（画面内部）、构成主义（材料与生产）、新造型主义（普遍平衡）</li><li>制度与教学当时生效，市场与运动追认大多晚于作品年代</li><li>抽象在这一讲同时是美学纲领与社会纲领，两条线索在 1920 年代中期之后分道扬镳</li></ul></div>
+<h2 id="s6">六　反方与争议</h2>
+<h3>学院与机构的理由</h3>
+<p>学院一方的标准有技术依据：素描造型是否准确，空间透视是否成立，画面是否完成，题材是否值得入画。按这套标准，黑方块没有形象，白上之白看不清边界，宣传画没有人物，建筑没有装饰线脚，都属于不合格。1915 年本努瓦的批评对照的是圣像与历史画的观看传统：墙角那个位置该供圣徒，而不是一块黑布。包豪斯受到的地方议会质疑，集中在车间产品能不能变成可销售的东西。这些理由在旧体系仍承担教化职能时是成立的，问题在于旧体系赖以成立的条件正在消失。</p>
+<h3>同行内部的分歧</h3>
+<p>同行之间的反对往往更具体。1920 年加博与佩夫斯纳发表《<a class="term" href="术语表.html#t-59">现实主义</a>宣言》，反对构成派把艺术变成实用物件，主张保留精神内核；1921 年 INKhUK 内部围绕"构图"与"构成"分裂：至上主义一方在平面上研究空间安排，构成主义一方从平面进入真实空间与现代材料。包豪斯内部，伊顿的神秘主义路线与格罗皮乌斯的工业路线对立多年，伊顿 1923 年离开。这些分歧不是意气之争，各自守着一套关于艺术目的的判断。</p>
+<h3>审查与公众</h3>
+<p>审查一端在 1930 年代收口。1932 年 4 月联共（布）中央通过《关于改组文学艺术团体》的决议，解散拉普等独立团体，把各类艺术家并入统一协会；1934 年第一次全苏作家代表大会确立社会主义现实主义为基本方法，抽象被归入"形式主义"批判。德国方面，包豪斯 1932 年被德绍市政府解散，1933 年在柏林关闭；1937 年 7 月慕尼黑举办"堕落艺术"展，从各博物馆没收现代作品，作为反面样本向公众展示。公众层面的抱怨一直存在："这也算画"的质疑针对可辨认度与完成度，与学院标准同源。判断一件抽象作品，仍然要看它解决了什么问题，而不是只看抽到什么程度。</p>
+<figure class="vfig"><img src="第五讲_files/v48_05-30_堕落艺术展第三展厅_1937.jpg" alt="" loading="lazy"><figcaption>1937 年慕尼黑"堕落艺术"展第三展厅，格奥尔格·舍德尔摄，1937 年 7 月</figcaption><div class="vnote"><p>墙上错落挂着绘画，雕塑立在白色方座上，墙面写满引文与嘲讽性标语；作品被摘掉画框，旁边标注来源博物馆与收购价格。抽象与表现主义作品在德国不是被直接销毁，而是先被编入一个反面展厅，用陈列方式和文字说明完成定性。</p></div></figure>
+<h2 id="s7">七　观念的移交</h2>
+<p>这一讲送走的旧观念是：画必须有一个可描绘的对象，房子与器物必须加装饰才算完整。换上的观念是：形式可以自我立法，美按比例、构件与功能组织，艺术离开对象之后仍能承担秩序建设。留给下一讲的难题是：如果连对象都不必有，那么"艺术"这个词本身还剩下什么——什么东西有资格被称作艺术品，又由谁来判定。</p>
+<h2 id="s8">八　延伸资源</h2>
+<div class="lab">一　馆方藏品页</div><ul class="res"><li><a href="https://www.tretyakovgallery.ru" target="_blank" rel="noopener">马列维奇《黑方块》</a><span class="meta">莫斯科特列季亚科夫画廊藏品入口，1915 年 0.10 展览首展的至上主义开端。</span></li><li><a href="https://www.moma.org/collection/works/80385" target="_blank" rel="noopener">马列维奇《白上之白》</a><span class="meta">纽约现代艺术博物馆藏品页，1918 年单色白块与白底的冷暖差。</span></li><li><a href="https://www.theartstory.org/artist/tatlin-vladimir/" target="_blank" rel="noopener">塔特林《第三国际纪念塔》模型</a><span class="meta">The Art Story 塔特林艺术家条目，1919—20 年未建成方案与后世复原模型记录。</span></li><li><a href="https://www.tate.org.uk" target="_blank" rel="noopener">李西茨基《以红楔击白》</a><span class="meta">泰特美术馆藏品页，1919—20 年彩色石版宣传画。</span></li><li><a href="https://www.moma.org/collection/works/78444" target="_blank" rel="noopener">波波娃《画家式构图》</a><span class="meta">纽约现代艺术博物馆藏品页，1917 年油彩画布，80×98 厘米。</span></li><li><a href="https://www.moma.org/collection/works/79040" target="_blank" rel="noopener">李西茨基《普龙 19D》</a><span class="meta">纽约现代艺术博物馆藏品页，1920 或 1921 年综合材料胶合板，97.5×97.2 厘米。</span></li><li><a href="https://www.guggenheim.org/artwork/1924" target="_blank" rel="noopener">康定斯基《构成八号》</a><span class="meta">所罗门·古根海姆博物馆藏品页，1923 年 7 月油彩画布，140.3×200.7 厘米。</span></li><li><a href="https://www.guggenheim.org/artwork/1080" target="_blank" rel="noopener">凡·杜斯堡《第 13 号对立构成》</a><span class="meta">古根海姆博物馆佩吉·古根海姆收藏（威尼斯），1925—26 年油彩画布，49.9×50 厘米。</span></li><li><a href="https://www.moma.org/collection/works/2438" target="_blank" rel="noopener">布兰德 茶壶</a><span class="meta">纽约现代艺术博物馆建筑与设计藏品页，1924 年镍银与乌木，包豪斯金属车间。</span></li></ul>
+<div class="lab">二　建筑、家具与设计</div><ul class="res"><li><a href="https://www.kunstmuseum.nl" target="_blank" rel="noopener">蒙德里安《以大红色平面、黄、黑、灰与蓝构成》</a><span class="meta">海牙库斯博物馆藏品页，1921 年，59.5×59.5 厘米。</span></li><li><a href="https://www.centraalmuseum.nl" target="_blank" rel="noopener">里特维尔德 施罗德住宅</a><span class="meta">乌得勒支中央博物馆与世界遗产资料，1924 年开放平面与滑动隔墙。</span></li><li><a href="https://www.bauhaus-dessau.de" target="_blank" rel="noopener">包豪斯德绍校舍</a><span class="meta">包豪斯德绍基金会，1925—26 年格罗皮乌斯设计，玻璃车间翼与功能分区。</span></li><li><a href="https://www.villa-savoye.fr" target="_blank" rel="noopener">萨伏伊别墅</a><span class="meta">法国普瓦西官方古迹站点，1929—31 年建成，现代住宅五要点样本。</span></li><li><a href="https://www.bauhaus.de/entdecken/objekte/lichtrequisit-einer-elektrischen-buehne-rekonstruktion-nach-dem-original/" target="_blank" rel="noopener">莫霍利-纳吉《光-空间调制器》</a><span class="meta">柏林包豪斯档案藏品页，1930 年原作，1974 年复原件。</span></li><li><a href="https://www.archdaily.com/109135/ad-classics-barcelona-pavilion-mies-van-der-rohe" target="_blank" rel="noopener">密斯·凡·德·罗与赖希 巴塞罗那德国馆</a><span class="meta">ArchDaily 经典建筑条目，1929 年世博会德国馆，1983—86 年原址重建。</span></li></ul>
+<div class="lab">三　展览档案与影像</div><ul class="res"><li><a href="https://www.moma.org/research/archives/finding-aids/Barrf" target="_blank" rel="noopener">巴尔《立体主义与抽象艺术》展览</a><span class="meta">纽约现代艺术博物馆档案，1936 年第 46 号展览与巴尔谱系图表。</span></li><li><a href="https://www.bpb.de" target="_blank" rel="noopener">1937 年慕尼黑"堕落艺术"展</a><span class="meta">德国联邦公民教育资料馆档案，被没收现代作品的公开展示与归类方式。</span></li><li><a href="https://www.loc.gov/film-and-videos" target="_blank" rel="noopener">爱森斯坦《战舰波将金号》</a><span class="meta">1925 年苏联默片，敖德萨阶梯段落的蒙太奇教学样本，国会图书馆影视档案可检索。</span></li></ul>
+<div class="summary"><p>1915 年到 1933 年间，一批俄国、荷兰与德国的艺术家先后取消画面上的自然对象。至上主义从黑方块走到白上之白，把绘画减到形与色的关系；构成主义把材料与构件从画布带进模型、宣传画和工业设计；新造型主义用横竖线与三原色寻求普遍平衡；包豪斯与现代住宅把这套语言落到校舍、家具和住宅原型上。抽象在这一阶段同时是美学纲领和社会纲领，一头连着画布，一头连着住房、校舍、海报与城市生活。1930 年代两端收口：苏联以决议统一文艺方法，纳粹以展览清除现代作品，包豪斯关闭。这一讲留下的直接问题是，对象取消之后，艺术的边界由谁划定。</p></div><div class="orn">◆</div><div class="chapfoot"><div class="rule"></div><div class="row"><div class="side prev"><span class="tag">上一讲·1905—1914</span><a href="第四讲.html">第四讲　把世界拆开</a></div><div class="idx">◈</div><div class="side next"><span class="tag">下一讲·1917—1930</span><a href="第六讲.html">第六讲　小便器凭什么进美术馆</a></div></div></div>
+</main></div></div></body></html>

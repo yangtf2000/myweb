@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>扒着门缝看现代艺术</title>
+<style>
+:root{
+  --bg-page:#12141a; --card-1:#1e222b; --card-2:#252b36; --card-3:#2d343f;
+  --line:#333a45; --ink-1:#d8d5cd; --ink-2:#aaa79f; --ink-3:#7d7a73;
+  --gold:#c8a45a; --teal:#6fa8a0; --rust:#b5645a;
+  --s1:.4rem; --s2:.75rem; --s3:1.3rem; --s4:1.8rem;
+  --serif:"Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC",sans-serif;
+  --kai:"STKaiti","KaiTi","楷体",serif;
+  --mono:"JetBrains Mono","Consolas",monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg-page);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg-page);color:var(--ink-1);font-family:var(--serif);
+     font-size:15.5px;font-weight:330;line-height:1.68;letter-spacing:.02em;
+     -webkit-font-smoothing:antialiased;overflow-x:hidden}
+b,strong{font-weight:500;color:#eae6dd}
+.shell{max-width:1280px;margin:0 auto;padding:0 16px 48px}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(18,20,26,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  margin:0 -16px;padding:7px 16px;display:flex;gap:6px;overflow-x:auto;
+  scrollbar-width:none;font-family:var(--mono);font-size:11px}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{flex:0 0 auto;color:var(--ink-3);text-decoration:none;padding:4px 9px;
+  border:1px solid var(--line);border-radius:14px;white-space:nowrap}
+.topnav a.on{color:var(--gold);border-color:rgba(200,164,90,.55)}
+.topnav a.gl{margin-left:auto;color:var(--teal);border-color:rgba(111,168,160,.4)}
+.masthead{padding:26px 0 16px;border-bottom:1px solid var(--line);margin-bottom:var(--s3)}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);margin-bottom:9px}
+h1{font-family:var(--sans);font-size:clamp(28px,8vw,40px);line-height:1.28;
+   letter-spacing:.05em;margin:0 0 11px;font-weight:400;color:#e6e2d9}
+.judge{border-left:1px solid rgba(200,164,90,.5);padding-left:12px;font-family:var(--kai);
+  color:#cfae74;font-size:16.5px;line-height:1.7;margin:0 0 8px}
+/* 层级铁律：任何标题字号必须大于正文 15.5px，层级越高越大 */
+h2{font-family:var(--sans);font-size:clamp(22px,5vw,26px);line-height:1.4;
+   letter-spacing:.08em;font-weight:500;color:#e8e4db;margin:var(--s4) 0 var(--s1);position:relative}
+h2::before{content:"";display:block;width:24px;height:1px;background:rgba(200,164,90,.75);margin-bottom:11px}
+h3{font-family:var(--sans);font-size:clamp(18px,4vw,21px);line-height:1.45;
+   letter-spacing:.05em;font-weight:500;color:#ddd9d0;margin:var(--s3) 0 var(--s1)}
+h4{font-family:var(--sans);font-size:18.5px;letter-spacing:.04em;color:#ddd9d0;
+   line-height:1.45;margin:0 0 8px;font-weight:500}
+h4.gold{color:var(--gold)}
+h5{font-family:var(--sans);font-size:17px;letter-spacing:.03em;color:#d5d1c8;
+   line-height:1.45;margin:0 0 8px;font-weight:400}
+p{margin:0 0 var(--s2);color:var(--ink-1)}
+ul{margin:0 0 var(--s2);padding-left:1.1em}
+ul li{margin-bottom:5px;color:var(--ink-2);font-size:15px}
+.block{background:var(--card-1);border-radius:6px;padding:15px 16px;margin:var(--s2) 0;
+  border-left:2px solid var(--gold);border-top:1px solid var(--line)}
+.note{background:var(--card-3);border-radius:4px;padding:11px 13px;margin:var(--s2) 0;border-left:2px solid var(--rust)}
+.lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;color:var(--teal);margin:0 0 8px;font-weight:500}
+.lab.gold{color:var(--gold)}
+.account .row{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;align-items:baseline;
+  font-size:14.5px;margin-bottom:7px;line-height:1.62}
+/* 图版组 */
+.plate{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0 8px}
+.plate figure{margin:0;background:var(--card-1);border-radius:5px;overflow:hidden;border:1px solid rgba(51,58,69,.9)}
+.plate img{width:100%;height:190px;object-fit:cover;display:block;background:#0e1015}
+.plate figcaption{margin:0;padding:8px 10px 9px;font-size:11.5px;line-height:1.55;color:var(--ink-3)}
+.vfig{margin:14px 0 10px}
+.vfig img{display:block;max-width:100%;max-height:560px;width:auto;height:auto;margin:0 auto;border-radius:4px;background:#0e1015}
+.vfig figcaption{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--ink-3)}
+.vfig .vnote{margin-top:7px;padding-left:10px;border-left:2px solid rgba(200,164,90,.35)}
+.vfig .vnote p{margin:0 0 6px;font-size:13px;line-height:1.78;color:#b3afa7}
+/* 要点框 */
+.points{background:rgba(111,168,160,.055);border-left:2px solid rgba(111,168,160,.55);
+  border-radius:4px;padding:11px 14px;margin:12px 0 16px}
+.points .lab{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--teal);margin-bottom:6px}
+.points ul{margin:0;padding-left:0}
+.points li{list-style:none;font-size:14.5px;line-height:1.7;color:#b6b2a9;margin-bottom:4px;
+  padding-left:12px;position:relative}
+.points li::before{content:"·";position:absolute;left:0;color:rgba(200,164,90,.7)}
+/* 鉴赏：五条小标题式点评 */
+.acct{margin:16px 0 4px;padding-top:14px;border-top:1px solid rgba(51,58,69,.85)}
+.acct h5{display:flex;align-items:baseline;gap:8px;font-family:var(--sans);font-size:16.5px;
+  line-height:1.5;color:#d9d4ca;font-weight:500;letter-spacing:.04em;margin:14px 0 4px}
+.acct h5::before{content:"";width:12px;height:1px;background:rgba(200,164,90,.6);flex:0 0 auto;
+  transform:translateY(-3px)}
+.acct p{margin:0 0 4px;font-size:15px;line-height:1.72;color:#b4b0a7;padding-left:20px}
+.acct p.cap{margin:9px 0 0;font-size:12px;line-height:1.7;color:var(--ink-3);letter-spacing:.01em}
+.account .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em}
+.tag.good{color:var(--gold)}.tag.hype{color:var(--ink-2)}.tag.limit{color:var(--rust)}
+.logic{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:var(--s2) 0;
+  font-size:12px;font-family:var(--mono)}
+.cond{background:var(--card-2);border:1px solid var(--line);border-radius:4px;padding:6px 9px}
+.result{background:rgba(200,164,90,.12);border:1px solid rgba(200,164,90,.5);border-radius:4px;
+  padding:6px 9px;color:var(--gold)}
+.arrow{color:var(--gold)}
+.summary{border:1px dashed var(--line);border-radius:5px;padding:13px 15px;margin:var(--s2) 0;
+  background:rgba(255,255,255,.015);position:relative}
+.summary::before{content:"本章小结";position:absolute;top:-9px;left:13px;background:var(--bg-page);
+  padding:0 6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3)}
+.summary p{margin:0 0 .5em;font-family:var(--kai);font-style:italic;font-size:17px;line-height:1.78;color:#c6bda8}
+.summary p:last-child{margin:0}
+figure{margin:var(--s3) -16px var(--s2)}
+figure img{width:100%;display:block;background:#0e1015}
+figcaption{margin:7px 16px 0;font-size:11px;line-height:1.55;color:var(--ink-3)}
+figcaption b{color:var(--ink-2);font-weight:500}
+/* 人物主卡 */
+.pcard{background:var(--card-2);border-radius:8px;padding:16px 16px 6px;margin:var(--s3) 0;
+  border-top:2px solid rgba(111,168,160,.55)}
+.pcard .who{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--teal);margin-bottom:9px}
+.pcard .who span{color:var(--ink-3);letter-spacing:.01em;font-size:11.5px}
+.pcard .who b{color:#e6e2d9;font-family:var(--sans);font-size:19px;letter-spacing:.05em}
+/* 作品卡：置于时段之下时按容器宽度自适应两栏；嵌在人物主卡内时回落单栏 */
+.work{background:var(--card-1);border-radius:6px;padding:15px 16px;margin:0 1.2% 12px 0;
+  border-left:2px solid var(--gold);display:inline-block;width:48.4%;vertical-align:top}
+.pcard .work{display:block;width:auto;margin:0 0 12px;vertical-align:baseline}
+/* 带作品图的卡：单栏大图，宽度占满容器，竖幅按高度封顶，不裁切不变形 */
+.work.hasimg{display:block;width:auto;margin:0 0 14px}
+.work figure img{width:auto;max-width:100%;max-height:640px;display:block;margin:0 auto}
+@media (max-width:820px){.work{display:block;width:auto;margin:0 0 12px}}
+.work .no{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.14em;margin-bottom:5px}
+.work figure{margin:12px 0 4px}
+.work figure img{border-radius:4px}
+.res{padding-left:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 18px}
+.res li{margin-bottom:10px;list-style:none;padding-left:9px;border-left:1px solid rgba(200,164,90,.22)}
+@media (min-width:760px){.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res a{color:#cfae74;text-decoration:none;border-bottom:1px solid rgba(200,164,90,.35);word-break:break-all}
+.res .meta{display:block;color:var(--ink-2);font-size:14px;line-height:1.62;margin-top:2px}
+@media (min-width:760px){
+  .pcard .work{margin-left:14px}
+}
+@media (min-width:1080px){
+  .layout{display:grid;grid-template-columns:172px minmax(0,1fr);gap:44px;align-items:start}
+  .topnav{position:sticky;top:32px;display:block;background:none;border:0;padding:0;
+    margin:0;font-size:11.5px;line-height:1.75}
+  .topnav a{display:block;padding:5px 9px;border:0;border-left:2px solid transparent;border-radius:0;
+    color:var(--ink-3);white-space:normal;word-break:break-all}
+  .topnav a.on{color:var(--gold);border-left-color:var(--gold)}
+  figure{margin-right:0;margin-left:0}
+  figcaption{margin-left:0}
+}
+/* 装饰分隔 */
+.orn{display:flex;align-items:center;gap:12px;margin:38px 0 6px;color:rgba(200,164,90,.55);
+  font-family:var(--mono);font-size:10px;letter-spacing:.3em}
+.orn::before,.orn::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(200,164,90,0),rgba(200,164,90,.42),rgba(200,164,90,0))}
+/* 作品索引：章首紧凑两栏，点击跳卡 */
+.windex{margin:22px 0 8px;border-top:1px solid rgba(200,164,90,.28);border-bottom:1px solid rgba(200,164,90,.16);padding:12px 0}
+.windex .lab{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold);margin-bottom:9px}
+.windex .wl{display:grid;grid-template-columns:minmax(0,1fr);gap:3px 18px}
+@media (min-width:760px){.windex .wl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.windex a{display:block;text-decoration:none;font-size:13px;line-height:1.6;color:var(--ink-2);padding:1px 0}
+.windex a:hover .t{color:var(--gold)}
+.windex .n{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.06em;margin-right:7px}
+.windex .y{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-left:7px}
+/* 术语链接 */
+a.term{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(200,164,90,.55)}
+a.term:hover{border-bottom-color:var(--gold)}
+/* 联图（拼合块）：2/3/4 联，同一图注带，图下各自短注 */
+.gal{display:grid;gap:8px;margin:var(--s3) 0;padding:14px 16px;background:var(--card-2);border-radius:7px}
+.gal.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gal.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gal .galnote{grid-column:1/-1;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  color:var(--gold);padding-bottom:6px;border-bottom:1px solid rgba(200,164,90,.22)}
+.gal figure.gi{margin:0}
+.gal figure.gi img{width:100%;height:auto;max-height:420px;object-fit:contain;background:#0e1015;border-radius:3px}
+.gal figure.gi figcaption{margin:5px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink-3)}
+@media (max-width:900px){.gal.g2,.gal.g3,.gal.g4{grid-template-columns:minmax(0,1fr)}}
+/* 时段分隔带 */
+.band{display:flex;align-items:center;gap:14px;margin:34px 0 16px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold)}
+.band span{white-space:nowrap}
+.band::before,.band::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(200,164,90,0),rgba(200,164,90,.5),rgba(200,164,90,0))}
+/* 对位表 */
+.tw{overflow-x:auto;margin:var(--s2) 0;-webkit-overflow-scrolling:touch;
+  border-left:2px solid rgba(200,164,90,.28)}
+.tbl{width:100%;min-width:640px;border-collapse:collapse}
+.tbl th{text-align:left;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.12em;
+  color:var(--gold);padding:9px 10px;border-bottom:1px solid rgba(200,164,90,.38);white-space:nowrap}
+.tbl td{padding:10px;vertical-align:top;font-size:13.5px;line-height:1.7;color:var(--ink-2);
+  border-bottom:1px solid rgba(255,255,255,.055)}
+.tbl td:first-child{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+  color:var(--gold);white-space:nowrap}
+/* 章末分隔带 */
+.chapfoot{margin:8px 0 0;padding-bottom:56px}
+.chapfoot .rule{height:1px;margin-bottom:20px;
+  background:linear-gradient(90deg,rgba(200,164,90,.55),rgba(200,164,90,.14),rgba(200,164,90,0))}
+.chapfoot .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.chapfoot .side{flex:1 1 42%;min-width:180px}
+.chapfoot .side.next{text-align:right}
+.chapfoot .tag{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:5px}
+.chapfoot a{display:inline-block;color:#cfae74;text-decoration:none;font-family:var(--sans);
+  font-size:16px;letter-spacing:.04em;border-bottom:1px solid rgba(200,164,90,.2);padding-bottom:2px}
+.chapfoot .none{color:var(--ink-3);font-size:13px}
+.chapfoot .idx{text-align:center;flex:0 0 auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="layout"><nav class="topnav"><a href="#s1">一·这一讲覆盖哪一段</a><a href="#s2">二·时代断面：四条条件</a><a href="#s3">三·十五件作品：墙面、档案与验收</a><a href="#s4">四·同一时间的其他门类</a><a href="#s5">五·思潮汇总：这批人共同改变了什么</a><a href="#s6">六·反方与争议</a><a href="#s7">七·观念的移交</a><a href="#s8">八·延伸资源</a><a class="gl" href="术语表.html">术语表</a></nav><main>
+<div class="masthead"><div class="kicker"></div><h1>扒着门缝看现代艺术</h1><div class="windex"><div class="lab">本讲作品索引　共 15 件</div><div class="wl"><a href="#w-07-02"><span class="n">07-02</span><span class="t">《底特律工业》</span><span class="y">1932—1933</span></a><a href="#w-07-09"><span class="n">07-09</span><span class="t">《美国文明史诗》</span><span class="y">1932—1934</span></a><a href="#w-07-10"><span class="n">07-10</span><span class="t">《热带美洲》</span><span class="y">1932</span></a><a href="#w-07-06"><span class="n">07-06</span><span class="t">《文明宫（意大利文明宫）》</span><span class="y">1938—1942</span></a><a href="#w-07-03"><span class="n">07-03</span><span class="t">《美国哥特式》</span><span class="y">1930</span></a><a href="#w-07-11"><span class="n">07-11</span><span class="t">《七月干草》</span><span class="y">1943</span></a><a href="#w-07-12"><span class="n">07-12</span><span class="t">《夜游者》</span><span class="y">1942</span></a><a href="#w-07-04"><span class="n">07-04</span><span class="t">《移民母亲》</span><span class="y">1936</span></a><a href="#w-07-13"><span class="n">07-13</span><span class="t">《佃农肖像（弗洛伊德·伯勒斯）》</span><span class="y">1936</span></a><a href="#w-07-14"><span class="n">07-14</span><span class="t">《死亡、女人与孩子》</span><span class="y">1910，约 1931 年后印行</span></a><a href="#w-07-07"><span class="n">07-07</span><span class="t">《怒吼吧，中国！》</span><span class="y">1935</span></a><a href="#w-07-01"><span class="n">07-01</span><span class="t">《格尔尼卡》</span><span class="y">1937</span></a><a href="#w-07-05"><span class="n">07-05</span><span class="t">《"堕落艺术"展现场》</span><span class="y">1937</span></a><a href="#w-07-15"><span class="n">07-15</span><span class="t">《意志的胜利》（剪辑现场）</span><span class="y">1934—1935</span></a><a href="#w-07-08"><span class="n">07-08</span><span class="t">《大独裁者》</span><span class="y">1940</span></a></div></div></div>
+<p>标题：第七讲　墙、镜头与立场：1929—1939 年间的<a class="term" href="术语表.html#t-57">公共艺术</a>与政治表达</p>
+<p>副标题：大萧条、左右翼宣传与现代艺术的社会介入</p>
+<p>问题线：<a class="term" href="术语表.html#t-63">壁画</a>委托、地方主义与<a class="term" href="术语表.html#t-39">写实</a>、纪实摄影与<a class="term" href="术语表.html#t-42">版画</a>传播、官方陈列与政治影像</p>
+<p>年代：1921—1939（重点 1930—1938）</p>
+<h2 id="s1">一　这一讲覆盖哪一段</h2>
+<p>这一讲覆盖 1921 年墨西哥壁画起步到 1939 年前后的十余年，重点放在 1930—1938 年。纪年上略有延伸：墨西哥壁画从 1921 年开始，苏联与意大利的纪念性建设延续到 1930 年代后期，个别绘画和影片完成于 1940 年前后；延伸是为了看清问题线的前后衔接，阅读时仍以 1930—1938 年的制度环境为主要参照。可以先记住五个时间点：</p>
+<p>- 1921 年起，墨西哥教育部组织壁画运动，里维拉、奥罗斯科、西凯罗斯在财政部、学校和公共建筑墙面绘制革命历史与劳动者形象。</p>
+<p>- 1929 年股市崩盘，大萧条改变艺术家与公众的关系；1933 年前后罗斯福新政设立联邦艺术资助渠道，绘画、壁画、摄影和戏剧获得政府委托与档案支持。</p>
+<p>- 1936 年，兰格在加州尼波莫豌豆采摘工人营地拍下《移民母亲》；同年埃文斯在亚拉巴马州黑尔县拍摄佃农家庭，两组照片先后进入 FSA 国家档案。</p>
+<p>- 1937 年 4 月格尔尼卡遭空袭，毕加索受西班牙共和国委托为巴黎世博会西班牙馆作画；同年慕尼黑"堕落艺术展"开幕，官方另办大德意志艺术展划定正面标准。</p>
+<p>- 1935 年《意志的胜利》在柏林首映；1940 年卓别林《大独裁者》上映，两部影片在同一套电影工业制度中采取相反立场。</p>
+<p>这一段要争的不是某一种画法，而是图像在什么制度里被生产、复制和陈列。画面出现工人、农民、母亲或战争难民，只说明作者进入了这些题材；立场还要看叙述视角、委托方与传播渠道，以及作品最终被放在哪套制度里。此前各讲讨论画面语言如何从再现走向变形，本讲追问的是作品完成之后进入了什么渠道：被委托进公共建筑，被收入国家档案，在报刊画册中复制流通，还是被陈列制度归入反面标准。形式分析仍然必要，但不能替代对委托方、传播渠道和陈列位置的核查。</p>
+<h2 id="s2">二　时代断面：四条条件</h2>
+<h3>条件一　大萧条把公众议题推到画面前方</h3>
+<p>1929 年股市崩盘后，美国失业人数在 1933 年前后达到高峰，农业价格下跌，流动工人和佃农问题进入公众视野。画廊和私人收藏收缩，公共委托、报社约稿、政府档案和影展成为图像进入社会的主要通道。罗斯福新政设立联邦紧急救济、农业调整和联邦艺术项目（WPA/FAP 前身），政府开始直接资助绘画、壁画、摄影和戏剧。许多作者在这一阶段主动选择劳动、乡村、战争和城市题材，既是个人立场的表达，也回应了机构对公共图像的需求。</p>
+<h3>条件二　壁画委托把墙面变成公共叙述场所</h3>
+<p>墨西哥自 1920 年代起由教育部组织壁画运动，把革命历史和劳动者形象画进公共建筑；这套做法越过国界，影响了美国学院、市政建筑和邮局壁画。壁画尺度大、面向公众、不需要购票进入画廊，墙面成为向公众解释国家和社会的场所。委托方在提供墙面和费用的同时，也会对题材、形象和完成时间提出要求；政府委托的壁画长期保留，社区委托的街头壁画可能被涂盖，资本委托的壁画在内容触线时会被拆除。委托关系构成理解壁画争议的前提。</p>
+<h3>条件三　复制与档案让图像离开原物流通</h3>
+<p>摄影底片可以在报刊和画册中反复使用，版画通过拓印获得多份印张，电影胶片在影院和集会场所循环放映；壁画和纪念建筑保留在固定墙面上，依赖地点和现场观看。不同<a class="term" href="术语表.html#t-34">媒介</a>的传播速度、复制成本和保存条件不同，作者选择媒介时，也选择了作品可能到达的观众范围。两次大战之间流亡画家、移民艺术家和访问学者流动频繁，展览巡展、报刊转载和图录出版使作品离开首展地点之后继续传播。判断这一时期的作品，不能只看首展城市，还要看它经由什么渠道被再次看到。</p>
+<h3>条件四　左右翼同时用展览、建筑与影像完成立场验收</h3>
+<p>欧洲左右翼都在争夺图像解释权。纳粹 1933 年上台后整理<a class="term" href="术语表.html#t-01">现代主义</a>作品，1937 年在慕尼黑办"堕落艺术展"，同时另办官方艺术展划定正面标准；意大利法西斯用 EUR 新城和纪念性建筑塑造帝国形象；苏联以宏大雕塑和纪念建筑服务国家叙事。这些制度的共同点是把判断落实到选品权、墙面位置、建筑尺度、剪辑方式和放映场合，而不只针对单幅作品。展览可以把作品定罪，建筑可以把权力空间化，电影可以把仪式变成膜拜对象。</p>
+<div class="gal g1"><div class="galnote">1930 年代美国联邦艺术项目中的壁画工作现场</div><figure class="gi"><img src="第七讲_files/g00_0_07-26_联邦艺术项目壁画工作现场_1939.jpg" alt="" loading="lazy"><figcaption>1939 年，联邦艺术项目壁画绘制现场：壁画被嵌入公共建筑内部，委托、施工与验收都在机构体系内完成</figcaption></figure></div>
+<h2 id="s3">三　十五件作品：墙面、档案与验收</h2>
+<p>本节按问题分三组：公共墙面与委托制度、<a class="term" href="术语表.html#t-51">乡土写实</a>与可复制图像、立场验收与政治影像。各组作品年代略有先后，分组依据是问题位置，不是严格的时间顺序。人物卡平铺在本节末尾，讲的是路子；作品卡讲的是这一次具体解决了什么。</p>
+<h3>组一　公共墙面：壁画委托与城市纪念性</h3>
+<div class="work hasimg" id="w-07-02"><div class="no">07-02</div><h4>《底特律工业》｜1932—1933</h4>
+<ul><li>标签：墨西哥壁画运动、工厂委托、劳动者形象、机器与人体、公共墙面</li></ul>
+<p>底特律艺术学院南北两面墙的《底特律工业》，是里维拉受福特体系相关机构委托完成的湿壁画。画面围绕汽车工厂的生产线、高炉、矿工和女工展开，人体与机械结构被组织在同一套透视和色块里。里维拉把工业劳动画成有力量的集体动作，机器不再是冷漠背景，而是与人的身体互相衔接的劳动场景。</p>
+<p>这件作品要放在墨西哥壁画运动的脉络里看。1921 年起，墨西哥政府委托画家在财政部、学校和公共建筑墙上绘制革命与劳动者历史，壁画因为尺度大、面向公众、不需要购票进入画廊，成为最直接的公共艺术形式。里维拉在欧洲学过<a class="term" href="术语表.html#t-10">立体主义</a>，回到墨西哥后把立体主义的块面拆解转化为适合墙面的概括造型，形体厚重，轮廓清楚，适合远距离观看。</p>
+<p>判断这件作品的立场，不能只看工人是否出现。委托方是工业资本体系，壁画在工厂城市的公共建筑里展出，画面同时呈现了生产的力量与劳动被机器组织的状态。里维拉后来在纽约洛克菲勒中心壁画事件中因为坚持加入列宁形象被要求修改、拒绝后壁画被毁，那段经历更能说明委托关系与表达自由之间的边界。</p><figure><img src="第七讲_files/w01_07-02_底特律工业壁画_北墙_wmag.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-07-09"><div class="no">07-09</div><h4>《美国文明史诗》｜1932—1934</h4>
+<ul><li>标签：墨西哥壁画运动、学院委托、文明批判、壁画叙事、北美接受</li></ul>
+<p>奥罗斯科是墨西哥壁画运动三杰之一。1932 年起，他受达特茅斯学院校董会委托，在贝克图书馆回廊绘制《美国文明史诗》，共 24 幅湿壁画，面积约 3,200 平方英尺，1934 年完成。组画从美洲原住民文明、殖民征服、工业机器一路画到现代社会的精神困境，人物造型粗粝，明暗对比强烈，没有把北美文明写成单向进步史。与里维拉偏重工厂与劳动者的正面塑造不同，奥罗斯科更常画暴力、宗教压抑和人的异化。这件委托说明墨西哥壁画的公共性越过了国界，进入美国学院建筑；壁画在校园墙面持续展出，也成为美国公众观察这一运动的直接窗口。</p><figure><img src="第七讲_files/w02_07-09_奥罗斯科_美国文明史诗_第5面板_hood.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-07-10"><div class="no">07-10</div><h4>《热带美洲》｜1932</h4>
+<ul><li>标签：街头壁画、城市墙面、委托与涂盖、美洲象征、公共记忆</li></ul>
+<p>西凯罗斯是三杰中组织性最强、也最关注街头公共空间的一位。1932 年，他受洛杉矶广场艺术中心委托，在意大利厅二层外墙上完成《热带美洲》：画面中央是被钉上十字架的印第安人，上方压着美国鹰，两侧配持枪者与象征资本的形象，把拉美与北美的权力关系直接画在临街墙面上。壁画完成不到一年，刺眼的政治内容被部分涂去，至 1930 年代末整面墙被白灰覆盖；1960 年代末重新被发现，经长期修复，2012 年再度向公众开放。这件作品同时提供两个案例：壁画委托可以来自社区机构，墙面也可能在压力下被遮蔽；它的重见天日本身就是一段公共记忆的恢复过程。</p><figure><img src="第七讲_files/w03_07-10_热带美洲_1932被毁前档案_lapl.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-07-06"><div class="no">07-06</div><h4>《文明宫（意大利文明宫）》｜1938—1942</h4>
+<ul><li>标签：法西斯公共建筑、对称纪念性、纪念碑构图、城市纪念物、制度空间</li></ul>
+<p>EUR 是 1930 年代罗马为计划中的世界博览会开辟的新区，文明宫是其中最常被引用的建筑：方形石盒立面，每层连续排列拱廊，造型高度对称，向城市轴线敞开。建筑本身没有壁画式叙事，它通过尺度、对称和材料把权力稳定地写进街道空间。与壁画不同，纪念建筑先占据土地和视线，再让人走进它的秩序。墙面可以被覆盖，建筑一旦落成，就长期组织周边的交通、视线和仪式活动。</p>
+<p>这件作品要和墨西哥壁画对照着看。两者都是公共委托，都面向城市公众；区别在于壁画用形象叙述历史和劳动，纪念建筑用几何秩序和材料重量塑造权威。1937 年巴黎博览会上苏德馆隔河对峙，纪念性建筑成为国家形象的直接对垒；EUR 文明宫属于同一套把纪念性空间当作政治表达的做法。</p>
+<p>判断这类建筑的立场，重点不在装饰母题，而在委托制度、城市规划位置和它承担的仪式功能。战后 EUR 区块仍在使用，建筑保留下来，但它与法西斯时期规划的关系需要在阅读和讲解中明确交代。把建筑当作纯形式问题欣赏，会遗漏它最初的公共用途和制度背景。</p><figure><img src="第七讲_files/w04_07-06_EUR文明宫_立面_commons.jpg" alt="" loading="lazy"></figure></div>
+<div class="gal g3"><div class="galnote">壁画委托的现场与存留：学院回廊、被毁前档案与修复后的墙面</div><figure class="gi"><img src="第七讲_files/g05_0_07-24_达特茅斯奥罗斯科厅全景_1934.jpg" alt="" loading="lazy"><figcaption>达特茅斯学院贝克图书馆回廊全景：壁画沿墙面展开，观众在行走中阅读整段文明叙事</figcaption></figure><figure class="gi"><img src="第七讲_files/g05_1_07-25_十字路口的人_被毁前摄影_1933.jpg" alt="" loading="lazy"><figcaption>里维拉《十字路口的人》被毁前摄影记录：1933 年洛克菲勒中心壁画因坚持加入列宁形象被要求修改，后被拆除</figcaption></figure><figure class="gi"><img src="第七讲_files/g05_2_07-29_修复后的热带美洲立面_洛杉矶2012.jpg" alt="" loading="lazy"><figcaption>修复后的《热带美洲》所在立面：墙面经长期保护后重新向公众开放，涂盖与修复本身构成作品历史的一部分</figcaption></figure></div>
+<h3>组二　乡土、写实与可复制的图像</h3>
+<div class="work hasimg" id="w-07-03"><div class="no">07-03</div><h4>《美国哥特式》｜1930</h4>
+<ul><li>标签：地方主义、乡土形象、拘谨写实、讽刺与认同、美国身份</li></ul>
+<p>伍德以艾奥瓦州乡村为原型，画一对父女模样的农人站在木板房前，男子手持干草叉，女子衣领平直，两人表情克制甚至僵硬。房屋山墙的尖拱取自哥特式建筑母题，画面因此得名。伍德把中西部乡土整理成一套端正、保守、自律的视觉符号，在 1930 年代关于美国身份的讨论中被反复引用。人物比例、站姿和房屋线条都经过风格化处理，拘谨感既是乡土气质，也可能带有旁观式的反讽。</p>
+<p>地方主义是这一时期美国绘画的一支，主张离开巴黎和纽约的先锋艺术中心，回到本土乡村和民间生活。这一立场与同期欧洲先锋运动保持距离，也与城市题材的写实绘画分流。需要注意，伍德的画面并不等于乡村生活的实况记录；服装、表情和房屋细节都是画家选择后的形象组合。这幅画后来被广泛用于指代美国中部价值观，这种广泛引用本身也是作品政治含义的一部分。</p>
+<p>与纪实摄影对照可以看得更清楚：照片记录具体的人和处境，地方主义绘画提取的是一类乡土形象。二者都使用写实语言，媒介承担的证据功能并不相同。</p><figure><img src="第七讲_files/w06_07-03_美国哥特式_整幅_commons.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-07-11"><div class="no">07-11</div><h4>《七月干草》｜1943</h4>
+<ul><li>标签：地方主义、乡土题材、变形构图、美国绘画、与写实对照</li></ul>
+<p>托马斯·哈特·本顿是美国地方主义另一支的代表，长期以中西部乡村、农活和民间生活为题材。《七月干草》画两位戴草帽的农人在金黄麦地里收割，大树、野花和石块被放大成形体厚重的装饰性元素，线条扭动，色彩偏暖。画面没有城市，没有工业，也没有显在的社会矛盾，乡土被处理成美国身份的视觉依据。与伍德《美国哥特式》的拘谨相比，本顿的乡村更舒展、更带手工感；与后来的纪实写实相比，他的造型经过明显风格化，不是对现场的直接记录。此作完成于 1943 年，是地方主义在 1930 年代成熟之后的延续，不能据此把本顿全部作品归入战前十年。</p><figure><img src="第七讲_files/w07_07-11_七月干草_整幅_wikioo.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-07-12"><div class="no">07-12</div><h4>《夜游者》｜1942</h4>
+<ul><li>标签：都市写实、孤独空间、光与影、日常切片、现代经验</li></ul>
+<p>爱德华·霍普不走乡土路线，而画美国城市日常。《夜游者》是他最知名的一幅：街角通宵餐馆里坐着三位顾客，店员在柜台后，玻璃外是空荡的街道和投下的长影。画面没有事件，冲突只存在于人物彼此不相交流的距离感里。霍普用平直的光线、精确的透视和安静的色块，把现代都市的疏离固定成一种可辨认的视觉范式。与兰格摄影面向大萧条中的贫困不同，霍普关注的是城市居民的心理状态；与后来<a class="term" href="术语表.html#t-19">抽象表现主义</a>的个人内省不同，他始终从街道、橱窗、旅馆这类公共场景取材。此作 1942 年由芝加哥艺术学院购藏，常被当作美国写实绘画在二战前后的代表性切片。</p><figure><img src="第七讲_files/w08_07-12_夜游者_整幅_artic.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-07-04"><div class="no">07-04</div><h4>《移民母亲》｜1936</h4>
+<ul><li>标签：FSA 纪实摄影、母亲与流民、档案传播、纪实立场、报刊复制</li></ul>
+<p>兰格 1936 年在加州尼波莫豌豆采摘工人营地拍摄的《移民母亲》，是 FSA（农业安全署）摄影计划中传播最广的一张。画面是一位三十多岁的母亲，双手托住脸部，两个孩子把头靠向她的肩膀，背景是流动营地的帐篷。照片把大萧条中家庭的脆弱集中在一张脸上，后来被报刊、画册和展览反复复制。人物姿势、视线和裁切都经过现场判断，纪实拍摄不是相机的自动记录。</p>
+<p>这张照片要放进 FSA 制度里理解。FSA 是政府资助的纪实项目，摄影师按计划走访流民营地、佃农社区和铁路沿线，照片先进入国家档案，再通过出版物进入公众视野。兰格本人在现场与被摄者有交流，标题和选片也经过编辑判断；纪实不等于未经加工的现场转录。照片在档案中的编号、说明文字和使用顺序，都是传播链条的一部分。</p>
+<p>与地方主义绘画对照：《移民母亲》指向具体的人群处境和政策背景，伍德的乡土形象则偏向身份符号。判断摄影作品的立场，要同时看拍摄对象、档案归属、使用场景和复制渠道；同一张照片被慈善宣传、政党<a class="term" href="术语表.html#t-64">海报</a>或历史画册使用，含义会发生变化。</p><figure><img src="第七讲_files/w09_07-04_移民母亲_整幅_loc.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-07-13"><div class="no">07-13</div><h4>《佃农肖像（弗洛伊德·伯勒斯）》｜1936</h4>
+<ul><li>标签：FSA 纪实、人像、档案传播、南方佃农、与兰格对照</li></ul>
+<p>沃克·埃文斯 1935 年起加入农业调整署摄影计划，1936 年夏在亚拉巴马州黑尔县拍摄佃农家庭。这幅肖像是佃农弗洛伊德·伯勒斯的单人像：工装衬衫与背带裤磨出毛边，目光正对镜头，背景是粗糙的木板墙面。埃文斯的处理克制，不摆苦脸，也不煽情，靠服装、皮肤和环境的细节交代处境。这批照片后来与詹姆斯·艾吉的文字结集为《让现在赞美名人》（1941），成为美国纪实摄影的经典文本。与兰格在加州流动营地的抓拍相比，埃文斯更偏安静的正面记录；两人同属政府资助的档案体系，照片先进入国家档案，再通过出版物进入公众视野。</p><figure><img src="第七讲_files/w10_07-13_埃文斯_佃农肖像1936_loc.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-07-14"><div class="no">07-14</div><h4>《死亡、女人与孩子》｜1910，约 1931 年后印行</h4>
+<ul><li>标签：版画、可复制传播、母亲与死亡、欧洲表现主义、中国木刻参照</li></ul>
+<p>凯绥·珂勒惠支是德国版画家，以工人、母亲、饥饿与死亡为长期主题。《死亡、女人与孩子》是一幅蚀刻与干刻版画：女人俯身护住孩子，死亡的形象从上方压下，版面以浓密排线和明暗挤压出紧张感。珂勒惠支的作品主要通过版画流通，<a class="term" href="术语表.html#t-62">木刻</a>、石版、蚀刻可以多张复制，价格低于油画，得以进入工人读物、展览会和国外杂志。鲁迅 1930 年代把珂勒惠支版画介绍到中国，直接影响了新兴木刻作者对题材与刀法的理解。放在本讲问题线上，这件作品说明：在摄影和大众报刊之外，版画本身就是一种可复制、可跨洋传播的图像媒介，其社会诉求不依赖单一墙面或展厅。</p><figure><img src="第七讲_files/w11_07-14_死亡女人与孩子_蚀刻_moma.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-07-07"><div class="no">07-07</div><h4>《怒吼吧，中国！》｜1935</h4>
+<ul><li>标签：新兴木刻、象征造型、黑白刀法、民族危亡、版画传播</li></ul>
+<p>李桦 1935 年前后创作的《怒吼吧，中国！》，是中国新兴木刻运动最有代表性的作品之一。画面是一位被缚的男子，跪在地上面向右侧，伸手握住面前的短剑，全身肌肉绷紧；背景留白，只用黑白强烈对照。造型不是写实场景，而是一个象征：民族被捆住，正在起身反击。人体解剖和动作幅度都经过夸张处理，木刻刀痕直接留在版面上，复制后仍保留粗粝质感。</p>
+<p>新兴木刻是鲁迅倡导的版画运动。1931 年上海木刻讲习班之后，木刻社团在各地成立，作者学习欧洲表现主义和珂勒惠支的刀法，转向本土的苦难、抗日和劳动者题材。木刻可以在报刊、画册和展览中复制，材料和印制成本低，适合在城市知识分子和学生群体中流通。社团、刊物和流动展览构成基层网络，作品先在小范围传阅，再进入更大的读者群。</p>
+<p>这件作品与珂勒惠支版画直接构成传播链条：欧洲版画家处理工人与母亲的图像经验，经鲁迅介绍和本土转化，进入中国作者的题材与语言。判断其立场要同时看题材（被压迫者反抗）、刀法（黑白强烈）和流通渠道（木刻社团、刊物、展览），不能只把它当作一张抗日宣传画。</p><figure><img src="第七讲_files/w12_07-07_怒吼吧中国_木刻_namoc.jpg" alt="" loading="lazy"></figure></div>
+<div class="gal g2"><div class="galnote">档案与刊物之外：流民营地现场与木刻展览社群</div><figure class="gi"><img src="第七讲_files/g13_0_07-23_尼波莫流动工人棚屋家园_1936_lange.jpg" alt="" loading="lazy"><figcaption>1936 年加州尼波莫流动营地的棚屋与汽车：《移民母亲》拍摄地点的环境记录，照片先入 FSA 档案再进入公众视野</figcaption></figure><figure class="gi"><img src="第七讲_files/g13_1_07-28_鲁迅与青年木刻家_二届流动展_1936.jpg" alt="" loading="lazy"><figcaption>1936 年 10 月，鲁迅在上海第二届全国木刻联合流动展览会上与青年木刻作者座谈：木刻运动依靠社团、展览和刊物形成传播网络</figcaption></figure></div>
+<h3>组三　立场与验收：战争图像、陈列与政治影像</h3>
+<div class="work hasimg" id="w-07-01"><div class="no">07-01</div><h4>《格尔尼卡》｜1937</h4>
+<ul><li>标签：战争控诉、立体主义变形、壁画尺度、共和国委托、流亡巡展</li></ul>
+<p>1937 年 4 月 26 日，西班牙巴斯克地区小镇格尔尼卡遭空袭。毕加索受西班牙共和国政府委托，为巴黎世博会西班牙馆创作一幅大型壁画。画面不是新闻照片式的战场记录：马嘶鸣，牛伫立，妇人抱死者奔跑，灯像眼睛一样压下，人物和动物以断裂、拉长的块面挤在同一空间里，整体黑白灰如报纸版面。横幅尺度本就适合墙面陈列，色彩被压缩到黑白灰，既与报纸新闻的传播方式呼应，也让痛苦不被装饰性色彩稀释。</p>
+<p>这件作品是本讲判断现代语言如何进入公共政治题材的起点。毕加索的立体主义手法本来属于画廊语言，但在壁画尺度和战争题材下，变形不再只是形式实验，而成为痛苦的视觉结构。画面没有出现具体飞机、炸弹或某一方军队，控诉指向轰炸本身和战争中的平民；牛与马的象征含义长期存在不同解释，应保留这种多义性。</p>
+<p>委托与传播路径需要记清：作品为共和国馆而作，共和国失败后长期在海外巡展，佛朗哥去世后才归还西班牙。判断它的立场，要把委托方、展出场合和战后归还历史连起来看；它在 1937 年巴黎现场承担的是向国际公众控诉空袭的功能。</p><figure><img src="第七讲_files/w14_07-01_格尔尼卡_整幅_lacma.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-07-05"><div class="no">07-05</div><h4>《"堕落艺术"展现场》｜1937</h4>
+<ul><li>标签：官方陈列、现代主义清查、贴标签展览、立场定罪、制度性排斥</li></ul>
+<p>1937 年慕尼黑"堕落艺术"展集中展出被纳粹认定为颓废、异类和败坏的现代主义作品，立体主义、表现主义、<a class="term" href="术语表.html#t-12">达达</a>、<a class="term" href="术语表.html#t-13">超现实主义</a>作品被密集挂在展厅，配标语、说明牌和贬损性归类。展览不是为了让观众研究作品，而是把现代主义整体陈列成需要清除的对象。展厅布置拥挤，作品之间不按流派或年代排列，而按"异常"和"败坏"的标准组织，观众得到的第一印象是数量上的堆积和视觉上的不适。</p>
+<p>这件"作品"严格说是一段展览现场记录。判断它的立场，核心不是单幅画作，而是陈列制度：选品权、悬挂方式、标签文字、参观引导和随后作品的处置。同一年官方另办"大德意志艺术展"，划定被认可的写实、乡土和英雄形象；两个展并置，构成一套标准的正反两面。被展出的作品后来部分被没收、变卖或销毁，展览本身是清查流程的一环，不只是一次公关活动。</p>
+<p>与壁画委托对照可以看清制度差异：墨西哥壁画委托把劳动者形象固定在公共墙面上，堕落艺术展则通过陈列把一类艺术从公共空间中清除。作品本身的形式并不直接决定它被归为哪一边，归类来自权力机构的标准和执行。</p><figure><img src="第七讲_files/w15_07-05_堕落艺术展现场_1937_schoedl.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-07-15"><div class="no">07-15</div><h4>《意志的胜利》（剪辑现场）｜1934—1935</h4>
+<ul><li>标签：政治影像、官方委托、剪辑制度、电影宣传、与喜剧对照</li></ul>
+<p>《意志的胜利》由莱妮·里芬斯塔尔执导，1934 年拍摄纽伦堡集会，1935 年 3 月在柏林首映，片长 114 分钟，由官方委托、UFA 发行。影片以航拍队列、整齐方阵和集会仪式塑造集权形象；配图为 1934 年里芬斯塔尔在工作室检视胶片的现场照，说明宣传影像同样要经过剧本、拍摄与剪辑的工业流程。与本讲末件《大独裁者》并置，区别不在题材，而在立场：前者把仪式与群体抬高为膜拜对象，后者用戏仿和夸张拆解权威。需要区分的是，影片的宣传功能来自委托关系、镜头组织和放映制度，不能简单归因于导演个人；影像如何被组织、向谁放映，是判断其政治性质的关键。</p><figure><img src="第七讲_files/w16_07-15_意志的胜利_剪辑现场1934_archive.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-07-08"><div class="no">07-08</div><h4>《大独裁者》｜1940</h4>
+<ul><li>标签：喜剧戏仿、反法西斯立场、创作者公开表态、类型对照、政治影像</li></ul>
+<p>卓别林在这部影片里同时扮演独裁者和犹太理发师，用小胡子、夸张手势和剃头式的飘球段落拆解独裁形象。影片末尾理发师在广播里发表反战演说，直接把喜剧推到公开表态的位置。它和《意志的胜利》几乎处在同一片政治影像场域里，使用的都是表演、剪辑和放映制度，但立场方向相反。影片的喜剧节奏建立在类型惯例之上：观众对滑稽角色的预期，被用来对照独裁者被放大的威严姿态。</p>
+<p>比较两部影片要避开两个误区。一是不把题材当立场：两部影片都出现独裁者形象，一个膜拜，一个戏仿，差别在镜头关系和叙事态度。二是不把创作者个人态度当成制度分析：《大独裁者》是制片厂产品，脚本、演员、发行和放映条件共同构成作品；卓别林的公开表态是其中一环，不是全部。演员与导演的立场可以被记录和讨论，但影片最终面向公众的效果要放回工业流程中评估。</p>
+<p>这部影片常被当作艺术家在战争前夕公开站到反法西斯一侧的案例。理解它时要回到 1938—1940 年的时间点：影片开拍时美国尚未参战，公开嘲讽独裁者本身就是有风险的选择。</p><figure><img src="第七讲_files/w17_07-08_大独裁者_剧照_imdb.jpg" alt="" loading="lazy"></figure></div>
+<div class="gal g1"><div class="galnote">《格尔尼卡》的展出场所：1937 年巴黎西班牙共和国馆</div><figure class="gi"><img src="第七讲_files/g18_0_07-27_西班牙共和国馆外观_巴黎1937.jpg" alt="" loading="lazy"><figcaption>1937 年巴黎博览会西班牙共和国馆外观：轻质现代建筑内陈列《格尔尼卡》，展馆本身是共和国向国际公众发声的装置</figcaption></figure></div>
+<h3>人物卡</h3>
+<div class="pcard"><div class="who"><b>毕加索</b><span>　1881—1973　西班牙出身，长期在法国活动</span></div><p>本讲只取他 1937 年为西班牙共和国馆创作《格尔尼卡》的阶段。毕加索的立体主义语言在第四、第五讲已经展开；本讲关注他如何把现代主义形式手段转入战争控诉，以及作品在流亡、巡展与战后归还过程中承担的政治记忆。</p></div>
+<div class="pcard"><div class="who"><b>迭戈·里维拉</b><span>　1886—1957　墨西哥壁画运动三杰之一</span></div><p>曾在欧洲学习立体主义，回国后转向公共壁画。他受财政部、工厂和美国机构委托作画，题材围绕劳动、工业和社会改造。1933 年洛克菲勒中心壁画事件是理解委托制度与审查边界的关键案例；他在墨城美术宫保留了重绘版本。</p></div>
+<div class="pcard"><div class="who"><b>奥罗斯科与西凯罗斯</b><span>　1883—1949／1896—1974　墨西哥壁画运动的批判与街头路径</span></div><p>何塞·克莱门特·奥罗斯科偏批判与象征，壁画中多见暴力、宗教与异化；戴维·阿尔法罗·西凯罗斯强调街头墙面与组织行动，作品多次与委托方和城市管理发生冲突。两人与里维拉共同构成墨西哥壁画运动的三条路径：塑造劳动者、批判文明处境、占领街头空间。</p></div>
+<div class="pcard"><div class="who"><b>伍德、本顿与霍普</b><span>　1891—1942／1889—1975／1882—1967　美国地方主义与都市写实脉络</span></div><p>格兰特·伍德以拘谨乡土形象著称；托马斯·哈特·本顿以中西部农活和变形造型建立地方主义风格；爱德华·霍普转向都市空间与心理疏离。三人常被归入广义的美国写实，但立场并不一致：乡土怀旧、风格化田园与都市观察各有取向，不能混为同一主张。</p></div>
+<div class="pcard"><div class="who"><b>兰格与埃文斯</b><span>　1895—1965／1903—1975　FSA 纪实摄影计划</span></div><p>多萝西娅·兰格与沃克·埃文斯都在 FSA 摄影计划内工作。兰格偏现场抓拍与人物情绪，埃文斯偏正面、克制的档案人像；两人的照片先进入政府档案，再通过画册、杂志和展览传播。FSA 是 1930 年代美国国家资助纪实摄影的主要制度渠道。</p></div>
+<div class="pcard"><div class="who"><b>珂勒惠支</b><span>　1867—1945　德国版画家，版画跨洋传播的参照</span></div><p>题材集中在工人、母子、饥饿与死亡。她依靠木刻、石版、蚀刻的复制能力扩大影响，作品在欧洲工人运动语境中流通，1930 年代经鲁迅介绍进入中国，成为新兴木刻的重要参照。她的路径提示：版画在 20 世纪承担了油画和照片之外的社会传播功能。</p></div>
+<div class="pcard"><div class="who"><b>李桦</b><span>　1907—1994　中国新兴木刻代表作者</span></div><p>1934 年在广州组织现代版画会，后在北方参与木刻运动。《怒吼吧，中国！》以一人被缚、拔剑而起的造型把民族危亡转化为象征性图像。鲁迅倡导的木刻讲习班、版画会和流动展览，构成中国本土版画出版与展览的基层网络。</p></div>
+<div class="pcard"><div class="who"><b>卓别林与里芬斯塔尔</b><span>　1889—1977／1902—2003　政治影像的两种路径</span></div><p>查理·卓别林以喜剧戏仿拆解权威，《大独裁者》是创作者公开站到反法西斯立场一侧的案例；莱妮·里芬斯塔尔的《意志的胜利》出自官方委托，以仪式影像服务集权宣传。两人常被放在同一时期的政治影像框架下比较，立场、委托关系和影像组织方式的差异是比较的要点。</p></div>
+<h2 id="s4">四　同一时间的其他门类</h2>
+<p>绘画之外，1930 年代的建筑、电影、摄影、音乐和文学戏剧面对同一套制度环境：委托方提供经费和场地，机构决定作品的展出与传播位置，争议发生在报章评论、演出审批和城市空间之中。下面五个门类分别看具体作品与事件。</p>
+<h3>建筑与纪念性空间：委托落成的城市形象</h3>
+<p>纪念建筑和雕塑把国家叙事固定在城市空间里。EUR 文明宫以对称拱廊和石材重量塑造权威，墙面可以被覆盖，建筑一旦落成，就长期组织周边的交通、视线和仪式活动。1937 年巴黎博览会上，苏联馆与德国馆隔塞纳河对峙，纪念性建筑成为国家形象的直接对垒；苏联一侧的《工人与集体农庄女庄员》以高举的构图和不锈钢材质矗立在展馆顶部，把国家叙事做成可远距离观看的纪念物。与壁画用形象叙述历史不同，建筑先占据土地和视线，再让人走进它的秩序；判断这类作品的重点在委托制度、城市规划位置和仪式功能，不在装饰母题本身。</p>
+<figure class="vfig"><img src="第七讲_files/v27_07-20_1937世博会苏德馆对峙_档案.jpg" alt="" loading="lazy"><figcaption>1937 年巴黎博览会苏联馆与德国馆隔塞纳河对峙：纪念性建筑与雕塑成为国家形象的直接对垒</figcaption><div class="vnote"></div></figure>
+<figure class="vfig"><img src="第七讲_files/v28_07-22_工人与集体农庄女庄员_全景_mukhina.jpg" alt="" loading="lazy"><figcaption>苏联纪念雕塑《工人与集体农庄女庄员》全景：国家叙事通过纪念性雕塑在城市空间中固定下来</figcaption><div class="vnote"></div></figure>
+<h3>电影：仪式影像与喜剧对位</h3>
+<p>电影是这一时期复制成本最低、传播速度最快的影像门类。《意志的胜利》出自官方委托，以航拍队列、整齐方阵和集会仪式塑造膜拜对象；《大独裁者》在同一套制片厂制度中用戏仿和夸张拆解权威。两部影片的差别不在题材，而在镜头关系和叙事态度：前者把仪式与群体抬高，后者把独裁者的威严姿态拉进喜剧节奏。影片的宣传效果来自委托、脚本、拍摄、剪辑、发行和放映共同构成的工业流程，不能简单归因于导演个人；影片在影院和集会场所循环放映，影像被多少观众看到，由发行渠道决定。</p>
+<h3>摄影：档案、报刊与现场记录</h3>
+<p>摄影在这一时期分成档案与报刊两条通路。FSA 摄影师按计划走访流民营地、佃农社区和铁路沿线，照片先进入国家档案，再通过出版物进入公众视野；拍摄对象、档案归属、使用场景和复制渠道共同决定一张照片的含义。事件现场的新闻照片承担另一类证据功能：格尔尼卡轰炸后的小镇废墟记录的是事件本身，毕加索画面里的马、牛和断裂块面是另一套视觉结构，两者不能互相替代。照片在档案中有编号、说明文字和选片顺序，被摄者不参与发表决策；同一张照片被慈善宣传、政党海报或历史画册再次截取使用，含义会发生变化。</p>
+<figure class="vfig"><img src="第七讲_files/v29_07-21_格尔尼卡轰炸后废墟_1937.jpg" alt="" loading="lazy"><figcaption>1937 年格尔尼卡轰炸后的小镇废墟：毕加索作画的事件背景，照片记录与画面变形属于两种不同的证据类型</figcaption><div class="vnote"></div></figure>
+<h3>音乐：管制下的交响曲与演出</h3>
+<p>1936 年 1 月 28 日，苏联《真理报》发表《混乱代替音乐》一文，批判肖斯塔科维奇的歌剧《姆钦斯克县的麦克白夫人》；该剧 1934 年首演后曾连续上演两年多，报章批评之后作曲家失去官方宠信。1937 年 4 月至 7 月，他写成《第五交响曲》，11 月 21 日在列宁格勒由穆拉文斯基指挥首演，听众反应强烈，作品在官方表述中被称为"苏联艺术家对公正批评的创造性回答"。音乐与绘画面对同一套验收标准：题材是否符合国家教育要求，形式是否被认定为可接受；区别在于交响曲不进入墙面陈列，争议主要发生在报章评论、演出审批与作曲家个人处境之中。</p>
+<h3>文学与戏剧：流亡记录与史诗戏剧</h3>
+<p>文学与戏剧在同一时期处理战争、流亡与谋生的题材。奥威尔参加西班牙内战，1938 年出版《向加泰罗尼亚致敬》，以亲历记录写战线内部的分歧与混乱，不作浪漫化叙述。布莱希特 1933 年离开德国，1938 至 1939 年流亡瑞典期间写成《大胆妈妈和她的孩子们》，借三十年战争的随军女小贩写战争如何成为谋生依靠，又如何使家破人亡；剧本 1941 年 4 月 19 日在苏黎世剧院首演。史诗戏剧拒绝让观众沉浸共情，用分段叙事、提示牌和间离效果迫使观众判断情节；这条做法与壁画、纪实照片面对的是同一道题：作品要不要引导公众对社会处境作出判断。</p>
+<h2 id="s5">五　思潮汇总：这批人共同改变了什么</h2>
+<h3>共同做法：把公共议题放上可复制的图像</h3>
+<p>这批作者的共同点不是画风，而是把公共议题放进可离开现场流通的图像。壁画中的劳动者与工业形象、地方主义的乡土造型、FSA 的流民与佃农记录、欧洲与中国版画的母子和反抗形象、战争绘画的平民控诉，题材分布很广，但都不再只面对画室内部的形式问题。同一套写实语言同时出现在壁画、油画、照片和版画里，媒介不同，证据功能不同：绘画可以概括和象征，照片保留现场细节，版画依靠拓印复制。判断一件作品在这套共同做法里的位置，先看它选择了什么媒介，再看图像通过什么渠道到达观众。</p>
+<h3>命名与标签：地方主义、壁画运动与"堕落"标准</h3>
+<p>几个常用标签都是归类结果，不是作品自带的属性。"地方主义"指回到本土乡村与民间生活的绘画路线，内部伍德、本顿、霍普的取向并不一致；"墨西哥壁画运动"把三杰的公共墙面实践归为一组，三人的批判方向有别；"FSA"是政府摄影计划的档案名称，不代表摄影师立场一致；"堕落艺术"则是机构贴出的排斥性标签。标签决定观众的观看预期，也可能掩盖作品内部的差别。阅读时应把标签当作进入问题的入口，而不是结论本身。</p>
+<h3>三层影响：委托制度、档案渠道与后来的追认</h3>
+<p>制度层面，委托与档案成为图像进入社会的主要渠道：公共建筑墙面、政府资助的摄影计划、版画社团和刊物、影片发行体系各自承担保存和传播功能。教学层面，社会题材、媒介分析和背景核查进入后来的艺术课程，这一调整多在战后完成。市场与经典化层面，这批作品进入美术馆收藏和教材，主要是 1950 年代以后的事。需要分清哪些当时生效、哪些后来追认：1930 年代的委托、展览和报刊反应是当时事实，"现代公共艺术经典"的位置由后续展览、教材和研究逐步建立。</p>
+<div class="points"><div class="lab">本节要点</div><ul><li>共同点不是画面风格，而是把公共议题放上可复制、可流通的图像</li><li>立场判断要同时看题材、视角、委托关系与传播渠道，不能以题材代替立场</li><li>标签是归类结果，同名路线内部的作者取向可能不一致</li><li>当时生效的制度反应与后来追认的经典地位应分开计算</li></ul></div>
+<h2 id="s6">六　反方与争议</h2>
+<h3>学院与写实派对壁画委托的质疑</h3>
+<p>学院训练仍以素描、透视、完成度和题材等级为标准。一部分画家与批评者认为，壁画委托把绘画变成机构订购的宣传品：劳动者形象被简化为墙面图案，个人探索服从委托方指定的主题，艺术的独立判断被公共功能挤压。据当时评论，这类意见在欧美学院圈子里持续存在，它们不否认壁画的公共作用，但怀疑墙面尺度和委托关系会改变作品的艺术标准。另一方向的批评来自形式探索一路：地方主义绘画和都市写实被认为回避了画面语言的实验，把乡土或街景当作内容交代即可，缺乏对形式本身的推进。两类质疑立场不同，指向的是同一个问题：当艺术承担公共职能，手艺标准和形式探索还占什么位置。</p>
+<h3>"宣传是不是艺术"的争论</h3>
+<p>1930 年代，左右两翼都在使用宣传与颓废这类标签。纳粹 1937 年把现代主义作品集中陈列成反面标准，同一年另办官方艺术展划定被认可的写实、乡土与英雄形象；苏联倡导社会主义<a class="term" href="术语表.html#t-59">现实主义</a>，形式上的探索在批评中被指为<a class="term" href="术语表.html#t-33">形式主义</a>。争论焦点不在单件作品美不美，而在艺术是否应当承担国家教育功能：一方认为艺术必须服务于明确的社会目标，另一方认为脱离目标的形式实验是颓废或逃避。据当时报章与评论记录，双方都把对方的图像称作宣传，"宣传"一词在这一时期不是中性描述，而是归类和排斥的工具。本讲只记录争论的结构，不替任何一方判定作品的艺术价值。</p>
+<h3>1930 年代同行对立场与验收的批评</h3>
+<p>同行内部的分歧首先在壁画运动内部展开。里维拉以正面形象塑造劳动者和工业，奥罗斯科保留批判与象征，西凯罗斯更强调街头行动；三人共享公共墙面，对墙面上应当歌颂什么、暴露什么，路径并不一致。左倾作者中也有人警惕被机构收编：接受政府或资本委托之后，题材和形象是否还能保持批判力度，是反复被讨论的问题。FSA 摄影师与编辑之间同样存在选片权的分工，据后期回顾，部分作者对档案归属和照片被再次截取使用的方式有过反省。电影一侧，同行讨论集中在戏仿是否足以构成反对表态：喜剧拆解权威的同时，是否仍受制片厂条件和观众预期限制。这些批评没有统一结论，但都把立场问题放回委托、渠道和作者处境中考察。</p>
+<h2 id="s7">七　观念的移交</h2>
+<p>先看公共艺术委托制度。1921 年以后墨西哥壁画由教育部组织委托，1930 年代美国联邦艺术项目把壁画、绘画和摄影纳入政府资助渠道，委托方提供墙面、费用和展出位置，同时对题材、形象和完成时间提出要求。这套做法在战后延续为各国城市的公共艺术计划：部分立法要求新建工程按比例划出艺术经费，艺术委员会组织评审，艺术家通过提案竞争获得委托。1930 年代出现的问题——委托方要求修改画面、壁画在内容触线时被拆除或涂盖、社区委托的街头墙面存续不稳定——在今天的公共委托中仍以不同形式出现。这类计划通常由市政部门、艺术委员会和评审小组共同确定选题与场所，艺术家提交方案并接受公开质询；委托合同同时约定修改余地与作品完成后的展出方式。出资方与作者之间的表达边界，不是靠一次原则声明划清，而是在每件委托的合同、方案评审和后续处置中重新界定。</p>
+<p>再看美术馆与展览陈列。1937 年"堕落艺术展"提供了一个反面样本：选品权、悬挂方式、标签文字和参观引导共同完成对一类艺术的定罪，展览本身是清查流程的一环。战后机构陈列逐渐形成另一套程序：作品按流派、年代或问题分组，说明牌交代作者、年代、媒材和收藏背景，争议作品可以连同其制度背景一并展出。1930 年代的经验进入机构工作的方式是明确陈列责任：观众在展厅里看到的不只是画面，还有机构为作品安排的位置和解释。机构在说明牌和公教材料中交代作品与委托制度、时代背景的关系，而不把争议内容隐去；藏品更换、长期借出和复制品陈列，也都会影响公众接触原作的条件。如何呈现一件与委托制度、政治环境有关的作品，如何避免标签代替观看，是美术馆长期面对的问题。</p>
+<p>第三条移交线索是学院教学。此前各讲涉及的素描、透视、构图和完成度仍是基础训练；本讲新增的内容是社会题材、档案研究和媒介分析。1930 年代的作品进入课程之后，教学不只分析画面风格，还要求核查委托方、传播渠道和收藏历史；写实与<a class="term" href="术语表.html#t-40">抽象</a>不再按高低等级排列，而是不同问题条件下的不同选择。壁画、纪实摄影、版画和电影各自的媒介属性——复制成本、保存条件、观看场合——成为讨论作品时的固定环节。课程中还会安排媒介材料与保存条件的比较：壁画依赖墙面和现场，照片依赖档案与底片，版画依赖印张，电影依赖放映拷贝；不同媒介的经典化路径并不相同。这一变化不是 1930 年代立刻落地的，多数课程调整发生在战后；今天艺术史训练中常见的作品背景核查，与这一讲处理材料的方式直接相关。</p>
+<p>最后是观众位置的变化。19 世纪画廊面对的是购票入场、习惯画框的公众；1930 年代的公众通过报刊、画册、档案展览、影院和街头墙面接触图像，同一张照片可以在不同渠道被重新截取使用。观众不再只是现场观看者，也是复制图像的接收者和二次传播者。这一讲留下的读图要求因此分成几层：先辨认题材和媒介，再核查委托方与制作渠道，最后判断作品在整套制度里承担的角色；题材出现劳动者、母亲或战争难民，本身不足以说明立场。公众反馈也会反过来修正作品的解释：壁画落成后的报刊讨论、照片入档后的画册引用，都会改变一件作品被叙述的角度。观众在报刊、画册和网络转述中看到的作品，往往已经经过选题、裁切和标题整理；读图要求也包括识别这些转述环节，不把二手叙述直接当作作品本身。</p>
+<p>移交到这里，仍有未解决的问题。委托方出资与作者表达权之间的边界，今天仍在每件公共委托中重新谈判；机构陈列如何交代争议背景，观众如何分辨题材与立场，也没有固定答案。本讲把 1930 年代形成的几条判断路径整理出来：查委托、查渠道、查陈列位置，再回到画面本身。下一讲进入战后阶段，这些路径会在新的机构、市场和媒介条件下继续生效。</p>
+<h2 id="s8">八　延伸资源</h2>
+<div class="lab">馆方藏品页</div><ul class="res"><li><a href="https://www.museoreinasofia.es" target="_blank" rel="noopener">- 毕加索《格尔尼卡》</a><span class="meta">索菲亚王后国家艺术中心博物馆</span></li><li><a href="https://www.theartstory.org/artist/rivera-diego/" target="_blank" rel="noopener">- 里维拉《底特律工业》</a><span class="meta">The Art Story 艺术家条目</span></li><li><a href="https://www.artic.edu/artworks/6565" target="_blank" rel="noopener">- 伍德《美国哥特式》</a><span class="meta">芝加哥艺术学院</span></li><li><a href="https://www.loc.gov/resource/fsa.8b29516" target="_blank" rel="noopener">- 兰格《移民母亲》</a><span class="meta">美国国会图书馆 FSA 档案</span></li><li><a href="https://www.loc.gov/pictures/item/2003656560/" target="_blank" rel="noopener">- 埃文斯 佃农肖像（1936）</a><span class="meta">美国国会图书馆 FSA 档案</span></li><li><a href="https://www.artic.edu/artworks/111628/nighthawks" target="_blank" rel="noopener">- 霍普《夜游者》</a><span class="meta">芝加哥艺术学院</span></li><li><a href="https://www.moma.org/collection/works/66036" target="_blank" rel="noopener">- 珂勒惠支《死亡、女人与孩子》</a><span class="meta">纽约现代艺术博物馆</span></li><li><a href="https://hoodmuseum.dartmouth.edu/explore/collection/featured-collections/orozcos-epic" target="_blank" rel="noopener">- 奥罗斯科《美国文明史诗》</a><span class="meta">达特茅斯学院 Hood 博物馆</span></li></ul>
+<div class="lab">展览、档案与影像记录</div><ul class="res"><li><a href="https://www.loc.gov/pictures/collection/fsa/" target="_blank" rel="noopener">- FSA/OWI 黑白照片档案</a><span class="meta">美国国会图书馆</span></li><li><a href="https://www.bundesarchiv.de" target="_blank" rel="noopener">- 1937 慕尼黑"堕落艺术"展照片</a><span class="meta">德国联邦档案馆</span></li><li><a href="https://elpueblo.lacity.gov/history-el-pueblo" target="_blank" rel="noopener">- 《热带美洲》壁画解说与存留记录</a><span class="meta">洛杉矶 El Pueblo 历史公园</span></li><li><a href="https://www.imdb.com/title/tt0025913/" target="_blank" rel="noopener">- 《意志的胜利》影片条目</a><span class="meta">IMDb</span></li><li><a href="https://www.imdb.com/title/tt0032599/" target="_blank" rel="noopener">- 《大独裁者》影片条目</a><span class="meta">IMDb</span></li></ul>
+<div class="lab">研究条目与作品对照</div><ul class="res"><li><a href="https://www.theartstory.org/artist/benton-thomas-hart/" target="_blank" rel="noopener">- 本顿与美国地方主义绘画</a><span class="meta">The Art Story</span></li><li><a href="https://www.theartstory.org/artist/siqueiros-david-alfaro/" target="_blank" rel="noopener">- 西凯罗斯与墨西哥壁画运动</a><span class="meta">The Art Story</span></li><li><a href="https://imslp.org/wiki/Symphony_No.5,_Op.47_(Shostakovich,_Dmitry)" target="_blank" rel="noopener">- 肖斯塔科维奇《第五交响曲》Op.47</a><span class="meta">IMSLP</span></li></ul>
+<div class="lab">建筑与国内收藏</div><ul class="res"><li><a href="https://www.archdaily.com/search/projects?q=Palazzo+della+Civilt%C3%A0+Italiana" target="_blank" rel="noopener">- EUR 文明宫建筑条目</a><span class="meta">ArchDaily</span></li><li><a href="https://www.namoc.cn" target="_blank" rel="noopener">- 李桦《怒吼吧，中国！》</a><span class="meta">中国美术馆</span></li></ul><div class="orn">◆</div><div class="chapfoot"><div class="rule"></div><div class="row"><div class="side prev"><span class="tag">上一讲·1917—1930</span><a href="第六讲.html">第六讲　小便器凭什么进美术馆</a></div><div class="idx">◈</div><div class="side next"><span class="tag">下一讲·1945—1962</span><a href="第八讲.html">第八讲　美国的世纪</a></div></div></div>
+</main></div></div></body></html>

@@ -34,3 +34,8 @@ Thumbs.db
 # 本地备份不入库
 *.bak-*
 !sections/college/daxue/img/*.jpg
+
+# ===== kids/modern-art 正文配图（各讲 _files 引用）=====
+!sections/kids/modern-art/**/*.jpg
+!sections/kids/modern-art/**/*.jpeg
+!sections/kids/modern-art/**/*.png

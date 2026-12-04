@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>前言　为什么要了解现代艺术</title>
+<style>
+:root{
+  --bg-page:#12141a; --card-1:#1e222b; --card-2:#252b36; --card-3:#2d343f;
+  --line:#333a45; --ink-1:#d8d5cd; --ink-2:#aaa79f; --ink-3:#7d7a73;
+  --gold:#c8a45a; --teal:#6fa8a0; --rust:#b5645a;
+  --s1:.4rem; --s2:.75rem; --s3:1.3rem; --s4:1.8rem;
+  --serif:"Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC",sans-serif;
+  --kai:"STKaiti","KaiTi","楷体",serif;
+  --mono:"JetBrains Mono","Consolas",monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg-page);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg-page);color:var(--ink-1);font-family:var(--serif);
+     font-size:15.5px;font-weight:330;line-height:1.68;letter-spacing:.02em;
+     -webkit-font-smoothing:antialiased;overflow-x:hidden}
+b,strong{font-weight:500;color:#eae6dd}
+.shell{max-width:1280px;margin:0 auto;padding:0 16px 48px}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(18,20,26,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  margin:0 -16px;padding:7px 16px;display:flex;gap:6px;overflow-x:auto;
+  scrollbar-width:none;font-family:var(--mono);font-size:11px}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{flex:0 0 auto;color:var(--ink-3);text-decoration:none;padding:4px 9px;
+  border:1px solid var(--line);border-radius:14px;white-space:nowrap}
+.topnav a.on{color:var(--gold);border-color:rgba(200,164,90,.55)}
+.topnav a.gl{margin-left:auto;color:var(--teal);border-color:rgba(111,168,160,.4)}
+.masthead{padding:26px 0 16px;border-bottom:1px solid var(--line);margin-bottom:var(--s3)}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);margin-bottom:9px}
+h1{font-family:var(--sans);font-size:clamp(28px,8vw,40px);line-height:1.28;
+   letter-spacing:.05em;margin:0 0 11px;font-weight:400;color:#e6e2d9}
+.judge{border-left:1px solid rgba(200,164,90,.5);padding-left:12px;font-family:var(--kai);
+  color:#cfae74;font-size:16.5px;line-height:1.7;margin:0 0 8px}
+/* 层级铁律：任何标题字号必须大于正文 15.5px，层级越高越大 */
+h2{font-family:var(--sans);font-size:clamp(22px,5vw,26px);line-height:1.4;
+   letter-spacing:.08em;font-weight:500;color:#e8e4db;margin:var(--s4) 0 var(--s1);position:relative}
+h2::before{content:"";display:block;width:24px;height:1px;background:rgba(200,164,90,.75);margin-bottom:11px}
+h3{font-family:var(--sans);font-size:clamp(18px,4vw,21px);line-height:1.45;
+   letter-spacing:.05em;font-weight:500;color:#ddd9d0;margin:var(--s3) 0 var(--s1)}
+h4{font-family:var(--sans);font-size:18.5px;letter-spacing:.04em;color:#ddd9d0;
+   line-height:1.45;margin:0 0 8px;font-weight:500}
+h4.gold{color:var(--gold)}
+h5{font-family:var(--sans);font-size:17px;letter-spacing:.03em;color:#d5d1c8;
+   line-height:1.45;margin:0 0 8px;font-weight:400}
+p{margin:0 0 var(--s2);color:var(--ink-1)}
+ul{margin:0 0 var(--s2);padding-left:1.1em}
+ul li{margin-bottom:5px;color:var(--ink-2);font-size:15px}
+.block{background:var(--card-1);border-radius:6px;padding:15px 16px;margin:var(--s2) 0;
+  border-left:2px solid var(--gold);border-top:1px solid var(--line)}
+.note{background:var(--card-3);border-radius:4px;padding:11px 13px;margin:var(--s2) 0;border-left:2px solid var(--rust)}
+.lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;color:var(--teal);margin:0 0 8px;font-weight:500}
+.lab.gold{color:var(--gold)}
+.account .row{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;align-items:baseline;
+  font-size:14.5px;margin-bottom:7px;line-height:1.62}
+/* 图版组 */
+.plate{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0 8px}
+.plate figure{margin:0;background:var(--card-1);border-radius:5px;overflow:hidden;border:1px solid rgba(51,58,69,.9)}
+.plate img{width:100%;height:190px;object-fit:cover;display:block;background:#0e1015}
+.plate figcaption{margin:0;padding:8px 10px 9px;font-size:11.5px;line-height:1.55;color:var(--ink-3)}
+.vfig{margin:14px 0 10px}
+.vfig img{display:block;max-width:100%;max-height:560px;width:auto;height:auto;margin:0 auto;border-radius:4px;background:#0e1015}
+.vfig figcaption{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--ink-3)}
+.vfig .vnote{margin-top:7px;padding-left:10px;border-left:2px solid rgba(200,164,90,.35)}
+.vfig .vnote p{margin:0 0 6px;font-size:13px;line-height:1.78;color:#b3afa7}
+/* 要点框 */
+.points{background:rgba(111,168,160,.055);border-left:2px solid rgba(111,168,160,.55);
+  border-radius:4px;padding:11px 14px;margin:12px 0 16px}
+.points .lab{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--teal);margin-bottom:6px}
+.points ul{margin:0;padding-left:0}
+.points li{list-style:none;font-size:14.5px;line-height:1.7;color:#b6b2a9;margin-bottom:4px;
+  padding-left:12px;position:relative}
+.points li::before{content:"·";position:absolute;left:0;color:rgba(200,164,90,.7)}
+/* 鉴赏：五条小标题式点评 */
+.acct{margin:16px 0 4px;padding-top:14px;border-top:1px solid rgba(51,58,69,.85)}
+.acct h5{display:flex;align-items:baseline;gap:8px;font-family:var(--sans);font-size:16.5px;
+  line-height:1.5;color:#d9d4ca;font-weight:500;letter-spacing:.04em;margin:14px 0 4px}
+.acct h5::before{content:"";width:12px;height:1px;background:rgba(200,164,90,.6);flex:0 0 auto;
+  transform:translateY(-3px)}
+.acct p{margin:0 0 4px;font-size:15px;line-height:1.72;color:#b4b0a7;padding-left:20px}
+.acct p.cap{margin:9px 0 0;font-size:12px;line-height:1.7;color:var(--ink-3);letter-spacing:.01em}
+.account .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em}
+.tag.good{color:var(--gold)}.tag.hype{color:var(--ink-2)}.tag.limit{color:var(--rust)}
+.logic{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:var(--s2) 0;
+  font-size:12px;font-family:var(--mono)}
+.cond{background:var(--card-2);border:1px solid var(--line);border-radius:4px;padding:6px 9px}
+.result{background:rgba(200,164,90,.12);border:1px solid rgba(200,164,90,.5);border-radius:4px;
+  padding:6px 9px;color:var(--gold)}
+.arrow{color:var(--gold)}
+.summary{border:1px dashed var(--line);border-radius:5px;padding:13px 15px;margin:var(--s2) 0;
+  background:rgba(255,255,255,.015);position:relative}
+.summary::before{content:"本章小结";position:absolute;top:-9px;left:13px;background:var(--bg-page);
+  padding:0 6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3)}
+.summary p{margin:0 0 .5em;font-family:var(--kai);font-style:italic;font-size:17px;line-height:1.78;color:#c6bda8}
+.summary p:last-child{margin:0}
+figure{margin:var(--s3) -16px var(--s2)}
+figure img{width:100%;display:block;background:#0e1015}
+figcaption{margin:7px 16px 0;font-size:11px;line-height:1.55;color:var(--ink-3)}
+figcaption b{color:var(--ink-2);font-weight:500}
+/* 人物主卡 */
+.pcard{background:var(--card-2);border-radius:8px;padding:16px 16px 6px;margin:var(--s3) 0;
+  border-top:2px solid rgba(111,168,160,.55)}
+.pcard .who{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--teal);margin-bottom:9px}
+.pcard .who span{color:var(--ink-3);letter-spacing:.01em;font-size:11.5px}
+.pcard .who b{color:#e6e2d9;font-family:var(--sans);font-size:19px;letter-spacing:.05em}
+/* 作品卡：置于时段之下时按容器宽度自适应两栏；嵌在人物主卡内时回落单栏 */
+.work{background:var(--card-1);border-radius:6px;padding:15px 16px;margin:0 1.2% 12px 0;
+  border-left:2px solid var(--gold);display:inline-block;width:48.4%;vertical-align:top}
+.pcard .work{display:block;width:auto;margin:0 0 12px;vertical-align:baseline}
+/* 带作品图的卡：单栏大图，宽度占满容器，竖幅按高度封顶，不裁切不变形 */
+.work.hasimg{display:block;width:auto;margin:0 0 14px}
+.work figure img{width:auto;max-width:100%;max-height:640px;display:block;margin:0 auto}
+@media (max-width:820px){.work{display:block;width:auto;margin:0 0 12px}}
+.work .no{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.14em;margin-bottom:5px}
+.work figure{margin:12px 0 4px}
+.work figure img{border-radius:4px}
+.res{padding-left:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 18px}
+.res li{margin-bottom:10px;list-style:none;padding-left:9px;border-left:1px solid rgba(200,164,90,.22)}
+@media (min-width:760px){.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res a{color:#cfae74;text-decoration:none;border-bottom:1px solid rgba(200,164,90,.35);word-break:break-all}
+.res .meta{display:block;color:var(--ink-2);font-size:14px;line-height:1.62;margin-top:2px}
+@media (min-width:760px){
+  .pcard .work{margin-left:14px}
+}
+@media (min-width:1080px){
+  .layout{display:grid;grid-template-columns:172px minmax(0,1fr);gap:44px;align-items:start}
+  .topnav{position:sticky;top:32px;display:block;background:none;border:0;padding:0;
+    margin:0;font-size:11.5px;line-height:1.75}
+  .topnav a{display:block;padding:5px 9px;border:0;border-left:2px solid transparent;border-radius:0;
+    color:var(--ink-3);white-space:normal;word-break:break-all}
+  .topnav a.on{color:var(--gold);border-left-color:var(--gold)}
+  figure{margin-right:0;margin-left:0}
+  figcaption{margin-left:0}
+}
+/* 装饰分隔 */
+.orn{display:flex;align-items:center;gap:12px;margin:38px 0 6px;color:rgba(200,164,90,.55);
+  font-family:var(--mono);font-size:10px;letter-spacing:.3em}
+.orn::before,.orn::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(200,164,90,0),rgba(200,164,90,.42),rgba(200,164,90,0))}
+/* 作品索引：章首紧凑两栏，点击跳卡 */
+.windex{margin:22px 0 8px;border-top:1px solid rgba(200,164,90,.28);border-bottom:1px solid rgba(200,164,90,.16);padding:12px 0}
+.windex .lab{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold);margin-bottom:9px}
+.windex .wl{display:grid;grid-template-columns:minmax(0,1fr);gap:3px 18px}
+@media (min-width:760px){.windex .wl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.windex a{display:block;text-decoration:none;font-size:13px;line-height:1.6;color:var(--ink-2);padding:1px 0}
+.windex a:hover .t{color:var(--gold)}
+.windex .n{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.06em;margin-right:7px}
+.windex .y{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-left:7px}
+/* 术语链接 */
+a.term{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(200,164,90,.55)}
+a.term:hover{border-bottom-color:var(--gold)}
+/* 联图（拼合块）：2/3/4 联，同一图注带，图下各自短注 */
+.gal{display:grid;gap:8px;margin:var(--s3) 0;padding:14px 16px;background:var(--card-2);border-radius:7px}
+.gal.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gal.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gal .galnote{grid-column:1/-1;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  color:var(--gold);padding-bottom:6px;border-bottom:1px solid rgba(200,164,90,.22)}
+.gal figure.gi{margin:0}
+.gal figure.gi img{width:100%;height:auto;max-height:420px;object-fit:contain;background:#0e1015;border-radius:3px}
+.gal figure.gi figcaption{margin:5px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink-3)}
+@media (max-width:900px){.gal.g2,.gal.g3,.gal.g4{grid-template-columns:minmax(0,1fr)}}
+/* 时段分隔带 */
+.band{display:flex;align-items:center;gap:14px;margin:34px 0 16px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold)}
+.band span{white-space:nowrap}
+.band::before,.band::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(200,164,90,0),rgba(200,164,90,.5),rgba(200,164,90,0))}
+/* 对位表 */
+.tw{overflow-x:auto;margin:var(--s2) 0;-webkit-overflow-scrolling:touch;
+  border-left:2px solid rgba(200,164,90,.28)}
+.tbl{width:100%;min-width:640px;border-collapse:collapse}
+.tbl th{text-align:left;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.12em;
+  color:var(--gold);padding:9px 10px;border-bottom:1px solid rgba(200,164,90,.38);white-space:nowrap}
+.tbl td{padding:10px;vertical-align:top;font-size:13.5px;line-height:1.7;color:var(--ink-2);
+  border-bottom:1px solid rgba(255,255,255,.055)}
+.tbl td:first-child{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+  color:var(--gold);white-space:nowrap}
+/* 章末分隔带 */
+.chapfoot{margin:8px 0 0;padding-bottom:56px}
+.chapfoot .rule{height:1px;margin-bottom:20px;
+  background:linear-gradient(90deg,rgba(200,164,90,.55),rgba(200,164,90,.14),rgba(200,164,90,0))}
+.chapfoot .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.chapfoot .side{flex:1 1 42%;min-width:180px}
+.chapfoot .side.next{text-align:right}
+.chapfoot .tag{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:5px}
+.chapfoot a{display:inline-block;color:#cfae74;text-decoration:none;font-family:var(--sans);
+  font-size:16px;letter-spacing:.04em;border-bottom:1px solid rgba(200,164,90,.2);padding-bottom:2px}
+.chapfoot .none{color:var(--ink-3);font-size:13px}
+.chapfoot .idx{text-align:center;flex:0 0 auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="layout"><nav class="topnav"><a href="#s1">一·先说这本书不解决什么</a><a href="#s2">二·为什么值得了解：三个具体场景</a><a href="#s3">三·现代之前的艺术：替谁办事</a><a href="#s4">四·现代艺术到底改了什么</a><a href="#s5">五·这本书的两条规矩</a><a href="#s6">六·名声怎么量：四条腿</a><a href="#s7">七·怎么读</a><a href="#s8">八·你会得到什么</a><a class="gl" href="术语表.html">术语表</a></nav><main>
+<div class="masthead"><div class="kicker">读前必看　写给"站在画前说不出话"的人</div><h1>前言　为什么要了解现代艺术</h1><div class="judge">这本书不打算让你喜欢现代艺术，也不打算让你同意它。它想解决的是另一件更实际的事：下一次你在美术馆里遇到一幅看不懂的画，或者听到一句"这也算艺术"，你不至于只能点头或者摇头，你能说出点有根据的话——它当年冒犯了什么，谁在反对，它后来凭什么进了美术馆。</div></div>
+<h2 id="s1">一　先说这本书不解决什么</h2>
+<p>它不做三件事。</p>
+<p>第一，不判断好坏。判断趣味是私人事务，你觉得一幅画难看，这个感受不需要被纠正。这本书关心的是另一类问题：这幅画在它出现的年代做了什么、惹了谁、被谁接住，以及它今天的位置是怎么堆起来的。趣味可以保留，判断可以有依据。</p>
+<p>第二，不讲艺术家逸事。梵高割耳朵、毕加索有多少情人，这些故事好看，但它们解释不了作品。这本书提到生平时，只提与作品直接相关的部分：他受过什么训练、靠什么活着、被哪个机构拒过。</p>
+<p>第三，不给标准答案。现代艺术这一百多年里，"什么算艺术"这件事本身就被反复改写。任何一句"现代艺术就是某某"的总结，都能找到反例。这本书给的是过程：每一讲交代一批人解决了什么问题，又留下什么难题。</p>
+<h2 id="s2">二　为什么值得了解：三个具体场景</h2>
+<p>第一个场景是站在画前。展厅里挂着康定斯基的一幅画，画面上只有色块和线条，没有脸、没有风景、没有故事。说明牌上写着"<a class="term" href="术语表.html#t-40">抽象</a>绘画的奠基之作"。你看了三分钟，心里只有一句"这我也会画"。这句话其实不算错——很多抽象画的技术难度确实不在"画得像"。问题在于，你缺的不是审美能力，是背景：1910 年前后，欧洲的画家为什么集体放弃了画实物？放弃了之后靠什么支撑一幅画？这些答案不在画布上，在画布之外。</p>
+<p>第二个场景是读展览说明。今天的展览文字普遍难读，一句话里塞三个术语，"解构""消解""去中心化"。这些词不是故意刁难人，它们各自对应一段具体的历史争论，只是被压缩成了一个词。知道那段争论，词就有内容；不知道，词就是噪音。这本书试图把每个术语还原成它出生时的那场吵架。</p>
+<p>第三个场景是那句"这也算艺术"。杜尚把一个小便器送进展厅，沃霍尔把罐头盒子摆进画廊，博伊斯对着死兔子讲了三小时。每一次都有人愤怒，每一次愤怒都很有道理。但如果你只停留在愤怒，你就会错过一个更有意思的问题：为什么这些作品最后都被接受了？是谁接受的？接受的过程里，哪些是艺术内部的变化，哪些是市场、媒体和教学的作用？</p>
+<h2 id="s3">三　现代之前的艺术：替谁办事</h2>
+<p>先记一件事实：十八世纪以前，绝大多数作品不是做东西的人自己想做的。它有委托方、有付款人、有指定位置；题材与尺寸由甲方定，合同里写清材料、工期、用多少金箔。委托方主要是两类，教会与宫廷，一个管来世，一个管现世。</p>
+<h3>教会那本账：管来世</h3>
+<p>教堂最大的开销不在墙上，而在"人死后去哪里"这个问题上。祭坛画、侧壁<a class="term" href="术语表.html#t-63">壁画</a>、雕像、管风琴、教堂本身是一整套<a class="term" href="术语表.html#t-24">装置</a>，让信徒看见圣徒、认得出故事、知道该向谁祈祷。图像因此先要满足可读性：圣徒带固定持物，殉道场面按固定图式，故事按礼拜路线依次排开，不识字的人顺着墙走一遍就能读完。判断标准不是新颖，而是合不合教义、便不便礼拜。</p>
+<p>技术成就在这里长出来。透视为了让天国看起来像真的，明暗为了让圣像像在场，比例与解剖为了让身体可信。后来被用来反叛学院的那套本事，最初是宗教委托的必需品。</p>
+<figure class="vfig"><img src="前言_files/v00_前言_科隆大教堂内景.jpg" alt="" loading="lazy"><figcaption>科隆大教堂中殿，1248 年动工，1880 年完工</figcaption><div class="vnote"><p>视线沿中殿一路推到祭坛，两侧彩色玻璃按节期把故事排开。坐在长椅上的信徒不必识字，抬头就是教材：这一边是殉道，那一边是最后的审判，走的路线就是读的顺序。</p><p>肋拱顶高 43 米。这个高度不是为了好看，它让抬头这个动作本身带压迫感，人一进来就先矮下去。</p></div></figure>
+<h3>宫廷那本账：管现世</h3>
+<p>另一套委托结算在此生：血统、婚配、战功、领地。肖像、骑马像、历史画、宅邸壁画、宫廷歌剧，功能是记功、宣示合法性、给联姻做凭证。凡·戴克给查理一世画的骑马像，马与人的比例、地平线的位置、披风的走向都经过安排，目的是让看画的人先服从，再欣赏。</p>
+<figure class="vfig"><img src="前言_files/v01_前言_查理一世骑马像.jpg" alt="" loading="lazy"><figcaption>凡·戴克《查理一世骑马像》，约 1637—1638，布面油画，伦敦国家美术馆</figcaption><div class="vnote"><p>国王卸下头盔，手扶马颈，神情松弛；马是良种，前蹄抬起，身体却站得稳。松弛与稳当同时出现，是这套骑马像的标准配方：既不显得用力，也不显得虚弱。</p><p>视平线压到画面下三分之一，人因此被抬高。盔甲的金属反光、披风的垂坠、背景的老树，全都在往同一个方向使力——让看画的人先服从，再欣赏。这是委托方要的效果，不是画家自发的趣味。</p><p>学院的题材等级建在这套账上：历史画与神话题材最高，肖像次之，风俗与静物最低。表面是艺术判断，底下是雇主等级，画神与君主的人，比画一盘水果的人地位高。</p></div></figure>
+<h3>为什么要像</h3>
+<p>"像"在旧体系里不是审美偏好，是办事效力的保证。认不出是哪位圣徒，代祷就找错人；看不出爵位与家世，肖像就失去联姻与炫耀的作用；战役画得含糊，纪念与宣示一起落空。所以<a class="term" href="术语表.html#t-39">写实</a>是一套技术要求，服务于说服：先让人相信这是真的，再让人接受它要说的道理。</p>
+<figure class="vfig"><img src="前言_files/v02_前言_阿尔诺芬尼夫妇像.jpg" alt="" loading="lazy"><figcaption>凡·艾克《阿尔诺芬尼夫妇像》，1434，木板油画，82×60 厘米，伦敦国家美术馆</figcaption><div class="vnote"><p>墙上的凸镜里能看见两个进门的人，其中一个通常被认为是画家本人；吊灯只点一支蜡烛，鞋脱在墙边，狗站在脚旁。这些物件都有约定俗成的意思：蜡烛在白天点着，指见证；狗指忠诚；脱鞋指这间屋子是私宅。</p><p>它们的用处不是炫技。一件婚约需要有可被指认的证据，画把这些证据一件件摆出来，镜子、烛台、签名、日期都在场。细节越清楚，凭证越硬。</p></div></figure>
+<h3>位置与观看</h3>
+<p>作品挂在哪儿，由委托方决定。祭坛画固定在祭坛上方，尺寸随教堂开间；肖像挂在宅邸的会客厅或长廊，与家族谱系排在一起；天顶画按人的视线与行走路线设计。做东西的人没有选场地的自由，也就没有为自己选观众的自由。观看是集体的、有程序的：进教堂、按节期、跟着仪式走。</p>
+<figure class="vfig"><img src="前言_files/v03_前言_最后的晚餐.jpg" alt="" loading="lazy"><figcaption>达·芬奇《最后的晚餐》，1495—1498，湿壁画，460×880 厘米，米兰恩宠圣母修道院食堂</figcaption><div class="vnote"><p>画在食堂北墙，尺幅随开间定，视平线正对长桌。修士吃饭时抬头，画里的桌子与真实的桌子接在一起，房间向北墙延伸出去。</p><p>透视的消失点落在基督头部，十二个人的手势与视线都收束到他身上，收束到那句话：你们中有一个人要出卖我。位置决定画法，画法服从位置。</p></div></figure>
+<h3>作者是承办人</h3>
+<p>行会、工坊、学徒制。师傅定稿，助手画次要部分，一件祭坛画常是多人合作。署名不显要，评价标准是合规范、按期交货、材料合格。今天说的"艺术家的自我"，在这套关系里没有位置。</p>
+<figure class="vfig"><img src="前言_files/v04_前言_画坊工坊版画.jpg" alt="" loading="lazy"><figcaption>十六世纪画坊场景，木刻版画</figcaption><div class="vnote"><p>师傅坐在案前勾稿定样，学徒在旁研磨颜料、绷画布、描底、上色。一件祭坛画按工序分给几个人，谁画脸、谁画衣褶、谁描金，都有分工。</p><p>行会规定学徒年限、材料等级与售价，交货要按期。成品署名记在师傅名下，因为合同是与师傅签的。画得最多的那只手，通常不在署名里。</p><p>这五条——为教会办事、为宫廷办事、要像、位置由人定、作者是承办人——在十八世纪末开始一条条松开。松开的方向是同一个：决定权从委托方转回做东西的人，画里的人也从信徒与臣民，变成有身体、有处境、有情绪的个体。下一节说这个转向具体由什么推动。</p></div></figure>
+<h2 id="s4">四　现代艺术到底改了什么</h2>
+<p>一句话的版本：它把"艺术应该做什么"这个问题，从"复制一个理想的世界"，改成了"提出一个只有艺术能提的问题"。</p>
+<p>这句话需要展开一点。上一节那五条，到十八世纪末开始逐条松开：宗教订件减少，宫廷赞助衰落，评判权转移，"像"不再是必需品。</p>
+<p>改变从十八世纪末开始，到十九世纪中叶变得明显。宗教订件减少，宫廷赞助衰落，有钱的买家变成了资产阶级；摄影接走了记录长相的活；铁路、颜料管、石版印刷、报纸，把画家的活动范围和观众规模一起改写了。画家第一次必须自己回答一个问题：如果没人订货，我为什么还要画？</p>
+<p>现代艺术就是这一百多年里，一批又一批人对这个问题的回答。有人回答"因为我看见的光是这样"，有人回答"因为结构比表面重要"，有人回答"因为画布本身可以是一件事"，有人回答"因为艺术应该干预社会"，也有人回答"因为艺术什么也不该承诺"。这些回答互相冲突，没有一条能覆盖全部，但它们共同构成了我们今天进美术馆看到的那一屋子东西。</p>
+<h2 id="s5">五　这本书的两条规矩</h2>
+<p><b>第一条叫陌生化还原。</b> 每一讲先重建当年的常识：那时候的人认为一幅画应该长什么样、由谁评判、多少钱、挂在哪儿。然后才讲这批作品第一次出现时，具体冒犯了哪一条。这一步很关键，因为今天我们对<a class="term" href="术语表.html#t-05">印象派</a>、对抽象画已经太熟悉，熟悉到忘了它们刚出现时是丑的、是不合格的、是让人生气的。要把当年那种"这不行"的反应重新造出来，否则后面所有的解释都成了事后聪明。</p>
+<p>这条规矩有一个附加要求：不把当时的人写成愚昧。学院的院士不是傻子，他们反对的理由有技术依据；批评家骂印象派"没画完"，在当时的语境里是准确的描述。把反方写成笑话，等于取消了问题。</p>
+<p><b>第二条叫观念移交。</b> 每一讲结尾要交代两件事：这一讲送走了哪条旧观念，换上了什么新观念，以及它给下一讲留下了什么难题。现代艺术不是一堆风格排队出场，它是一条接力线，每一棒都在处理上一棒留下的麻烦。比如印象派证明了"此刻的光"可以入画，紧接着的问题就是：如果只有此刻，那么结构、永恒、意义放在哪里？这个问题逼出了塞尚，也逼出了<a class="term" href="术语表.html#t-10">立体主义</a>。</p>
+<h2 id="s6">六　名声怎么量：四条腿</h2>
+<p>这一条放在后面单独说，因为它是全书唯一一件可以拿去用的工具。</p>
+<p><b>第三条叫名声四条腿。</b> 一件作品为什么有名，通常不是单一原因。这本书把"名声"拆成四条腿：同行取法（后来的画家有没有用它）、教学传播（进没进教科书和课堂）、市场与媒体（画商、<a class="term" href="术语表.html#t-43">拍卖</a>、报刊、后来的大展）、运动追认（有没有被某个后来的流派追认成源头）。四条腿都站住的，才是今天课本上的名字；只有一两条的，往往在艺术史里半隐半现。判断一个"大师"是不是被吹出来的，就用这四条去量。</p>
+<h2 id="s7">七　怎么读</h2>
+<p>三种读法都成立。</p>
+<p>通读：从第一讲顺着走。这本书的时间线是一条连续的线，每一讲的结尾都接下一讲的问题，顺着读最能看出"问题怎么滚雪球"。</p>
+<p>按门类读：每一讲都有一节"同一时间的其他门类"，把绘画、建筑、音乐、文学、电影、摄影放在同一张桌上看。想专门看建筑的，把各讲那一节抽出来连读，就是一条建筑现代化的线索。</p>
+<p>当工具书读：每讲末尾有十件以上的延伸资源，带链接和一句话说明；每一件主要作品都配了"你去看的时候"三个观察点。进馆之前翻一翻，比在现场临时抱佛脚有用。</p>
+<h2 id="s8">八　你会得到什么</h2>
+<p>读完这本书，你应该能做出五件事：在一幅抽象画前说出它大致在解决什么问题；听到"这算艺术吗"时，讲清这场争论的历史来路；分辨一个名声里哪些是作品挣的、哪些是市场给的；在看展说明时，把术语还原成它出生时的那场吵架。</p>
+<p>第五件是"会吹牛"，这一条不妨直说。你可以在展厅里对着一幅画讲上三五分钟，不至于露怯：它当年冒犯了哪条规矩，谁在骂，谁接住了它，它的名声里哪几条是作品挣的、哪一条是市场给的。这里说的吹牛有出处可查，不是信口开河——四条腿、每讲的首展记录与评论原文，都是可以当场翻出来的凭据。真被人追问，你能把话收回来，落在具体的人和年份上，而不是停在"很有名""很有感觉"。</p>
+<p>不会得到的是一套品味。这本书不负责告诉你应该喜欢什么，它只负责让你在不喜欢的时候，也知道自己在反对什么。</p>
+<div class="summary"><p>这本书面对的是一个具体的窘境：在当代的美术馆里，观众被要求看懂，却很少有人交代背景。现代艺术从十八世纪末开始，逐步把"艺术该完成什么任务"改成"艺术能提出什么问题"，这个转变伴随的是赞助制度瓦解、摄影接管记录、展览与评论市场成形。理解这条线，需要三步：先还原当年的常识，再讲清第一次冒犯了什么，最后交代它送走了哪条旧观念、换上了什么、留下了什么难题。名声则要拆成同行、教学、市场、运动四条腿来量。这十讲加一个终章，就是这条线的完整走法。</p></div><div class="orn">◆</div><div class="chapfoot"><div class="rule"></div><div class="row"><div class="side prev"><span class="tag">上一讲</span><span class="none">—</span></div><div class="idx">◈</div><div class="side next"><span class="tag">下一讲·1789—1878</span><a href="第一讲.html">第一讲　门缝：谁有权判定一幅画算完成</a></div></div></div>
+</main></div></div></body></html>

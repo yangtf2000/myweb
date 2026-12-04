@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>扒着门缝看现代艺术</title>
+<style>
+:root{
+  --bg-page:#12141a; --card-1:#1e222b; --line:#333a45;
+  --ink-1:#d8d5cd; --ink-2:#aaa79f; --ink-3:#7d7a73;
+  --gold:#c8a45a; --teal:#6fa8a0;
+  --serif:"Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC",sans-serif;
+  --kai:"STKaiti","KaiTi","楷体",serif;
+  --mono:"JetBrains Mono","Consolas",monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg-page);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg-page);color:var(--ink-1);
+  font-family:var(--serif);font-size:15.5px;font-weight:330;line-height:1.7}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 18px 64px}
+
+/* 封面主视觉：底图铺满，标题压在图上 */
+.hero{position:relative;overflow:hidden;border:1px solid rgba(200,164,90,.24);
+  border-radius:2px;background:#0d0f14;
+  height:clamp(320px,36vw,540px)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  filter:saturate(.92) contrast(1.04)}
+/* 暗角与压暗层，保证文字在图上可读 */
+.hero .scrim{position:absolute;inset:0;
+  background:
+    radial-gradient(120% 88% at 50% 52%,rgba(9,11,15,.66) 0%,rgba(9,11,15,.42) 46%,rgba(9,11,15,.16) 72%,rgba(9,11,15,.34) 100%),
+    linear-gradient(180deg,rgba(9,11,15,.52) 0%,rgba(9,11,15,.06) 34%,rgba(9,11,15,.06) 66%,rgba(9,11,15,.58) 100%)}
+.hero .frame{position:absolute;inset:13px;border:1px solid rgba(200,164,90,.26);pointer-events:none}
+.hero .corner{position:absolute;width:15px;height:15px;border:1px solid rgba(200,164,90,.6)}
+.hero .corner.tl{top:6px;left:6px;border-right:0;border-bottom:0}
+.hero .corner.tr{top:6px;right:6px;border-left:0;border-bottom:0}
+.hero .corner.bl{bottom:6px;left:6px;border-right:0;border-top:0}
+.hero .corner.br{bottom:6px;right:6px;border-left:0;border-top:0}
+
+.hero .txt{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:26px 22px}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;color:rgba(230,222,205,.72);
+  margin-bottom:clamp(14px,2.4vw,26px)}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,6.8vw,62px);line-height:1.2;
+  letter-spacing:.1em;font-weight:400;color:#f1ece0;margin:0;
+  text-shadow:0 2px 18px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.6)}
+.hero h1 .l2{display:block;color:#eadec4}
+.hero .sub{font-family:var(--kai);font-style:italic;font-size:clamp(13px,2.6vw,16px);
+  color:rgba(226,219,203,.86);max-width:600px;margin:clamp(16px,2.6vw,26px) 0 0;line-height:1.85;
+  text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.hero .credit{position:absolute;right:16px;bottom:14px;font-family:var(--mono);
+  font-size:9.5px;letter-spacing:.16em;color:rgba(200,190,168,.6)}
+
+/* 目录 */
+.toc{margin:34px 0 0}
+.toc .head{display:flex;align-items:center;gap:12px;font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.26em;color:var(--teal);margin-bottom:6px}
+.toc .head::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(200,164,90,.4),rgba(200,164,90,0))}
+.toc .it{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:baseline;
+  padding:12px 2px;border-bottom:1px solid rgba(51,58,69,.7);text-decoration:none;transition:.2s}
+.toc a.it:hover{background:rgba(200,164,90,.05);border-bottom-color:rgba(200,164,90,.4)}
+.toc .no{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:rgba(200,164,90,.8)}
+.toc .tt{font-family:var(--sans);font-size:16.5px;letter-spacing:.03em;color:#ddd9d0}
+.toc .yy{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-3);white-space:nowrap}
+.toc .it.off .tt{color:#6b6862}
+.toc .it.off .yy::after{content:"· 待成稿";color:#5c5852}
+.toc .it .wk{grid-column:2 / 4;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3);margin-top:2px}
+.note{margin:34px 0 0;font-family:var(--kai);font-style:italic;font-size:13.5px;color:#8b857b;
+  text-align:center;line-height:1.9}
+</style></head>
+<body><div class="wrap">
+<div class="hero"><img src="封面_files/cover.jpg" alt=""><div class="scrim"></div><div class="frame"></div>
+<span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+<div class="txt">
+<div class="kicker">十堂课　从落选者沙龙到小便器</div>
+<h1>扒着门缝<span class="l2">看现代艺术</span></h1>
+<div class="sub">写给完全不懂、但想在美术馆里说得出两句话的人。十讲正文，每一讲从时代条件讲到作品，再讲到这些作品共同改变了什么。</div>
+</div>
+<div class="credit">底图　印象派光点／立体主义碎片／极简白瓷</div>
+</div>
+<div class="toc"><div class="head">目录</div><a class="it" href="前言.html"><span class="no">前言</span><span class="tt">为什么要了解现代艺术</span><span class="yy">读前必看</span></a><a class="it" href="第一讲.html"><span class="no">第一讲</span><span class="tt">门缝：谁有权判定一幅画算完成</span><span class="yy">1789—1878</span></a><a class="it" href="第二讲.html"><span class="no">第二讲</span><span class="tt">光在动：一次被骂出来的画派</span><span class="yy">1860—1886</span></a><a class="it" href="第三讲.html"><span class="no">第三讲</span><span class="tt">把感觉做成结构</span><span class="yy">1886—1905</span></a><a class="it" href="第四讲.html"><span class="no">第四讲</span><span class="tt">把世界拆开</span><span class="yy">1905—1914</span></a><a class="it" href="第五讲.html"><span class="no">第五讲</span><span class="tt">不要对象</span><span class="yy">1913—1933</span></a><a class="it" href="第六讲.html"><span class="no">第六讲</span><span class="tt">小便器凭什么进美术馆</span><span class="yy">1917—1930</span></a><a class="it" href="第七讲.html"><span class="no">第七讲</span><span class="tt">艺术家站哪边</span><span class="yy">1929—1945</span></a><a class="it" href="第八讲.html"><span class="no">第八讲</span><span class="tt">美国的世纪</span><span class="yy">1945—1962</span></a><a class="it" href="第九讲.html"><span class="no">第九讲</span><span class="tt">超市里的艺术</span><span class="yy">1962—1975</span></a><a class="it" href="第十讲.html"><span class="no">第十讲</span><span class="tt">谁的艺术</span><span class="yy">1975—2000</span></a><a class="it" href="终章.html"><span class="no">终章</span><span class="tt">另一条时间线：中国</span><span class="yy">1979—2000</span><span class="wk">作品 64 件</span></a><a class="it" href="术语表.html"><span class="no">附录</span><span class="tt">术语表</span><span class="yy">64 条</span></a></div>
+<div class="note">文中作品图片取自公有领域图库与博物馆公开资源，按说明性引用使用。</div>
+</div></body></html>

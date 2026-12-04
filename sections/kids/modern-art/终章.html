@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>终章　另一条时间线：中国，1979—2000</title>
+<style>
+:root{
+  --bg-page:#12141a; --card-1:#1e222b; --card-2:#252b36; --card-3:#2d343f;
+  --line:#333a45; --ink-1:#d8d5cd; --ink-2:#aaa79f; --ink-3:#7d7a73;
+  --gold:#c8a45a; --teal:#6fa8a0; --rust:#b5645a;
+  --s1:.4rem; --s2:.75rem; --s3:1.3rem; --s4:1.8rem;
+  --serif:"Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC",sans-serif;
+  --kai:"STKaiti","KaiTi","楷体",serif;
+  --mono:"JetBrains Mono","Consolas",monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg-page);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg-page);color:var(--ink-1);font-family:var(--serif);
+     font-size:15.5px;font-weight:330;line-height:1.68;letter-spacing:.02em;
+     -webkit-font-smoothing:antialiased;overflow-x:hidden}
+b,strong{font-weight:500;color:#eae6dd}
+.shell{max-width:1280px;margin:0 auto;padding:0 16px 48px}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(18,20,26,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  margin:0 -16px;padding:7px 16px;display:flex;gap:6px;overflow-x:auto;
+  scrollbar-width:none;font-family:var(--mono);font-size:11px}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{flex:0 0 auto;color:var(--ink-3);text-decoration:none;padding:4px 9px;
+  border:1px solid var(--line);border-radius:14px;white-space:nowrap}
+.topnav a.on{color:var(--gold);border-color:rgba(200,164,90,.55)}
+.topnav a.gl{margin-left:auto;color:var(--teal);border-color:rgba(111,168,160,.4)}
+.masthead{padding:26px 0 16px;border-bottom:1px solid var(--line);margin-bottom:var(--s3)}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);margin-bottom:9px}
+h1{font-family:var(--sans);font-size:clamp(28px,8vw,40px);line-height:1.28;
+   letter-spacing:.05em;margin:0 0 11px;font-weight:400;color:#e6e2d9}
+.judge{border-left:1px solid rgba(200,164,90,.5);padding-left:12px;font-family:var(--kai);
+  color:#cfae74;font-size:16.5px;line-height:1.7;margin:0 0 8px}
+/* 层级铁律：任何标题字号必须大于正文 15.5px，层级越高越大 */
+h2{font-family:var(--sans);font-size:clamp(22px,5vw,26px);line-height:1.4;
+   letter-spacing:.08em;font-weight:500;color:#e8e4db;margin:var(--s4) 0 var(--s1);position:relative}
+h2::before{content:"";display:block;width:24px;height:1px;background:rgba(200,164,90,.75);margin-bottom:11px}
+h3{font-family:var(--sans);font-size:clamp(18px,4vw,21px);line-height:1.45;
+   letter-spacing:.05em;font-weight:500;color:#ddd9d0;margin:var(--s3) 0 var(--s1)}
+h4{font-family:var(--sans);font-size:18.5px;letter-spacing:.04em;color:#ddd9d0;
+   line-height:1.45;margin:0 0 8px;font-weight:500}
+h4.gold{color:var(--gold)}
+h5{font-family:var(--sans);font-size:17px;letter-spacing:.03em;color:#d5d1c8;
+   line-height:1.45;margin:0 0 8px;font-weight:400}
+p{margin:0 0 var(--s2);color:var(--ink-1)}
+ul{margin:0 0 var(--s2);padding-left:1.1em}
+ul li{margin-bottom:5px;color:var(--ink-2);font-size:15px}
+.block{background:var(--card-1);border-radius:6px;padding:15px 16px;margin:var(--s2) 0;
+  border-left:2px solid var(--gold);border-top:1px solid var(--line)}
+.note{background:var(--card-3);border-radius:4px;padding:11px 13px;margin:var(--s2) 0;border-left:2px solid var(--rust)}
+.lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;color:var(--teal);margin:0 0 8px;font-weight:500}
+.lab.gold{color:var(--gold)}
+.account .row{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;align-items:baseline;
+  font-size:14.5px;margin-bottom:7px;line-height:1.62}
+/* 图版组 */
+.plate{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0 8px}
+.plate figure{margin:0;background:var(--card-1);border-radius:5px;overflow:hidden;border:1px solid rgba(51,58,69,.9)}
+.plate img{width:100%;height:190px;object-fit:cover;display:block;background:#0e1015}
+.plate figcaption{margin:0;padding:8px 10px 9px;font-size:11.5px;line-height:1.55;color:var(--ink-3)}
+.vfig{margin:14px 0 10px}
+.vfig img{display:block;max-width:100%;max-height:560px;width:auto;height:auto;margin:0 auto;border-radius:4px;background:#0e1015}
+.vfig figcaption{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--ink-3)}
+.vfig .vnote{margin-top:7px;padding-left:10px;border-left:2px solid rgba(200,164,90,.35)}
+.vfig .vnote p{margin:0 0 6px;font-size:13px;line-height:1.78;color:#b3afa7}
+/* 要点框 */
+.points{background:rgba(111,168,160,.055);border-left:2px solid rgba(111,168,160,.55);
+  border-radius:4px;padding:11px 14px;margin:12px 0 16px}
+.points .lab{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--teal);margin-bottom:6px}
+.points ul{margin:0;padding-left:0}
+.points li{list-style:none;font-size:14.5px;line-height:1.7;color:#b6b2a9;margin-bottom:4px;
+  padding-left:12px;position:relative}
+.points li::before{content:"·";position:absolute;left:0;color:rgba(200,164,90,.7)}
+/* 鉴赏：五条小标题式点评 */
+.acct{margin:16px 0 4px;padding-top:14px;border-top:1px solid rgba(51,58,69,.85)}
+.acct h5{display:flex;align-items:baseline;gap:8px;font-family:var(--sans);font-size:16.5px;
+  line-height:1.5;color:#d9d4ca;font-weight:500;letter-spacing:.04em;margin:14px 0 4px}
+.acct h5::before{content:"";width:12px;height:1px;background:rgba(200,164,90,.6);flex:0 0 auto;
+  transform:translateY(-3px)}
+.acct p{margin:0 0 4px;font-size:15px;line-height:1.72;color:#b4b0a7;padding-left:20px}
+.acct p.cap{margin:9px 0 0;font-size:12px;line-height:1.7;color:var(--ink-3);letter-spacing:.01em}
+.account .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em}
+.tag.good{color:var(--gold)}.tag.hype{color:var(--ink-2)}.tag.limit{color:var(--rust)}
+.logic{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:var(--s2) 0;
+  font-size:12px;font-family:var(--mono)}
+.cond{background:var(--card-2);border:1px solid var(--line);border-radius:4px;padding:6px 9px}
+.result{background:rgba(200,164,90,.12);border:1px solid rgba(200,164,90,.5);border-radius:4px;
+  padding:6px 9px;color:var(--gold)}
+.arrow{color:var(--gold)}
+.summary{border:1px dashed var(--line);border-radius:5px;padding:13px 15px;margin:var(--s2) 0;
+  background:rgba(255,255,255,.015);position:relative}
+.summary::before{content:"本章小结";position:absolute;top:-9px;left:13px;background:var(--bg-page);
+  padding:0 6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3)}
+.summary p{margin:0 0 .5em;font-family:var(--kai);font-style:italic;font-size:17px;line-height:1.78;color:#c6bda8}
+.summary p:last-child{margin:0}
+figure{margin:var(--s3) -16px var(--s2)}
+figure img{width:100%;display:block;background:#0e1015}
+figcaption{margin:7px 16px 0;font-size:11px;line-height:1.55;color:var(--ink-3)}
+figcaption b{color:var(--ink-2);font-weight:500}
+/* 人物主卡 */
+.pcard{background:var(--card-2);border-radius:8px;padding:16px 16px 6px;margin:var(--s3) 0;
+  border-top:2px solid rgba(111,168,160,.55)}
+.pcard .who{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--teal);margin-bottom:9px}
+.pcard .who span{color:var(--ink-3);letter-spacing:.01em;font-size:11.5px}
+.pcard .who b{color:#e6e2d9;font-family:var(--sans);font-size:19px;letter-spacing:.05em}
+/* 作品卡：置于时段之下时按容器宽度自适应两栏；嵌在人物主卡内时回落单栏 */
+.work{background:var(--card-1);border-radius:6px;padding:15px 16px;margin:0 1.2% 12px 0;
+  border-left:2px solid var(--gold);display:inline-block;width:48.4%;vertical-align:top}
+.pcard .work{display:block;width:auto;margin:0 0 12px;vertical-align:baseline}
+/* 带作品图的卡：单栏大图，宽度占满容器，竖幅按高度封顶，不裁切不变形 */
+.work.hasimg{display:block;width:auto;margin:0 0 14px}
+.work figure img{width:auto;max-width:100%;max-height:640px;display:block;margin:0 auto}
+@media (max-width:820px){.work{display:block;width:auto;margin:0 0 12px}}
+.work .no{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.14em;margin-bottom:5px}
+.work figure{margin:12px 0 4px}
+.work figure img{border-radius:4px}
+.res{padding-left:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 18px}
+.res li{margin-bottom:10px;list-style:none;padding-left:9px;border-left:1px solid rgba(200,164,90,.22)}
+@media (min-width:760px){.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res a{color:#cfae74;text-decoration:none;border-bottom:1px solid rgba(200,164,90,.35);word-break:break-all}
+.res .meta{display:block;color:var(--ink-2);font-size:14px;line-height:1.62;margin-top:2px}
+@media (min-width:760px){
+  .pcard .work{margin-left:14px}
+}
+@media (min-width:1080px){
+  .layout{display:grid;grid-template-columns:172px minmax(0,1fr);gap:44px;align-items:start}
+  .topnav{position:sticky;top:32px;display:block;background:none;border:0;padding:0;
+    margin:0;font-size:11.5px;line-height:1.75}
+  .topnav a{display:block;padding:5px 9px;border:0;border-left:2px solid transparent;border-radius:0;
+    color:var(--ink-3);white-space:normal;word-break:break-all}
+  .topnav a.on{color:var(--gold);border-left-color:var(--gold)}
+  figure{margin-right:0;margin-left:0}
+  figcaption{margin-left:0}
+}
+/* 装饰分隔 */
+.orn{display:flex;align-items:center;gap:12px;margin:38px 0 6px;color:rgba(200,164,90,.55);
+  font-family:var(--mono);font-size:10px;letter-spacing:.3em}
+.orn::before,.orn::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(200,164,90,0),rgba(200,164,90,.42),rgba(200,164,90,0))}
+/* 作品索引：章首紧凑两栏，点击跳卡 */
+.windex{margin:22px 0 8px;border-top:1px solid rgba(200,164,90,.28);border-bottom:1px solid rgba(200,164,90,.16);padding:12px 0}
+.windex .lab{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold);margin-bottom:9px}
+.windex .wl{display:grid;grid-template-columns:minmax(0,1fr);gap:3px 18px}
+@media (min-width:760px){.windex .wl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.windex a{display:block;text-decoration:none;font-size:13px;line-height:1.6;color:var(--ink-2);padding:1px 0}
+.windex a:hover .t{color:var(--gold)}
+.windex .n{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.06em;margin-right:7px}
+.windex .y{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-left:7px}
+/* 术语链接 */
+a.term{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(200,164,90,.55)}
+a.term:hover{border-bottom-color:var(--gold)}
+/* 联图（拼合块）：2/3/4 联，同一图注带，图下各自短注 */
+.gal{display:grid;gap:8px;margin:var(--s3) 0;padding:14px 16px;background:var(--card-2);border-radius:7px}
+.gal.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gal.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gal .galnote{grid-column:1/-1;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  color:var(--gold);padding-bottom:6px;border-bottom:1px solid rgba(200,164,90,.22)}
+.gal figure.gi{margin:0}
+.gal figure.gi img{width:100%;height:auto;max-height:420px;object-fit:contain;background:#0e1015;border-radius:3px}
+.gal figure.gi figcaption{margin:5px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink-3)}
+@media (max-width:900px){.gal.g2,.gal.g3,.gal.g4{grid-template-columns:minmax(0,1fr)}}
+/* 时段分隔带 */
+.band{display:flex;align-items:center;gap:14px;margin:34px 0 16px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold)}
+.band span{white-space:nowrap}
+.band::before,.band::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(200,164,90,0),rgba(200,164,90,.5),rgba(200,164,90,0))}
+/* 对位表 */
+.tw{overflow-x:auto;margin:var(--s2) 0;-webkit-overflow-scrolling:touch;
+  border-left:2px solid rgba(200,164,90,.28)}
+.tbl{width:100%;min-width:640px;border-collapse:collapse}
+.tbl th{text-align:left;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.12em;
+  color:var(--gold);padding:9px 10px;border-bottom:1px solid rgba(200,164,90,.38);white-space:nowrap}
+.tbl td{padding:10px;vertical-align:top;font-size:13.5px;line-height:1.7;color:var(--ink-2);
+  border-bottom:1px solid rgba(255,255,255,.055)}
+.tbl td:first-child{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+  color:var(--gold);white-space:nowrap}
+/* 章末分隔带 */
+.chapfoot{margin:8px 0 0;padding-bottom:56px}
+.chapfoot .rule{height:1px;margin-bottom:20px;
+  background:linear-gradient(90deg,rgba(200,164,90,.55),rgba(200,164,90,.14),rgba(200,164,90,0))}
+.chapfoot .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.chapfoot .side{flex:1 1 42%;min-width:180px}
+.chapfoot .side.next{text-align:right}
+.chapfoot .tag{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:5px}
+.chapfoot a{display:inline-block;color:#cfae74;text-decoration:none;font-family:var(--sans);
+  font-size:16px;letter-spacing:.04em;border-bottom:1px solid rgba(200,164,90,.2);padding-bottom:2px}
+.chapfoot .none{color:var(--ink-3);font-size:13px}
+.chapfoot .idx{text-align:center;flex:0 0 auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="layout"><nav class="topnav"><a href="#s1">一·这一章覆盖哪一段</a><a href="#s2">二·时代断面：五条条件</a><a href="#s3">三·人和画：作品与人物</a><a href="#s4">四·同一时间的其他门类</a><a href="#s5">五·事件与反响</a><a href="#s6">六·行为艺术：身体作为现场</a><a href="#s7">七·五栏对位表</a><a href="#s8">八·当时的几种说法</a><a href="#s9">九·反方：当时就有人反对</a><a href="#s10">十·观念的移交</a><a href="#s11">十一·延伸资源</a><a class="gl" href="术语表.html">术语表</a></nav><main>
+<div class="masthead"><div class="kicker">终章　1979—2000　二十年内压缩重走一遍的现代艺术</div><h1>终章　另一条时间线：中国，1979—2000</h1><div class="judge">前九讲沿西方脉络追问"谁有权判定一件作品算完成"。中国这一段把同一批问题放进另一种发生条件：展览能不能办、印刷品够不够、市场来得多晚、观众从哪里进场。时间被压缩到二十年，次序因此全部错位，作品、群体、刊物、展览与市场的先后要重新排一遍。</div><div class="windex"><div class="lab">本讲作品索引　共 64 件</div><div class="wl"><a href="#w-z1-01"><span class="n">z1-01</span><span class="t">首届星星美展</span><span class="y">1979</span></a><a href="#w-z1-02"><span class="n">z1-02</span><span class="t">王克平《沉默》</span><span class="y">1979</span></a><a href="#w-z1-03"><span class="n">z1-03</span><span class="t">无名画会作品展览</span><span class="y">1979</span></a><a href="#w-z1-04"><span class="n">z1-04</span><span class="t">袁运生《泼水节——生命的赞歌》</span><span class="y">1979</span></a><a href="#w-z1-05"><span class="n">z1-05</span><span class="t">罗中立《父亲》</span><span class="y">1980</span></a><a href="#w-z1-06"><span class="n">z1-06</span><span class="t">陈丹青《西藏组画》</span><span class="y">1980</span></a><a href="#w-z2-01"><span class="n">z2-01</span><span class="t">《绝对原则》</span><span class="y">1985</span></a><a href="#w-z2-02"><span class="n">z2-02</span><span class="t">《凝固的北方极地》</span><span class="y">1985</span></a><a href="#w-z2-03"><span class="n">z2-03</span><span class="t">《文字系列》</span><span class="y">1985—1986</span></a><a href="#w-z2-04"><span class="n">z2-04</span><span class="t">《静则思、动则变、变则通》</span><span class="y">1986</span></a><a href="#w-z2-05"><span class="n">z2-05</span><span class="t">《红色幽默》</span><span class="y">1986</span></a><a href="#w-z2-06"><span class="n">z2-06</span><span class="t">教室素描习作与《五个复数系列》</span><span class="y">1987—1988</span></a><a href="#w-z2-07"><span class="n">z2-07</span><span class="t">《十示》</span><span class="y">1988</span></a><a href="#w-z2-08"><span class="n">z2-08</span><span class="t">《抽象 1985-5》（圆系列）</span><span class="y">1985</span></a><a href="#w-z2-09"><span class="n">z2-09</span><span class="t">《灯光下的两个人》</span><span class="y">1985</span></a><a href="#w-z2-10"><span class="n">z2-10</span><span class="t">《理性》系列绘画</span><span class="y">1985—1986</span></a><a href="#w-z2-11"><span class="n">z2-11</span><span class="t">《30×30》</span><span class="y">1988</span></a><a href="#w-z2-12"><span class="n">z2-12</span><span class="t">《〈中国绘画史〉与〈现代绘画简史〉在洗衣机里搅拌两分钟》</span><span class="y">1987</span></a><a href="#w-z2-13"><span class="n">z2-13</span><span class="t">厦门达达焚烧作品</span><span class="y">1986 年 11 月</span></a><a href="#w-z3-01"><span class="n">z3-01</span><span class="t">《中国现代艺术展》</span><span class="y">1989</span></a><a href="#w-z3-02"><span class="n">z3-02</span><span class="t">张洹《十二平方米》</span><span class="y">1994</span></a><a href="#w-z3-03"><span class="n">z3-03</span><span class="t">《为无名山增高一米》</span><span class="y">1995</span></a><a href="#w-z3-04"><span class="n">z3-04</span><span class="t">马六明《芬·马六明》系列</span><span class="y">1993 起</span></a><a href="#w-z3-05"><span class="n">z3-05</span><span class="t">朱发东《寻人启事》</span><span class="y">1993</span></a><a href="#w-z3-06"><span class="n">z3-06</span><span class="t">朱发东《此人出售，价格面议》</span><span class="y">1994</span></a><a href="#w-z3-07"><span class="n">z3-07</span><span class="t">王晋《冰·96·中原》</span><span class="y">1996</span></a><a href="#w-z3-08"><span class="n">z3-08</span><span class="t">宋冬《哈气》</span><span class="y">1996</span></a><a href="#w-z3-09"><span class="n">z3-09</span><span class="t">尹秀珍《洗河》</span><span class="y">1995</span></a><a href="#w-z4-01"><span class="n">z4-01</span><span class="t">《系列二（之二）》</span><span class="y">1991—1992</span></a><a href="#w-z4-02"><span class="n">z4-02</span><span class="t">《自画像》（革命家庭系列）</span><span class="y">1992</span></a><a href="#w-z4-03"><span class="n">z4-03</span><span class="t">《面具系列 5 号》</span><span class="y">1994</span></a><a href="#w-z4-04"><span class="n">z4-04</span><span class="t">《烧耗子》</span><span class="y">1998</span></a><a href="#w-z4-05"><span class="n">z4-05</span><span class="t">《青春年少》</span><span class="y">1992</span></a><a href="#w-z4-06"><span class="n">z4-06</span><span class="t">《血缘：大家庭 No.1》</span><span class="y">1993—1994</span></a><a href="#w-z4-07"><span class="n">z4-07</span><span class="t">《我的诗人》</span><span class="y">1997</span></a><a href="#w-z4-08"><span class="n">z4-08</span><span class="t">《欣慰中的年轻人》</span><span class="y">1995</span></a><a href="#w-z5-01"><span class="n">z5-01</span><span class="t">《何处惹尘埃》</span><span class="y">2004</span></a><a href="#w-z5-02"><span class="n">z5-02</span><span class="t">《天梯》</span><span class="y">2015</span></a><a href="#w-z5-03"><span class="n">z5-03</span><span class="t">《绝唱——各打五十大板》</span><span class="y">1998</span></a><a href="#w-z5-04"><span class="n">z5-04</span><span class="t">《蝙蝠计划 II》</span><span class="y">2002</span></a><a href="#w-z5-05"><span class="n">z5-05</span><span class="t">《犬勿近》</span><span class="y">2003</span></a><a href="#w-z5-06"><span class="n">z5-06</span><span class="t">《竹林七贤》</span><span class="y">2003—2007</span></a><a href="#w-zm-01"><span class="n">zm-01</span><span class="t">贝聿铭 香山饭店</span><span class="y">1982</span></a><a href="#w-zm-02"><span class="n">zm-02</span><span class="t">东方明珠广播电视塔</span><span class="y">1994</span></a><a href="#w-zm-03"><span class="n">zm-03</span><span class="t">国家大剧院</span><span class="y">2007</span></a><a href="#w-zm-04"><span class="n">zm-04</span><span class="t">中国美术学院象山校区</span><span class="y">2004</span></a><a href="#w-zm-05"><span class="n">zm-05</span><span class="t">《黄土地》</span><span class="y">1984</span></a><a href="#w-zm-06"><span class="n">zm-06</span><span class="t">《红高粱》</span><span class="y">1987</span></a><a href="#w-zm-07"><span class="n">zm-07</span><span class="t">《流浪北京》</span><span class="y">1990</span></a><a href="#w-zm-08"><span class="n">zm-08</span><span class="t">《小武》</span><span class="y">1998</span></a><a href="#w-zm-09"><span class="n">zm-09</span><span class="t">《铁西区》</span><span class="y">2003</span></a><a href="#w-zm-10"><span class="n">zm-10</span><span class="t">1986.5.9 工体首唱《一无所有》</span><span class="y">1986</span></a><a href="#w-zm-11"><span class="n">zm-11</span><span class="t">《新长征路上的摇滚》专辑与巡演</span><span class="y">1989</span></a><a href="#w-zm-12"><span class="n">zm-12</span><span class="t">1989—1992 转入小场地与打口带传播</span><span class="y">1989—1992</span></a><a href="#w-zm-13"><span class="n">zm-13</span><span class="t">1994.12.17 香港红磡"摇滚中国乐势力"</span><span class="y">1994</span></a><a href="#w-zm-14"><span class="n">zm-14</span><span class="t">1990 年代中后期乐队现场与"地下"标签</span><span class="y">1995—1999</span></a><a href="#w-zm-15"><span class="n">zm-15</span><span class="t">2000 年后音乐节规模化与万青 2010 专辑</span><span class="y">2000—2010</span></a><a href="#w-zm-16"><span class="n">zm-16</span><span class="t">谭盾《九歌》与实验音乐</span><span class="y">1989</span></a><a href="#w-zm-17"><span class="n">zm-17</span><span class="t">邓丽君与"靡靡之音"争论</span><span class="y">1978—1982</span></a><a href="#w-zm-18"><span class="n">zm-18</span><span class="t">粤语流行与台湾民歌两条线</span><span class="y">1975—1990 年代</span></a><a href="#w-zm-19"><span class="n">zm-19</span><span class="t">盗版卡带、选秀、KTV、MP3 与周杰伦</span><span class="y">1997—2005</span></a><a href="#w-zm-20"><span class="n">zm-20</span><span class="t">四月影会 1979 首展</span><span class="y">1979</span></a><a href="#w-zm-21"><span class="n">zm-21</span><span class="t">解海龙《希望工程》系列</span><span class="y">1991</span></a><a href="#w-zm-22"><span class="n">zm-22</span><span class="t">王庆松观念摄影</span><span class="y">1999—2000</span></a></div></div></div>
+<h2 id="s1">一　这一章覆盖哪一段</h2>
+<p>第十讲把<a class="term" href="术语表.html#t-01">现代主义</a>争过的<a class="term" href="术语表.html#t-35">原创性</a>、作者、复制与观众，放到身份运动、全球市场和屏幕条件下重新提出，落点是三件事：谁在被代表，谁在定价，谁在展示。终章换到另一条时间线：同样是 1970 年代末到 2000 年前后，中国的艺术实践在另一套机构、观众与传播条件下展开。两章讲的不是两套问题，而是同一组问题在不同条件下的发生次序。在西方脉络里，判定权从学院逐步转到画商、批评家与市场网络；在中国这二十年，作品先要越过"能不能被挂出来"这道关口，再谈风格、<a class="term" href="术语表.html#t-34">媒介</a>与定价。</p>
+<p>本章叙述从 1979 年 9 月中国美术馆外铁栅栏上的<a class="term" href="术语表.html#t-50">星星美展</a>开始，到 2000 年前后<a class="term" href="术语表.html#t-31">双年展</a>、画廊与<a class="term" href="术语表.html#t-43">拍卖</a>体系初步成形为止，前后二十余年。材料以大陆的艺术家、展览、刊物、作品与事件为主；香港、台湾的实践不单列，只在整体脉络需要对照时带一句。涉及的门类除绘画、雕塑外，也包括<a class="term" href="术语表.html#t-24">装置</a>、录像、行为、摄影、建筑、电影、音乐与戏剧，门类作品另立专节叙述，本章框架部分只交代这段时间成立的条件。</p>
+<p>写作先立三条不写的东西。第一，不作政治评价。涉及时代背景时只写可核对的事实：年份、会议、文件、展览审批与处理经过，不给人物贴政治标签，不复述传言。第二，不补未核事实。核不到的年份、尺寸、收藏地与出处一律不写，拿不准的用"约""较早的之一"一类说法，不把传闻写成定论。第三，不排座次。本章不评定哪一派更高、哪一件更重要，也不设先驱与正统的位次；作品在艺术史中的位置，只按展览记录、评论原文、图录与收藏著录来叙述。</p>
+<p>全章的次序是：先讲这一段成立的五条条件，再按时段叙述人和作品，之后对照同期其他门类、事件与反响，最后汇总这批实践共同改变了什么、留下哪些争议。前十讲已经展开的西方脉络，本章不重复叙述，只在需要对照机构位置和方法来源时引用。读的时候可以参照前十讲的坐标：<a class="term" href="术语表.html#t-04">沙龙</a>、画商、美术馆、国际杂志这些机构在中国这条线上出现得晚，次序也不同，不能直接拿西方的阶段划分往里套。</p>
+<div class="judge">这一章写的是同一段时间里另一套条件下的现代艺术：入口不在画室，而在展览能不能办出来、作品能不能被看见。</div>
+<h2 id="s2">二　时代断面：五条条件</h2>
+<h3>条件一　展览通道：评审、场馆与审批</h3>
+<p>1949 年以后，国内展览主要由美协与<a class="term" href="术语表.html#t-38">美术学院</a>组织，入围名额、展厅位置、出版渠道都经过评审。大型展览的展品范围与活动形式需要事先报批，场馆和管理方对现场变动保留处置权；艺术家面对的第一问题往往不是画什么，而是有没有地方挂出来。展出权不由创作者自行决定，这是本时段最基础的制度条件。</p>
+<p>1979 年 9 月，中国美术馆内同期举办建国三十周年全国美展；馆外铁栅栏上，黄锐、马德升、王克平等人挂上油画、素描、<a class="term" href="术语表.html#t-62">木刻</a>与木雕，即 z1-01 星星美展。作品没有经过美协与学院的评审通道，观众看完馆内展览后自发围到栅栏前；次日展品被要求撤下，11 月经协调移入北海公园画舫斋复展。此后官方展厅容纳不下的实践反复先在场外找地方展出，展出本身成为作品处境的一部分。</p>
+<p>1989 年 2 月在中国美术馆举办的中国现代艺术展（z3-01），是又一个可核对的通道样本。展览由筹备委员会组织，展品与现场活动形式事先与场馆约定范围；展期中部分行为类活动被工作人员劝离，展览曾短暂封馆，数日后复展。事件本身另在"事件与反响"一节叙述，这里只指出制度位置：即使进入国家级场馆，作品的呈现边界仍以事先约定和现场处置为准，而不是以作者意愿为准。</p>
+<p>学院与美协在这一时期掌握展览名额与出版渠道，评审标准同时也是入选标准。1980 年代初的<a class="term" href="术语表.html#t-51">乡土写实</a>绘画，如 z1-05 罗中立《父亲》、z1-06 陈丹青《西藏组画》，进入全国性展览并获得公开讨论，走的仍是这一通道；通道之外的群体展览与自办展，要到 1985 年以后才逐渐增多。两条渠道并存，构成后来作品评价分歧的制度背景。</p>
+<h3>条件二　译介：靠印刷品认识百年现代艺术</h3>
+<p>这一代创作者认识西方现代艺术，主要依靠印刷品、译本、讲座与有限的展览交流，而不是在现场逐代看过原作。1979 年《世界美术》复刊；1985 年前后，《美术思潮》在武汉创刊，《中国美术报》社成立，批评刊物成为译介与讨论的纸面阵地。西方美术史片段通过画册、影印本和译文进入阅读范围，各种现代流派的名称短时间内并置出现，读者先记住结论和流派标签，很少接触这些流派当初争论的现场。</p>
+<p>1985 年 5 月，赵无极回到母校浙江美术学院举办为期一个月的绘画讲习班，二十余名全国美院青年教师与毕业班学生参加；讲习班讲素描、<a class="term" href="术语表.html#t-61">写生</a>与观察方式，由他夫人弗朗索瓦讲现代艺术史和博物馆学。这是少数由亲历现代艺术脉络的艺术家面对面授课的场合，但对大多数创作者而言，长期渠道仍是画册与刊物。</p>
+<p>译介条件带来两个后果。其一，起点带有"二手"特征：看到的是复制品和后人结论，形式语言被剥离到风格层面，创作者需要在后续实践中重新补足它对应的问题。其二，可得性决定视野：哪些画册翻译进来、哪些展览获准交流、哪些流派先被介绍，先影响一代人的取材。谷文达的文字实验（z2-03《文字系列》、z2-04《静则思、动则变、变则通》）、丁乙的<a class="term" href="术语表.html#t-40">抽象</a>十字图式（z2-07《十示》），参照系既有本土书画与印刷文字，也有经印刷品进入的西方抽象与构成线索；两类来源如何在同一件作品里相处，须放在译介条件下理解。</p>
+<p>译介不是单向搬运。材料经过翻译、节选和各人理解，误读与省略同时存在。本章不把流派标签当作作品的实际方法，具体做法以作品本身的材料与工序为准。</p>
+<h3>条件三　时间压缩：一百年的课几年补完</h3>
+<p>西方从<a class="term" href="术语表.html#t-05">印象派</a>到<a class="term" href="术语表.html#t-21">观念艺术</a>走了约一百年，其间每一种形式主张都有对应的社会情境、观众反应和批评争论。中国这一段在 1979 至 1989 年的十年间，把西方现代艺术各阶段的形式与媒介主张集中遇到一遍；前几年还在补户外写生与造型基础，后几年已经出现<a class="term" href="术语表.html#t-26">现成品</a>、动作记录和时间媒介。群体更迭快，语言来不及沉淀，上一种方式尚未站稳，下一种方式已经到场。</p>
+<p>压缩在作品密度上可以直接核对。1986 年 11 月厦门<a class="term" href="术语表.html#t-12">达达</a>焚烧参展作品（z2-13），1987 年黄永砯把两部美术史放进洗衣机搅拌两分钟（z2-12），1988 年张培力完成单频录像《30×30》（z2-11）；同一年前后，丁乙以重复十字符号开始《十示》系列（z2-07），徐冰完成教室素描系列与《五个复数系列》（z2-06）。绘画、现成品、文本处理、录像在两三年内并列出现，各自承接不同的西方脉络，但彼此之间没有按年代先后展开的缓冲期。</p>
+<p>压缩带来爆发力，也带来消化不良。部分实践只学到了形式招法，没有面对自己手头的问题；流派名称先于方法普及，展览现场经常把不同取向的作品放在一起对照。这一条件决定了本章作品的两个状态：一是密度高，媒介更替快；二是未完成，不少实践是在压缩时间里做的初步尝试，后续是否成立，要回到作品能不能脱离解释框架单独站住。</p>
+<p>压缩还影响评价方式。后来的叙述常把这一段整体称为"新潮美术"，把不同群体归入同一运动；实际内部取向差别很大，理性一路如舒群《绝对原则》（z2-01）、王广义《凝固的北方极地》（z2-02）与材料、破坏一路并行，彼此并不互相替代。本章按时段与作品分别叙述，不用一个时期标签抹平内部差异。</p>
+<h3>条件四　市场缺席与迟到</h3>
+<p>1980 年代国内没有商业画廊，也没有成形的拍卖体系。创作者的收入依赖单位工资、创作订件与少量机构收藏，作品价格不由画廊代理与市场行情决定；评价主要来自展览、刊物评论和同行议论，收藏渠道狭窄，多数作品留在工作室、单位或私人手中。市场这一条件在本章前半段基本缺席。</p>
+<p>渠道变化从 1990 年代初开始。海外画廊陆续代理中国艺术家，国际双年展提供曝光机会；1992 年 10 月，广州·首届九十年代艺术双年展在广州举行，展出作品近四百件，评委由批评家担任，以企业集资方式设奖项并买断获奖作品，是国内较早把市场机制引入<a class="term" href="术语表.html#t-44">当代艺术</a>展览的尝试。展览运作中也留下奖金兑付与作品去向的纠纷记录，说明这套机制当时尚未定型。拍卖在 1990 年代后期逐步成形，画廊、双年展媒体与拍卖记录共同构成新的定价链条。</p>
+<p>市场比学术讨论跑得更快。容易被符号化、图像辨识度高的作品先被识别、先被定价；观念性较强、依赖现场与说明的实践往往滞后进入收藏。1993 年第 45 届<a class="term" href="术语表.html#t-47">威尼斯双年展</a>设相关子展，一批中国艺术家参展；此后海外展览与代理反过来影响国内评价，张晓刚《大家庭》系列（z4-06）、方力钧《系列二》（z4-01）等 1990 年代绘画，在国际展览与市场链条中获得后续位置，价格记录不改变作品在创作年代的位置。</p>
+<p>需要分清两层：1980 年代的市场缺席不是作品自愿脱离交易，而是渠道尚未建立；1990 年代市场迟到之后，定价与名声之间也不是简单对应。本章在叙述具体作品时，把创作年代的反应与后来的收藏、拍卖记录分开写，不用后来的价格倒推当时的评价。</p>
+<h3>条件五　观众：从组织观展到自发人群</h3>
+<p>此前的观展多由单位组织，观众带着既定教育主题入场，展厅是宣传与学习的场合，观看方向由展览说明规定。1979 年以后，观众结构开始变化：星星美展的观众是看完馆内展览后自发围到栅栏前的路人，美院师生与文艺界人士到场，人群挤在人行道上，没有门票与画框隔开作品与人。这类观众不是被组织来的，而是被现场吸引过来的。</p>
+<p>到 1989 年中国现代艺术展期间，展厅内中青年观众居多，也有外国观众；1990 年代的双年展与画廊展览进一步加入了藏家、媒体和旅行观众。作品不再只面对评审与单位系统，还要面对一批陌生的、没有准备的观看者。观众结构的变化反过来改变作品对自身位置的设想：是否需要说明文字、是否可被一眼读懂、现场反应算不算作品的一部分，这些问题在有组织观展的条件下并不突出。</p>
+<p>公众一侧的反应并不一致。一部分观众对新形式表示理解与好奇，另一部分的常见说法是"看不懂""这也叫艺术"。这类反应基于日常观看习惯，不构成对造型与媒介的技术判断，但决定了作品进入公共空间时遇到的阻力大小，与西方现代艺术早期观众面对印象派、抽象绘画时的反应相似。本章记录观众反应时，区分现场记录与事后评论，不把当时的围观描述成普遍认同。</p>
+<p>观众条件与前述四条互相连接：展览通道决定作品能否被看到，译介决定观众带着什么参照来看，时间压缩使新媒介集中出现而观众缺少积累，市场把部分观众转化为买家。五条条件不是并列背景，而是依次作用于作品从创作到被看见的整条链路。</p>
+<h2 id="s3">三　人和画：作品与人物</h2>
+<h3>一　1979—1984 解冻</h3>
+<p>1977 年恢复高考，美术院校陆续恢复招生与研究生培养。1978 年 3 月，“法国 19 世纪农村风景画展”在中国美术馆展出，是文革后较早来华的西方原作展；同年 12 月，文化部通知容许院校和创作部门使用人体模特儿。展览通道仍由美协与评审掌握，馆内名额有限，馆外便出现自找场地的同人展览。本段六件作品与四个人物都在 1979 至 1984 年间，把普通人、日常动作和个人感受放回画面，先争取被看见的位置。</p>
+<div class="work hasimg" id="w-z1-01"><div class="no">z1-01</div><h4>首届星星美展｜1979</h4>
+<p>1979 年 9 月 27—29 日，中国美术馆东侧小公园铁栅栏；黄锐、马德升发起，23 人参加，油画、水墨、素描、木刻、木雕等一百五十余件。</p>
+<p>看完馆内建国三十周年全国美展的观众顺路围到栅栏前。展品沿四十米铁栅栏挂开，大件木雕摆在地上，部分画挂在树上；成员多为工人、回城知青等非专业青年。28 日场馆方面要求撤下展品，组织者被谈话；29 日栅栏贴出公告。经北京美协副主席刘迅等协调，展览于 11 月 23 日至 12 月 2 日移入北海画舫斋续展。美术史记住这一段，主要因为它在体制展厅之外自己找到了挂作品的地方，后被收入年表与星星画会回顾展图录。</p>
+<p><b>图注</b>：1979 年 9 月首届星星美展现场，中国美术馆东侧铁栅栏；摄影李晓斌，档案照片。</p>
+<p><b>你去看的时候</b>：作品挂在栅栏与树上的方式；观众站在人行道上，与展厅隔着围栏。</p><figure><img src="终章_files/w00_z1-01_星星美展现场_栅栏_1979.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z1-02"><div class="no">z1-02</div><h4>王克平《沉默》｜1979</h4>
+<p>木雕头像，1979 年，首届星星美展参展；尺寸与收藏地未见公开著录。</p>
+<p>头像取自一段带树节的硬木，一只眼以网格状木片封住，张开的嘴被圆木塞住，刻痕粗粝。王克平 1949 年生于北京，此前做戏剧，未受过雕塑训练，1978 年前后自学木雕。作品在首届星星美展上与《万万岁》等木雕一同展出，现场观众留言和到场的境外记者都注意到它造型直接、指向明确。它后来收入星星画会回顾展图录，被视为中国当代<a class="term" href="术语表.html#t-41">具象</a>雕塑中较早以木料直接造型的作品之一；观念含义来自现场反应与后续评论。</p>
+<p><b>图注</b>：王克平，《沉默》，1979，木雕头像；首届星星美展参展，尺寸与收藏地未见著录。</p>
+<p><b>你去看的时候</b>：塞嘴圆木与树节是否同段木料；眼窝网格刻出还是嵌入。</p><figure><img src="终章_files/w01_z1-02_王克平_沉默木雕_1979.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z1-03"><div class="no">z1-03</div><h4>无名画会作品展览｜1979</h4>
+<p>1979 年 7 月 7—29 日，北海画舫斋；赵文量、杨雨澍、石振宇、张达安、郑子燕等成员的油画与写生。</p>
+<p>无名画会的聚合早于公开展览。赵文量、杨雨澍等人常在玉渊潭一带户外写生，成员多为工人、回城知青，非专业出身。1979 年 7 月，经北京美协负责人刘迅支持，展览在画舫斋举办，据栗宪庭回忆，展期平均每天参观两千七百多人次。成员画风景、静物与身边人物，尺幅偏小，多为写生完成，与主题性大画拉开距离。这一群体没有街头抗议姿态，线索延续在日常写生中；1981 年办第二次画展，近年回顾展将其整理进美术史叙述。</p>
+<p><b>图注</b>：无名画会成员在画舫斋首展门前合影，1979 年 7 月；横幅为“无名画会作品展览”，档案照片。</p>
+<p><b>你去看的时候</b>：合影者着装年代；展览借用公园厅堂，非新建画廊。</p><figure><img src="终章_files/w02_z1-03_无名画会_画舫斋首展合影_1979.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z1-04"><div class="no">z1-04</div><h4>袁运生《泼水节——生命的赞歌》｜1979</h4>
+<p><a class="term" href="术语表.html#t-63">壁画</a>，340×2100 厘米，1979 年，北京首都机场餐厅墙面；本图为复制画记录。</p>
+<p>1979 年首都机场壁画群落成；袁运生这一幅取材西双版纳傣族泼水节传说，长卷式展开竹丛、汲水、沐浴与舞蹈的人物，线描结合重彩。画面中段绘有三位沐浴的傣家女子，引发争论：赞成者认为人体进入公共壁画是题材与形式的开放，质疑者要求为人物加上短裤。壁画经到场领导观看后保留；1980 年有争议部分先加纱帘，1982 年起改用三合板假墙封住，1990 年 9 月挡板拆除。作品被收入改革开放初期美术史叙述，是当年<a class="term" href="术语表.html#t-57">公共艺术</a>环境变化的标志。</p>
+<p><b>图注</b>：袁运生，《泼水节——生命的赞歌》，1979，壁画，340×2100 厘米，北京首都机场；本图为复制画记录。</p>
+<p><b>你去看的时候</b>：长卷如何分段；人物与植物纹样的线条关系。</p><figure><img src="终章_files/w03_z1-04_袁运生_泼水节壁画_1979.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z1-05"><div class="no">z1-05</div><h4>罗中立《父亲》｜1980</h4>
+<p>布面油画，215×150 厘米，1980 年，中国美术馆藏。</p>
+<p>1980 年 12 月 20 日，第二届全国青年美展在中国美术馆开幕，参展作品 543 件；《父亲》是其中一幅两米一五高、一米五零宽的农民头像：白头巾、黑脸、皱纹密布，双手捧旧瓷碗。作者罗中立 1978 年考入川美油画专业。画面借鉴<a class="term" href="术语表.html#t-54">照相写实</a>，皮肤、汗珠、碗沿与手指逐一刻到极细；此前这种巨幅尺寸多用于领袖与历史人物，现在交给普通农民的脸。作品原名《我的父亲》，评奖时由评委改定今名，1981 年 1 月 17 日获一等奖；讨论集中在形象的真实性、典型性与绘画性。</p>
+<p><b>图注</b>：罗中立，《父亲》，1980，布面油画，215×150 厘米，中国美术馆藏。</p>
+<p><b>你去看的时候</b>：头巾与碗沿质感差别；脸上表情留白；画幅与真人身高比例。</p><figure><img src="终章_files/w04_z1-05_罗中立_父亲_整幅_1980.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z1-06"><div class="no">z1-06</div><h4>陈丹青《西藏组画》｜1980</h4>
+<p>油画七幅，1979—1980 年，央美油画系研究生毕业创作；图为《牧羊人》，板上油画，78.6×52.3 厘米。</p>
+<p>1978 年陈丹青考入中央美院油画系研究生班；为毕业创作，他于 1979 至 1980 年第二次进藏，在拉萨画下六幅小画，回京后完成《牧羊人》，七幅一同提交 1980 年 10 月央美毕业展览。七幅为《母与子》《牧羊人》《朝圣》《进城之一》《进城之二》《洗头》《康巴汉子》，写生般直接，画日常片段，无情节说明与象征包装。当年评价分歧，或读出对普通人的感情，或被指呈现落后，或被认为脱离教育主题。组画松动了巨型、单幅、情节性主题画的惯例，被视为 1980 年代初油画转向日常题材的样本。</p>
+<p><b>图注</b>：陈丹青，《西藏组画·牧羊人》，1980，板上油画，78.6×52.3 厘米；组画共七幅，央美 1980 年毕业创作。</p>
+<p><b>你去看的时候</b>：两人重心各落在哪；女子手放在什么位置；背景有没有纵深。</p><figure><img src="终章_files/w05_z1-06_陈丹青_牧羊人_整幅_1980.jpg" alt="" loading="lazy"></figure></div>
+<div class="pcard"><div class="who"><b>黄锐</b><span>　1952—　北京，星星画会发起人之一，后从事抽象绘画与艺术空间策划</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1952 年生于北京，早年在皮件厂做工，自学绘画，1970 年代末与《今天》文学圈子往来。</p><h5>问题</h5><p>在没有官方场地与批文的条件下组织同人展览，把“先让作品被看见”作为实践的起点。</p><h5>代表作</h5><p>首届星星美展（1979）；1984 年移居日本，1992 年回京，2002 年参与推动 798 艺术区。</p><h5>今天</h5><p>作为星星画会发起者和 798 早期推动者，被收入中国当代艺术年表与各次回顾展。</p></div></div>
+<div class="pcard"><div class="who"><b>袁运生</b><span>　1937—2026　江苏南通，油画家、壁画家，中央美术学院教授</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1937 年生于江苏南通，1962 年毕业于中央美院油画系董希文工作室，后在中央工艺美术学院、央美壁画系任教。</p><h5>问题</h5><p>把线描人物与人体形象带回公共壁画，以装饰性表达处理民族题材，不做情节图解。</p><h5>代表作</h5><p>壁画《泼水节——生命的赞歌》（1979）；1982 年赴美，1996 年回国任教央美。</p><h5>今天</h5><p>机场壁画作为改革开放初期公共艺术的标志性事件，被美术史与设计史反复讨论。</p></div></div>
+<div class="pcard"><div class="who"><b>罗中立</b><span>　1948—　重庆，乡土写实油画家，曾任四川美术学院院长</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1948 年生于重庆，1964 年考入四川美院附中，1968 年毕业，在大巴山一带工作十年，1978 年考入四川美院油画专业。</p><h5>问题</h5><p>把普通农民肖像放到此前只用于伟人的大画幅上，以照相<a class="term" href="术语表.html#t-39">写实</a>手法处理乡土题材。</p><h5>代表作</h5><p>《父亲》（1980）；《金秋》（1984，第六届全国美展优秀作品）。</p><h5>今天</h5><p>带动 1980 年代初乡土写实一路，《父亲》入藏中国美术馆，为该时期被讨论最多的油画之一。</p></div></div>
+<div class="pcard"><div class="who"><b>陈丹青</b><span>　1953—　上海，油画家，后兼写作与艺术评论</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1953 年生于上海，1970 至 1978 年在赣南、苏北插队，1976 年借调首次进藏，1978 年考入中央美院油画系研究生班。</p><h5>问题</h5><p>以小尺寸、多幅、无情节的写生组画，脱离巨型单幅主题画的创作惯例。</p><h5>代表作</h5><p>《西藏组画》七幅（1980）；1980 年毕业留校，1982 年辞职移居美国，2000 年回国任教。</p><h5>今天</h5><p>《西藏组画》被视为 1980 年代初油画转型的重要样本，其后以写作与评论为人所知。</p></div></div>
+<h3>二　1985—1989 群体与水墨</h3>
+<p>1985 年前后，青年艺术家以群体方式组织起来，群体之间少有统一纲领，却共享一套行动路径。批评刊物提供纸面阵地：《美术思潮》1985 年 1 月在武汉创刊，彭德主编；《中国美术报》1985 年在北京创刊，群体宣言、作品评论与译介文章先在刊物汇集，再回到展览现场。各地群体自行拟定主张，借用高校陈列馆、文化宫和租来的空间举办自办展览；媒介不再限于油画与水墨，<a class="term" href="术语表.html#t-42">版画</a>、装置、现成品、录像和现场行动先后进入创作。1985 年 4 月"前进中的中国青年美展"被视作这一轮新潮的开端；1986 年高名潞在会议报告中提出"'85 美术运动"的名称。下面十三件作品按年代排列，绘画、水墨、版画、录像与现场行动并置。</p>
+<div class="work hasimg" id="w-z2-01"><div class="no">z2-01</div><h4>《绝对原则》｜1985</h4>
+<p>布面油画；丙烯初稿已毁，正式件尺寸著录不一。</p>
+<p>1984 年舒群与任戬、王广义等在哈尔滨组织北方艺术群体，主张以理性精神对抗乡土绘画的温情。1985 年他撰文《一个新文明的诞生》，连同《绝对原则》组画发表。画面画框方正，色彩沉着，形象规整对称，符号重叠反复，网状结构之间漂浮十字架式符号，没有情绪表情。群体 1985 年 3 月改组、9 月合办研讨会，舒群在会上宣读论文。高名潞等《中国当代美术史：1985—1986》设"理性之潮"章节讨论北方群体，这组作品被作为理论先行、图式冷峻的标本收入 85 新潮图录。</p>
+<p><b>图注</b>：舒群，《绝对原则》组画，1985，布面油画；丙烯初稿已毁。</p>
+<p><b>你去看的时候</b>：画面是否规整对称；十字架式符号的数量与位置；整体色调冷暗还是明亮。</p><figure><img src="终章_files/w14_z2-01_舒群绝对原则_1985.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z2-02"><div class="no">z2-02</div><h4>《凝固的北方极地》｜1985</h4>
+<p>布面油画，65×90 厘米（25 号），泰康美术馆藏。</p>
+<p>1984 年夏从浙江美术学院毕业回哈尔滨后，王广义在 1984 至 1985 年间完成这一系列。画面上是背向肃立的抽象人物，似云非云的团块悬浮空中，远处压着空旷大地和一条遥远地平线；人物双手拢在胸前，不分年龄性别，笔触被抹平。系列借鉴形而上画派与<a class="term" href="术语表.html#t-13">超现实主义</a>图式，去掉生活中的偶然性，留下冷寂、静止的氛围。作品与舒群的《绝对原则》同属北方群体的理性绘画实践，1986 年 8 月参加珠海画院首届院展暨"'85 青年美术思潮幻灯展"；吕澎、易丹《中国现代艺术史：1979—1989》设北方群体章节讨论该系列。</p>
+<p><b>图注</b>：王广义，《凝固的北方极地 25 号》，1985，布面油画，65×90 厘米，泰康美术馆藏。</p>
+<p><b>你去看的时候</b>：人物是否背向观者；团块与地平线的位置；笔触是否被抹平。</p><figure><img src="终章_files/w15_z2-02_王广义_凝固的北方极地25号_1985.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z2-03"><div class="no">z2-03</div><h4>《文字系列》｜1985—1986</h4>
+<p>纸本水墨，错字、反字与朱红圈叉，单件约 250×125 厘米，版本多处。</p>
+<p>谷文达 1981 年从浙江美术学院中国画系研究生班毕业留校，1985 年起在水墨上拆解汉字：正反的字、错位的字、无意的字被放大绘成大幅画面，字义被抽掉，只留字形结构和笔墨形式。1986 年 6 月，"谷文达画展"在西安美术学院画廊举行，分公展与内部观摩展，观摩展即这批文字作品。《中国美术报》记述展厅里"水墨乱晕，文字颠倒，行草书法与排笔黑体字的正反错位"。这批作品被视为观念水墨较早的实践，后收入实验水墨回顾图录与多次 85 新潮回顾展。</p>
+<p><b>图注</b>：谷文达，文字系列（错字、反字与朱红圈叉），1986，纸本水墨，约 250×125 厘米，版本多处。</p>
+<p><b>你去看的时候</b>：字能否读出音；红圈红叉分别圈住、叉住了哪些字；墨色是泼冲还是排笔。</p><figure><img src="终章_files/w16_z2-03_谷文达_文字系列错字_1986.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z2-04"><div class="no">z2-04</div><h4>《静则思、动则变、变则通》｜1986</h4>
+<p>纸本墨笔条幅，100.3×68.6 厘米，画廊作品档案著录。</p>
+<p>1986 年西安个展期间，谷文达把书法条幅与水墨并置在同一空间。单字被放大，墨块作为独立因素扩大使用，泼、冲、洗、喷等手法代替传统写意的笔法连接；正反错覆的标语字和朱红圈叉混入书法与绘画。刘骁纯记述，展览是一次性的整体设计，由宣纸、水墨画、书法、文字、符号、篆刻和几何构成物组合成展厅空间，条幅无衬，随气流微微晃动。郎绍君在《中国美术报》撰文，把这批作品看作对绘画常轨、常态和常法的超越。片目所记题名未能在馆方页面和公开图录核到单独著录，这里以同期水墨书法条幅充图。</p>
+<p><b>图注</b>：谷文达，1986 年水墨书法条幅，纸本墨笔，100.3×68.6 厘米；片目题名未核到单独著录，暂以同期条幅充图。</p>
+<p><b>你去看的时候</b>：墨块边缘是晕化还是排笔痕迹；字形能否辨认；印章落在何处。</p><figure><img src="终章_files/w17_z2-04_谷文达_书法条幅_1986.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z2-05"><div class="no">z2-05</div><h4>《红色幽默》｜1986</h4>
+<p>大字报式张贴装置，红、黑、白三色，代表件《今天下午停水》（又名《大字报》），版本多处。</p>
+<p>吴山专是浙江美术学院师范系 1983 级学生，1986 年毕业分配到舟山群众艺术馆。同年 2 月，他与骆献跃、张海舟等同学在舟山祖印寺成立"红色幽默"小组。代表作《今天下午停水》把展厅做成大字报空间，沿用大字报的红黑白搭配；墙面贴满无意义的话、日常通知和错别字、简化字，"老王，我回家了""今天下午停水""无说八道"一类语句并置。政治用语与生活用语放在同一套文字系统里，各自的固定意义被消解。高名潞《'85 美术运动》设"浙江红黑白展览与红色幽默"一节记述该群体；原作部分分藏海外机构。</p>
+<p><b>图注</b>：吴山专等，《今天下午停水》（红色幽默）装置现场，1986，红黑白大字报式张贴；版本多处，原作部分分藏海外机构。</p>
+<p><b>你去看的时候</b>：墙面文字是通知口吻还是口号口吻；红黑白面积比例；伪字别字出现在哪句。</p><figure><img src="终章_files/w18_z2-05_吴山专_今天下午停水现场_1986.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z2-06"><div class="no">z2-06</div><h4>教室素描习作与《五个复数系列》｜1987—1988</h4>
+<p>黑白木刻联印、油性墨、中国皮宣纸，《田》55×68.7 厘米，1987。</p>
+<p>徐冰 1981 年从中央美术学院版画系毕业留校任教，承担素描基础课和木刻技法课，1987 年获硕士学位。片目所称"教室素描系列"未核到单独著录，这里只记述课堂习作与教学准备这一背景。1986 年起他转向版画的间接性与复数性，着手《五个复数系列》：一块原木板尚未刻制之前先印首版，随后边刻边印，刀痕逐步增多，直到木板形象被完全刻掉；各阶段痕迹转印在一条长约十米的皮纸上，画面从满版黑色走到满版空白。2018 年尤伦斯"徐冰：思想与方法"回顾展收入这组作品，被视为从再现生活表情转向探讨艺术方法论的起点。</p>
+<p><b>图注</b>：徐冰，《五个复数系列·田》，1987，黑白木刻联印、油性墨、中国皮宣纸，55×68.7 厘米。</p>
+<p><b>你去看的时候</b>：前后印次如何排列；画面是否从满版黑过渡到满版白；刀痕密度在哪版最高。</p><figure><img src="终章_files/w19_z2-06_徐冰_五个复数系列田_1987.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z2-07"><div class="no">z2-07</div><h4>《十示》｜1988</h4>
+<p>布面油画，十字网格与红黄蓝三原色，版本多处。</p>
+<p>丁乙 1980 年进入上海工艺美术学校学习装潢设计。1988 年他画出首幅《十示》。十字符号取自印刷黑白稿上的定位标记：包装稿四角用十字线标示尺寸，是技术符号，不承担象征含义。画面以红黄蓝三原色起手，用尺规和鸭嘴笔打格、遮蔽填色，标题按"十示加年份加序号"编号。在新潮普遍强调人文热情的背景下，丁乙选择相反路径：去掉故事和解释，切断画面与现实经验的关联，让绘画回到最简单的符号。这一路径被视为中国理性抽象绘画的早期实践。</p>
+<p><b>图注</b>：丁乙，《十示 I》，1988，布面油画，十字网格与三原色；版本多处。</p>
+<p><b>你去看的时候</b>：十字是否等距排列；用了哪几种原色；有没有可辨认的物象。</p><figure><img src="终章_files/w20_z2-07_丁乙_十示I_1988.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z2-08"><div class="no">z2-08</div><h4>《抽象 1985-5》（圆系列）｜1985</h4>
+<p>布上丙烯，131.5×132 厘米。</p>
+<p>余友涵 1943 年生于上海，1973 年起在上海工艺美术学校任教。1985 年初，"现代绘画——六人联展"在上海举办，他在展上展出十一张以黑白画面和大小圆点为主的作品，这是其抽象绘画较早的公开展示。《抽象 1985-5》以线在圆中错落编排，色彩由外向内递进；圆的意象与老子《道德经》的表述有关，在他这里是包罗万象、循环运动的符号。片目所记《沂蒙》1985 年未能核到著录，可核实的 1985 年作品为圆系列抽象画，这里以《抽象 1985-5》充卡。</p>
+<p><b>图注</b>：余友涵，《抽象 1985-5》，1985，布上丙烯，131.5×132 厘米；片目《沂蒙》未核到著录，以同期圆系列作品充卡。</p>
+<p><b>你去看的时候</b>：圆由点还是由线构成；色域如何由外向内递进；底色是灰白还是深色。</p><figure><img src="终章_files/w21_z2-08_余友涵_抽象1985-5_1985.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z2-09"><div class="no">z2-09</div><h4>《灯光下的两个人》｜1985</h4>
+<p>布面油画，约 117×155 厘米，各本著录尺寸不一。</p>
+<p>耿建翌 1962 年生于河南郑州，1985 年毕业于浙江美术学院油画系，这件是他的毕业创作。画面上一男一女并排坐在桌前，男子戴眼镜读手中报纸，女子双手相握，神情漠然直视前方；两人分别穿红、蓝毛衣，面孔被刻意去除特征。构图由他自己两幅静物画搬来：原来画的是两个空酒瓶，到大画上换成了两个人。人物之间被线条和色彩隔开，观者与画面之间隔着一条桌子，呈现都市环境中人与人的陌生距离。作品在 1985 届浙美毕业展上引起争议，《中国美术报》以《浙美毕业生作品引起争议》为题报道；后被列入 85 新潮代表作，UCCA 2019 年"耿建翌：谁是他"回顾展将其作为创作起点。</p>
+<p><b>图注</b>：耿建翌，《灯光下的两个人》，1985，布面油画，约 117×155 厘米，各本著录尺寸不一。</p>
+<p><b>你去看的时候</b>：两人视线落在哪里；桌子是否隔开人物；红蓝毛衣各在哪侧。</p><figure><img src="终章_files/w22_z2-09_耿建翌_灯光下的两个人_1985.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z2-10"><div class="no">z2-10</div><h4>《理性》系列绘画｜1985—1986</h4>
+<p>布面油画，代表件《休止音符》（1985）、《X？》（1986），版本多处。</p>
+<p>张培力 1957 年 11 月生于杭州，1980 年考入浙江美术学院油画系，1984 年毕业。1985 年他参与组织青年创作社，随社参加在浙美陈列馆举办的"85 新空间"展览，展出《仲夏的泳者》《休止音符》等油画；1986 年与耿建翌、王强等人组建池社，同年作《X？》及手套系列。这批画面用笔直、几何化的安静线条刻画人体与器物，色块平涂，动作被处理成静止的仪式感，没有情绪动荡和题材抒情；手套一件以数字标注各部位，解剖图式的冷静代替绘画性表现。这一批绘画被归入 85 新潮中的理性一路，与北方群体的实践南北呼应。</p>
+<p><b>图注</b>：张培力，《X？》（手套油画），1986，布面油画；数字标注为画面构成部分，版本多处。</p>
+<p><b>你去看的时候</b>：手套与数字标注如何对应；明暗对比是否克制；器物人物有无表情处理。</p><figure><img src="终章_files/w23_z2-10_张培力_X手套油画_1986.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z2-11"><div class="no">z2-11</div><h4>《30×30》｜1988</h4>
+<p>单频录像，有声、彩色，固定机位，时长著录有两说，版本多处。</p>
+<p>1988 年，张培力戴橡胶手套坐在镜头前，把一块三十厘米见方的镜子摔碎，用 502 胶水把碎片粘合，再摔碎，再粘合，重复到录像带走完。机位固定，近景，室内自然光，现场录音，没有剪辑高潮，也没有解说配乐。时长资料有"约三小时，即当时一盒录像带能够录制的最长时长"与 32 分 09 秒两种著录，这里取前一说，并存两说。作品在 1988 年"中国现代艺术创作研讨会"（黄山会议）上首播，放出几分钟即有人抗议，建议快进到结尾。稳妥的说法是，这是中国较早以录像为媒介、把时间本身作为材料的作品之一，"第一件录像作品"的判断存在争议；后被多种<a class="term" href="术语表.html#t-25">录像艺术</a>史著作列为起点性案例。</p>
+<p><b>图注</b>：张培力，《30×30》，1988，单频录像（有声、彩色），固定机位；时长著录有"约三小时"与 32 分 09 秒两说，版本多处。</p>
+<p><b>你去看的时候</b>：机位有没有移动；摔碎粘合重复了几轮；有没有字幕配乐。</p><figure><img src="终章_files/w24_z2-11_张培力_30x30录像截帧_1988.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z2-12"><div class="no">z2-12</div><h4>《〈中国绘画史〉与〈现代绘画简史〉在洗衣机里搅拌两分钟》｜1987</h4>
+<p>纸浆、碎玻璃、木箱装置，1987 年原作／1993 年重制，部分机构收藏。</p>
+<p>1987 年在厦门，黄永砯把王伯敏《中国绘画史》和赫伯特·里德《现代绘画简史》一起放进洗衣机，搅了两分钟。取出的纸浆堆在碎玻璃上，玻璃置于木箱之上，箱盖内侧写有作品全名与日期。作品不争论中西哪一个对、如何结合，而是把两本书交给机器处理，结果只剩一堆纸浆；黄永砯事后说明，洗两分钟比无休止的争论更恰当。片目中的《西方现代艺术史》对应里德这部著作，通行译名为《现代绘画简史》。原物为纸浆，极易损坏，现存多为 1993 年重制版本；这件作品属于中国较早一批以动作代替成品的观念实践。</p>
+<p><b>图注</b>：黄永砯，《〈中国绘画史〉与〈现代绘画简史〉在洗衣机里搅拌了两分钟》，1987／1993 重制，纸浆、碎玻璃、木箱装置，部分机构收藏。</p>
+<p><b>你去看的时候</b>：纸浆堆在什么材料上；箱盖内侧写了什么；书页字形能否辨认。</p><figure><img src="终章_files/w25_z2-12_黄永砯_洗衣机搅拌装置_1987.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z2-13"><div class="no">z2-13</div><h4>厦门达达焚烧作品｜1986 年 11 月</h4>
+<p>现场行动与档案照片，厦门新艺术广场（文化宫外空地）。</p>
+<p>《厦门达达现代艺术展》1986 年 9 月 28 日至 10 月 5 日在厦门文化宫举行，十三位参展人，作品包括绘画、实物和装置。11 月 20 日成员决定焚烧作品，23 日将展出作品搬到宫外空地集中烧毁。刚下过雨，土场泥泞；黄永砯用石灰在地面写"达达死了""不消灭艺术生活不得安宁"等字样，林嘉华用黑体字写立幅"达达展在此结束"。大火在白粉画成的圈内点燃，同时烧毁这件立幅。行动前后，黄永砯撰文《厦门达达——一种<a class="term" href="术语表.html#t-36">后现代</a>？》；《焚烧宣言》在《中国美术报》发表。亚洲艺术文献库活动数据库著录了这次展览与焚烧行动；这场行动被写入 85 新潮的达达脉络，现场只留下档案照片，作品本体随焚烧消失。</p>
+<p><b>图注</b>：厦门达达成员，焚烧作品现场，1986 年 11 月 23 日，厦门新艺术广场；地面白粉书写宣言，立幅"达达展在此结束"。</p>
+<p><b>你去看的时候</b>：圈内圈外分别写了哪些字；作品残骸如何摆放；现场有多少人。</p><figure><img src="终章_files/w26_z2-13_厦门达达_焚烧现场广场_1986.jpg" alt="" loading="lazy"></figure></div>
+<div class="pcard"><div class="who"><b>舒群</b><span>　1958—　吉林洮南生，北方艺术群体组织者之一，理性绘画</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1958 年生于吉林洮南，祖籍安徽旌德，1978 年考入鲁迅美术学院中国画系，1982 年毕业，后任黑龙江省文联《北方文学》杂志美术编辑。</p><h5>问题</h5><p>以冷峻、几何化的图式回应乡土绘画的温情，把理性与形而上思考放进画面的结构秩序。</p><h5>代表作</h5><p>《绝对原则》组画（1985）、《世界美术全集系列》（1991）。</p><h5>今天</h5><p>作为北方群体与理性绘画的理论组织者之一，被收入 85 新潮群体研究章节。</p></div></div>
+<div class="pcard"><div class="who"><b>王广义</b><span>　1957—　哈尔滨生，北方艺术群体成员，后以《大批判》系列知名</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1957 年生于哈尔滨，1980 年考入浙江美术学院油画系，1984 年夏毕业，回哈尔滨任教。</p><h5>问题</h5><p>1984 至 1985 年以背向肃立的抽象人物和冷寂极地场景，实践群体主张的理性与秩序。</p><h5>代表作</h5><p>《凝固的北方极地》系列（1984—1985）、《大批判》系列（1990 起）。</p><h5>今天</h5><p>前一段被写入 85 新潮北方群体脉络，后一段成为<a class="term" href="术语表.html#t-52">政治波普</a>标签下被讨论较多的图式之一。</p></div></div>
+<div class="pcard"><div class="who"><b>谷文达</b><span>　1955—　上海生，观念水墨较早的实践者</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1955 年生于上海，1978 年考入浙江美术学院山水画研究生班，师从陆俨少，1981 年毕业留校，1987 年赴美。</p><h5>问题</h5><p>以错字、反字、错位字和水墨装置拆解汉字的可读意义，同时改写传统写意水墨的审美惯例。</p><h5>代表作</h5><p>《遗失的王朝·静则生灵》（1984—1985）、文字系列与《正反的字》（1986）。</p><h5>今天</h5><p>被视为观念水墨与文字解构实践的早期样本，后以人发装置进入国际展览回路。</p></div></div>
+<div class="pcard"><div class="who"><b>黄永砯</b><span>　1954—2019　厦门生，厦门达达成员，观念装置艺术家</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1954 年生于福建厦门，1977 年考入浙江美术学院油画系，1982 年毕业，1989 年起居巴黎，2019 年卒于巴黎。</p><h5>问题</h5><p>把现成品、文本与动作引入创作，以可操作的行动代替中西立场之争。</p><h5>代表作</h5><p>《〈中国绘画史〉与〈现代绘画简史〉在洗衣机里搅拌了两分钟》（1987）、《蝙蝠计划》（2002）。</p><h5>今天</h5><p>被列入中国较早一批观念艺术实践者，作品多进入国际美术馆收藏与双年展体系。</p></div></div>
+<div class="pcard"><div class="who"><b>徐冰</b><span>　1955—　重庆生，版画出身，文字观念工程</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1955 年生于重庆，祖籍浙江温岭，1977 年入中央美院版画系，1981 年毕业留校任教，1987 年获硕士学位，1990 年移居纽约。</p><h5>问题</h5><p>从版画的复数性与间接性出发，把制作过程和文字的意指系统作为作品题目。</p><h5>代表作</h5><p>《五个复数系列》（1987—1988）、《天书》（1987—1991）。</p><h5>今天</h5><p>作为中国当代艺术代表人物之一，作品被多座国际美术馆收藏并进入艺术史教科书。</p></div></div>
+<div class="pcard"><div class="who"><b>张培力</b><span>　1957—　杭州生，85 新空间与池社成员，录像艺术早期实践者</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1957 年 11 月生于杭州，1980 年考入浙江美术学院油画系，1984 年毕业，参与组织"85 新空间"展览与池社。</p><h5>问题</h5><p>先以冷峻平涂的绘画剥离情绪与题材，再把录像时间和重复动作变成创作材料。</p><h5>代表作</h5><p>《休止音符》（1985）、《30×30》（1988）。</p><h5>今天</h5><p>被视为中国录像艺术较早的开拓者之一，后期转向录像、摄影与装置教学。</p></div></div>
+<h3>三　1989 年前后：展览、身体与现场</h3>
+<p>1989 年 2 月的中国现代艺术展，是 1985 年以来群体与新潮实践的一次集中集结，也成为这一轮运动在官方美术馆通道内的收尾。展后几年，大型展览通道收窄，一部分艺术家离开美术馆体系，把身体、街头和日常处境作为材料，在北京东村、昆明、郑州、成都等地组织现场实践。作品多无正式展出渠道，靠照片、录像、刊物文章和后来的双年展、档案展进入艺术史。本段九件：一件大展，八件现场作品；涉裸体的现场影像只保留可公开展示者，其余在图注注明。</p>
+<div class="work hasimg" id="w-z3-01"><div class="no">z3-01</div><h4>《中国现代艺术展》｜1989</h4>
+<p>展览，中国美术馆，1989 年 2 月 5 日至 19 日，186 位艺术家、293 件作品。</p>
+<p>展览由《美术》《中国美术报》《读书》《中国市容报》等七家主办单位联合主办。筹委会负责人高名潞，栗宪庭、费大为、孔长安、唐庆年、王明贤分管设计、联络、销售、经费与日常，刘骁纯、范迪安、周彦、侯瀚如等为成员。《筹展通告》1988 年 10 月发出；事先与场馆约定，展品与活动不越出商定范围，不安排行为现场，不涉及政治问题，不出现色情内容。</p>
+<p>2 月 5 日（除夕）9 时开幕，11 时 10 分左右，肖鲁在自己的装置《对话》前开两枪；装置为两座电话亭、一面镜子与一台红色电话。开枪后唐宋在场，两人被公安带走，分别行政拘留，当日中午闭馆。2 月 10 日复展；2 月 14 日收到拼剪的匿名恐吓信，再度闭馆两天，17 日恢复；19 日闭幕。2 月 13 日美术馆发出罚款通知，罚款 2000 元，两年内不为七家主办单位安排展出。国内外媒体均有报道；栗宪庭在《中国美术报》撰文称其为“新潮美术的谢幕礼”，展览后被收入同期美术年表。</p>
+<p><b>图注</b>：《中国现代艺术展》标志“不许掉头”图形与 CHINA/AVANT-GARDE 字样档案照片，1989 年 2 月，北京中国美术馆；摄影者未详。</p>
+<p><b>你去看的时候</b>：标志图形与字样的排版；展期与馆内同期其他展览的并存关系。</p><figure><img src="终章_files/w39_z3-01_中国现代艺术展_标志海报_1989.jpg" alt="" loading="lazy"></figure></div>
+<div class="work" id="w-z3-02"><div class="no">z3-02</div><h4>张洹《十二平方米》｜1994</h4>
+<p>行为，1994 年 5 月 31 日 14 时，北京东村（大山庄）一间十二平方米公共厕所，持续约 60 分钟，录像与照片记录，摄影荣荣。</p>
+<p>1994 年 5 月 31 日下午 2 时，气温约 32 摄氏度，张洹进入东村一间十二平方米的公共厕所，周身涂抹蜂蜜和鱼腹内腥液，端坐其中约六十分钟，苍蝇聚集于身体。过程没有安排现场观众，由录像和照片留存。作品处理聚居环境中被忽视的日常空间与身体承受力，与《65 公斤》同属东村身体实验一路；记录照片后分藏 M+、纽约大都会博物馆等机构，并列入<a class="term" href="术语表.html#t-23">行为艺术</a>年表。现场影像涉及裸体，本版不取用公开照片。</p>
+<p><b>图注</b>：张洹，《十二平方米》，1994，北京东村公共厕所行为记录，摄影荣荣；（现场影像涉及裸体，本版不取用公开照片，暂缺图）。</p>
+<p><b>你去看的时候</b>：记录照片的机位与景别；文字记录中对气温、气味和时长的交代。</p></div>
+<div class="work" id="w-z3-03"><div class="no">z3-03</div><h4>《为无名山增高一米》｜1995</h4>
+<p>集体行为，1995 年 5 月 11 日 13 时 26 分至 13 时 38 分，北京门头沟妙峰山区一无名山头，摄影吕楠，摄像黄群。</p>
+<p>十位东村艺术家——王世华、苍鑫、高炀、左小祖咒、马宗垠、张洹、马六明、张彬彬、段英梅、朱冥——按体重由重到轻，在山头上以 3、2、2、2、1 五层身体叠起，静止约十二分钟，叠起高度约一米；孔布策划，另有人测量山体相对高度。参与者每人凑 200 元，作为租车与记录费用。作品以黑白照片留存，1998 年随高名潞在纽约策划的华人新艺术展展出，1999 年参加第 48 届威尼斯双年展；署名归属后来在参与者之间有争议。现场影像涉及裸体，本版不取用公开照片。</p>
+<p><b>图注</b>：王世华、苍鑫、高炀、左小祖咒、马宗垠、张洹、马六明、张彬彬、段英梅、朱冥，《为无名山增高一米》，1995，北京妙峰山区无名山头，吕楠摄；（现场影像涉及裸体，本版不取用公开照片，暂缺图）。</p>
+<p><b>你去看的时候</b>：照片中叠放层次与称重次序的对应；作品以摄影而非现场留存的方式。</p></div>
+<div class="work hasimg" id="w-z3-04"><div class="no">z3-04</div><h4>马六明《芬·马六明》系列｜1993 起</h4>
+<p>行为与行为摄影，1993 年起，北京东村；泰康美术馆藏 1993 年记录照片，120×79 厘米。</p>
+<p>马六明 1993 年到北京东村。年底在朋友间换装嬉闹后，他请来化妆师，创造出亦男亦女的“芬·马六明”形象：长发、女妆、女性装束，男性身体。“芬”取自他早年女友的名字，与“分”同音。此后他以这个形象持续做行为和摄影记录，现场多由朋友拍摄，底片归艺术家保存。1994 年《芬·马六明的午餐》在东村实施后，马六明与在场人员被公安带走，拘留约两个月。系列后来进入机构收藏与双年展记录，性别身份是评论讨论的主要切入点。本卡取着装记录照片，裸体画面不取用。</p>
+<p><b>图注</b>：马六明，《芬·马六明》，1993，行为摄影，120×79 厘米，北京泰康美术馆藏。</p>
+<p><b>你去看的时候</b>：妆容、发型与服装的组合；性别特征在画面中的并置方式。</p><figure><img src="终章_files/w42_z3-04_芬马六明_女妆记录_1993.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z3-05"><div class="no">z3-05</div><h4>朱发东《寻人启事》｜1993</h4>
+<p>行为与街头张贴，1993 年，昆明；复印件与张贴现场照片记录。</p>
+<p>朱发东 1960 年生于昆明，1985 年毕业于云南艺术学院。1993 年，他把自己的照片、出生年月和个人信息排成寻人启事，复印数千份，在昆明火车站、电线杆和墙面等人流密集处张贴，一面墙曾贴三百余张；此后复印件寄往北京，并托人带到国外张贴。启事寻找的对象就是他自己。作品贴出后引起本地媒体和路人议论，批评家王林在《江苏画刊》撰文讨论；1994 年收入艾未未编辑的《黑皮书》，后被多种行为艺术年表著录。属较早把街头广告形式引入现场实践的作品之一。</p>
+<p><b>图注</b>：朱发东，《寻人启事》，1993，昆明街头张贴现场，行为记录照片；画面为路人查看墙上启事。</p>
+<p><b>你去看的时候</b>：启事版式与常见招工、寻人类广告的异同；照片中观看者的反应。</p><figure><img src="终章_files/w43_z3-05_寻人启事_张贴现场_1993.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z3-06"><div class="no">z3-06</div><h4>朱发东《此人出售，价格面议》｜1994</h4>
+<p>街头行为，1994 年，北京；蓝色中山装与行为记录照片。</p>
+<p>1994 年朱发东到北京，延续《寻人启事》的自我设定，做《此人出售，价格面议》。他穿一件蓝色中山装，背后缝一块亲手书写的帆布片，上书“此人出售，价格面议”，手提深色公文包，行走于街头、公共场所和劳务市场，持续约一年。路上行人询问价格和能做什么，他以对话应答；作品把自身作为可被估价的对象，对应 1990 年代初市场化加速的处境。过程以照片记录，那件中山装后被国外收藏者购藏，作品进入多种行为艺术史叙述。</p>
+<p><b>图注</b>：朱发东，《此人出售，价格面议》，1994，北京街头行为记录照片；蓝色中山装、帆布字样与公文包。</p>
+<p><b>你去看的时候</b>：背后布片的文字位置；行走路线所选公共场所的类型。</p><figure><img src="终章_files/w44_z3-06_此人出售_街头行走_1994.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z3-07"><div class="no">z3-07</div><h4>王晋《冰·96·中原》｜1996</h4>
+<p>现场装置与集体参与行为，1996 年 1 月，郑州二七广场；冰墙高约 2.5 米、厚 1 米、长约 30 米，现场照片记录。</p>
+<p>1996 年 1 月，王晋与郭景涵、姜波等在郑州二七广场实施《冰·96·中原》。作品借当地一家商厦火灾后重开的场合筑成冰墙，墙内冻结电视机、首饰、手表、香水、口红等上千件商品，以及 1995 年商厦失火现场的图片。开业活动结束后，上万名市民用镐头、冰镩和石块撬开冰块，取走墙内物件。过程由现场照片记录。冰的消融与商品被取走构成作品的后半段，处理消费欲望与城市庆典的关系；后被装置艺术回顾展列入 90 年代代表性现场作品。</p>
+<p><b>图注</b>：王晋、郭景涵、姜波，《冰·96·中原》，1996，郑州二七广场，市民凿取冰块现场，黑白记录照片。</p>
+<p><b>你去看的时候</b>：冰墙内冻结物件的类别；参与市民使用的工具与动作。</p><figure><img src="终章_files/w45_z3-07_冰96中原_冰墙现场_1996.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z3-08"><div class="no">z3-08</div><h4>宋冬《哈气》｜1996</h4>
+<p>行为，1996 年冬，北京；两段各约四十分钟，气温约零下八摄氏度，彩色双幅照片记录。</p>
+<p>1996 年冬天，宋冬在北京实施《哈气》，分两段。第一段在天安门广场，他对着一块方砖持续哈气约四十分钟，直到砖面结上冰；第二段在后海冰面上，同样哈气约四十分钟。当时气温约零下八摄氏度。作品没有材料加工，只有呼吸、体温与砖石冰面之间的持续接触；过程以彩色照片双幅留存，分别对应两个地点。作品后进入机构收藏与当代艺术回顾展记录，与宋冬自 1995 年起的《水写日记》同属以水、气和日常动作为材料的一路。</p>
+<p><b>图注</b>：宋冬，《哈气》，1996，行为记录彩色幻灯片双幅：上为天安门广场夜间方砖，下为后海冰面；卡尔·雅各布斯基金会藏版本。</p>
+<p><b>你去看的时候</b>：两幅照片的地点与光线差别；身体与地面的接触方式。</p><figure><img src="终章_files/w46_z3-08_哈气_双幅记录_1996.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z3-09"><div class="no">z3-09</div><h4>尹秀珍《洗河》｜1995</h4>
+<p>现场行为与公众参与，1995 年，成都府南河边；彩色照片一组四件，M+ 希克藏品。</p>
+<p>1995 年，尹秀珍在成都府南河边实施《洗河》。她从受污染的河水中取水，在冰厂冻成约十立方米冰块，堆放在河岸，邀请路人用清水和工具刷洗冰块；冰块逐渐消融，最后回到河中。记录照片一组四件，入藏 M+ 希克藏品。清洗河水的动作注定有限，但把人与河流的关系重新摆到现场；作品后进入女性艺术与环境主题回顾展，是尹秀珍早期代表作之一。</p>
+<p><b>图注</b>：尹秀珍，《洗河》，1995，成都府南河边行为现场，彩色照片；冰块堆与红色水桶，Asia Art Archive 藏 Betsy Damon 档案。</p>
+<p><b>你去看的时候</b>：冰块堆放的形态与工具；参与路人的动作位置。</p><figure><img src="终章_files/w47_z3-09_洗河_洗冰现场_1995.jpg" alt="" loading="lazy"></figure></div>
+<div class="pcard"><div class="who"><b>张洹</b><span>　1965—　河南安阳，东村身体行为一路的代表人物</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>河南安阳人，1965 年生，1988 年毕业于河南大学，1993 年获中央美术学院硕士学位，1991 年前后迁入北京东村聚居。</p><h5>问题</h5><p>以自身身体为材料，处理居住处境与身体承受力，把日常环境中的不适推入现场行为，再交由摄影与录像留存。</p><h5>代表作</h5><p>《十二平方米》（1994）、《65 公斤》（1994）、《为无名山增高一米》（1995）、《为鱼塘增高水位》（1997）。</p><h5>今天</h5><p>1998 年移居纽约，2005 年后回上海设工作室，后期转向香灰画、牛皮与铜雕装置；东村时期行为档案被多家机构收藏。</p></div></div>
+<h3>四　1990 年代：个人、面孔与市场</h3>
+<p>进入 1990 年代，85 新潮的群体宣言与集体叙事退到后台，绘画入口从群体主张转向个人经验：朋友、亲属、家族旧照、街巷与工地先后成为题材。转向有四项条件。一是出国通道打开：1993 年第 45 届威尼斯双年展设"走向东方"子展，1994 年<a class="term" href="术语表.html#t-49">圣保罗双年展</a>再邀一批。二是市场迟到但成形快：海外画廊代理、双年展曝光与 1992 年广州双年展设奖先后到位，90 年代后期出现拍卖记录，图式鲜明的作品先被定价。三是脱离分配的画家聚居圆明园周边村落，形成圆明园画家村，90 年代中期后随城市改造迁出，宋庄等聚居点相继出现。四是城市化加快，胡同、拆迁与工地进入画面背景。</p>
+<div class="work hasimg" id="w-z4-01"><div class="no">z4-01</div><h4>《系列二（之二）》｜1991—1992</h4>
+<p>布面油画，200×230 厘米，德国路德维希博物馆藏。</p>
+<p>近景一个光头男子张嘴打哈欠，眉眼斜挑；身后退着两三个同样的光头人物，蓝灰色背景。色彩平涂，笔触压到最低，人物不提供身份细节。方力钧 1989 年毕业于中央美院版画系，同年入住圆明园附近村落；三幅光头素描曾参加 1989 年中国现代艺术展，油画《系列二》作于 1991 至 1992 年，1993 年《系列二（之二）》登上《纽约时报周刊》封面。栗宪庭等把这批形象归入"<a class="term" href="术语表.html#t-53">玩世现实主义</a>"叙述；作品后为路德维希博物馆收藏，进入 90 年代常规图录。</p>
+<p><b>图注</b>：方力钧，《系列二（之二）》，1991—1992，布面油画，200×230 厘米，德国路德维希博物馆藏。</p>
+<p><b>你去看的时候</b>：嘴部张开程度；背景光头数；色彩是否平涂。</p><figure><img src="终章_files/w50_z4-01_方力钧_系列二之二_1991-1992.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z4-02"><div class="no">z4-02</div><h4>《自画像》（革命家庭系列）｜1992</h4>
+<p>布面油画，177×129.5 厘米，泰康美术馆藏。</p>
+<p>画家本人蹲坐在卫生间马桶上，双手交握膝前；黄上衣印汽车图案，蓝色长裤，身后是瓷砖墙面、水管、水桶与杂物。五官略带变形，笑容松弛，细碎笔触铺满墙面与皮肤，形象不美化。刘炜 1989 年毕业于中央美院油画系，此作属早期"革命家庭"系列，同年展于北京艺术博物馆"方力钧·刘炜作品展"。栗宪庭以"溃烂之处，艳若桃李"形容笔触与荒诞形象的并置；作品后入泰康美术馆收藏，列入玩世<a class="term" href="术语表.html#t-59">现实主义</a>叙述。</p>
+<p><b>图注</b>：刘炜，《自画像》（革命家庭系列），1992，布面油画，177×129.5 厘米，泰康美术馆藏。</p>
+<p><b>你去看的时候</b>：人物坐姿；背景洁具杂物；笔触是否细碎。</p><figure><img src="终章_files/w51_z4-02_刘炜_自画像_1992.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z4-03"><div class="no">z4-03</div><h4>《面具系列 5 号》｜1994</h4>
+<p>布面油画，180×150 厘米，版本多处。</p>
+<p>两名男子并立，都戴贴合面孔的白色面具，白衬衫、红领带、牛仔裤，一人搭肩于对方；手部比例放大，面具下面部难以辨认。画面压平，厚笔触被消减，只剩干净底色与轮廓。曾梵志 1964 年生于武汉，1991 年毕业于湖北美院油画系，1993 年移居北京；《面具系列》始于 1994 年，十年间约画一百七十幅。画廊与<a class="term" href="术语表.html#t-30">策展人</a>称其为"假面"。系列抓住城市社交中照应又掩饰的状态，90 年代后期起进入国际展览与拍卖记录；保留意见是图式成立后被反复沿用。</p>
+<p><b>图注</b>：曾梵志，《面具系列 5 号》，1994，布面油画，180×150 厘米，版本多处。</p>
+<p><b>你去看的时候</b>：面具贴面关系；手部动作；红领带是否保留。</p><figure><img src="终章_files/w52_z4-03_曾梵志_面具系列5号_1994.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z4-04"><div class="no">z4-04</div><h4>《烧耗子》｜1998</h4>
+<p>布面油画，152×137 厘米，版本多处。</p>
+<p>河边水泥坡岸站着两名青年：左侧一人持长杆，右侧一人低头看地面燃烧的小动物；远处是河水、台阶与零星建筑。笔触放松，保留写生痕迹，人物不美化。刘小东 1963 年生于辽宁，1988 年毕业于中央美院油画系，90 年代初以身边朋友和日常角落为题材，归入"新生代"写实一路。《烧耗子》作于 1998 年，留有同题材素描稿；2000 年收入央美美术馆"刘小东 1990—2000 十年回顾展"，是写实绘画留在生活现场的样本，后来的工地题材沿此线展开。</p>
+<p><b>图注</b>：刘小东，《烧耗子》，1998，布面油画，152×137 厘米，版本多处。</p>
+<p><b>你去看的时候</b>：两人站位持物；地面燃烧物；河水坡岸画法。</p><figure><img src="终章_files/w53_z4-04_刘小东_烧耗子_1998.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z4-05"><div class="no">z4-05</div><h4>《青春年少》｜1992</h4>
+<p>布面油画，130×97 厘米，何香凝美术馆藏。</p>
+<p>橙绿底色前四名青年女子跑动：一人持气球，一人置身圆环，两人相跟随；紫衣统一，动态直接，平光处理，人物取自身边朋友。喻红 1966 年生于西安，1980 年入央美附中，1988 年起任教央美油画系，1995 年读完硕士；1991 年《初学者》等参加北京"新生代艺术展"。《青春年少》作于 1992 年，2002 年入藏何香凝美术馆，以同龄人题材入选 90 年代女性绘画与新生代肖像图录；她此后转向个人照片与新闻图像并置的成长记录。</p>
+<p><b>图注</b>：喻红，《青春年少》，1992，布面油画，130×97 厘米，何香凝美术馆藏。</p>
+<p><b>你去看的时候</b>：四人动作关系；气球圆环归属；底色两种色。</p><figure><img src="终章_files/w54_z4-05_喻红_青春年少_1992.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z4-06"><div class="no">z4-06</div><h4>《血缘：大家庭 No.1》｜1993—1994</h4>
+<p>布面油画，150×180 厘米，版本多处。</p>
+<p>三人正面排列：戴帽男子居中，两侧各一名孩子；平光把脸色处理成同一种苍白，五官神态趋同，中山装与发式保留年代信息；一条红线从颈、胸口与手臂间穿过，黑白灰为底，嵌入少量跳脱色块。1993 年张晓刚在昆明老家翻出家庭老照片，合影中个性被磨平，只剩集体神情，他据此开始《血缘：大家庭》系列，1994 年完成 No.1。作品参加 1994 年第 22 届圣保罗双年展获铜奖，1995 年三幅参加第 46 届威尼斯双年展；图式后被反复引用，保留意见是构图与情绪单一。</p>
+<p><b>图注</b>：张晓刚，《血缘：大家庭 No.1》，1994，布面油画，150×180 厘米，版本多处。</p>
+<p><b>你去看的时候</b>：人物连线；脸色衣服明度；眼睛是否看观众。</p><figure><img src="终章_files/w55_z4-06_张晓刚_血缘大家庭No1_1994.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z4-07"><div class="no">z4-07</div><h4>《我的诗人》｜1997</h4>
+<p>布面油画，50×61 厘米，私人收藏。</p>
+<p>半身正面肖像，模特为诗人韩东；脸型拉长，额头斑驳留白，双眼圆睁，目光直视，背景空无一物，不交代身份环境。薄涂灰调层层叠上，轮廓犹豫，画面接近未完成。毛焰 1968 年生于湖南湘潭，1991 年毕业于央美油画系，后任教南京艺术学院；1996 年起转向友人肖像。《我的诗人》作于 1997 年，1998 年随旧金山 LIME 画廊"在西方相会的东方"展赴美；栗宪庭称这类肖像刻画了"表情正在消失的时代肖像"，后收入其个展与画册。</p>
+<p><b>图注</b>：毛焰，《我的诗人》，1997，布面油画，50×61 厘米，私人收藏。</p>
+<p><b>你去看的时候</b>：脸型拉长程度；额头眼眶明暗；背景有无道具。</p><figure><img src="终章_files/w56_z4-07_毛焰_我的诗人_1997.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z4-08"><div class="no">z4-08</div><h4>《欣慰中的年轻人》｜1995</h4>
+<p>布面油画，152×74 厘米，泰康美术馆藏。</p>
+<p>工作顺序是：先设计身体行为现场，拍成照片，筛选剪辑后定为绘画摹本，再以超写实油画完成。画面男子坐姿，周身涂苍白妆彩，表情近乎麻木，手中握一只剥去皮的鸟；苍白、伪装与异化的身体构成诡异图像。石冲 1987 年毕业于湖北美院油画系，此作获第三届中国油画年展银奖，评奖时评委对授金奖有过争论。尹吉男评论，他把行为的当代性与油画手艺的古典性统辖在一个系统里；作品后入泰康美术馆收藏，被视为架上绘画接入身体议题的早期样本。</p>
+<p><b>图注</b>：石冲，《欣慰中的年轻人》，1995，布面油画，152×74 厘米，泰康美术馆藏；展厅陈列照。</p>
+<p><b>你去看的时候</b>：坐姿与手中物件；妆彩覆盖部位；有无手绘痕迹。</p><figure><img src="终章_files/w57_z4-08_石冲欣慰中的年轻人_展厅照_1995.jpg" alt="" loading="lazy"></figure></div>
+<div class="pcard"><div class="who"><b>张晓刚</b><span>　1958 年生　昆明，家族记忆与集体面孔</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1958 年生于昆明，1978 至 1982 年就读四川美术学院油画系，毕业后在昆明、重庆两地工作，1999 年移居北京。</p><h5>问题</h5><p>把家族老照片里被磨平个性的集体神情，转成平光、同貌、以红线相连的油画图式。</p><h5>代表作</h5><p>《血缘：大家庭》系列（1993—1994）；《失忆与记忆》系列（2002 年起）。</p><h5>今天</h5><p>这套图式是 1990 年代国际双年展与收藏体系识别中国当代绘画的主要样本之一。</p></div></div>
+<div class="pcard"><div class="who"><b>毛旭辉</b><span>　1956 年生　重庆生于昆明，西南"新具象"一路</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1956 年 6 月生于重庆，同年随父母移居昆明，1982 年毕业于云南艺术学院油画专业，曾在昆明市电影公司任美术师，1993 年停薪留职成为职业画家。</p><h5>问题</h5><p>在生命表现之后，把日常静物提炼成承载权力意象的符号图式，同时守住绘画性本身。</p><h5>代表作</h5><p>《家长》系列（1989—1993）；《剪刀》系列（1994 年起）。</p><h5>今天</h5><p>他是 85 新潮西南分支与 90 年代图式化绘画之间连贯的一条线索。</p></div></div>
+<div class="pcard"><div class="who"><b>方力钧</b><span>　1963 年生　河北邯郸，圆明园画家村与光头形象</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1963 年生于河北邯郸，1983 年毕业于河北轻工业学校陶瓷美术专业，1989 年毕业于中央美术学院版画系，同年入住圆明园附近村落，后形成圆明园画家村。</p><h5>问题</h5><p>用光头、仰视与怪笑的固定形象，记录一代脱离体制的边缘青年的自嘲状态。</p><h5>代表作</h5><p>《系列二》（1991—1992）；木刻《1996.11》（1995）。</p><h5>今天</h5><p>光头形象是玩世现实主义进入 90 年代中国当代艺术常规叙述的视觉代表。</p></div></div>
+<div class="pcard"><div class="who"><b>刘小东</b><span>　1963 年生　辽宁，新生代写实一路</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1963 年生于辽宁，1988 年毕业于中央美术学院油画系，1995 至 1996 年攻读硕士，1994 年起在中央美院油画系任教。</p><h5>问题</h5><p>不美化人物，以写生方式画身边朋友、亲属与日常角落，把写实绘画留在具体经验里。</p><h5>代表作</h5><p>《晚餐》（1991）；《烧耗子》（1998）。</p><h5>今天</h5><p>他的日常写实是 90 年代学院绘画转向生活现场的样本，后来的工地与移民题材沿这条线展开。</p></div></div>
+<h3>五　2000 年以后：装置、现场与国际回路</h3>
+<p>2000 年以后，中国当代艺术进入一套跨国流通体系。展览通道上，上海双年展 2000 年起纳入海外艺术家，威尼斯、圣保罗、光州等双年展持续邀约，装置、现场事件与影像成为参展主体。定价链条上，海外画廊代理、国际拍卖行与国内拍卖先后成形，图式鲜明的作品先被记录成交。美术馆体系上，公立馆与民营机构增设当代展线，作品经双年展曝光后进入收藏、图录与回顾展，评价由策展人、馆藏记录与拍卖数据共同构成。这一时期的作品多用现成品、身体、动物、火药与影像，现场一次性发生，留存依靠档案照片、影像与巡展记录。</p>
+<div class="work hasimg" id="w-z5-01"><div class="no">z5-01</div><h4>《何处惹尘埃》｜2004</h4>
+<p>9·11 尘埃铺陈于展厅地面，版本多处。</p>
+<p>2001 年 9·11 事件后，住在纽约的徐冰从曼哈顿下城收集尘埃，方案 2002 年提出，两年间未有展览接受。2004 年作品入选英国威尔士国家博物馆 Artes Mundi 国际当代艺术奖项目展：尘埃吹入展厅，二十四小时落定后，地面留白显出六祖慧能偈语"本来无一物，何处惹尘埃"。按检疫规定土壤不得跨境，他先用尘埃翻模女儿的玩具，到英国后再磨回粉末。中英文媒体讨论分别集中在 9·11 尘埃的含义与当代艺术的东方智慧；作品后随多城巡展实施，进入 2000 年后装置与观念艺术常规图录。</p>
+<p><b>图注</b>：徐冰，《何处惹尘埃》，2004，9·11 尘埃铺陈展厅地面，威尔士国家博物馆 Artes Mundi 展现场；地面偈语为英文译句，展览现场照。</p>
+<p><b>你去看的时候</b>：偈语留白与粉尘边界；运输过程照片；粉尘能否被风扰动。</p><figure><img src="终章_files/w66_z5-01_徐冰_何处惹尘埃地面禅语_2004.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z5-02"><div class="no">z5-02</div><h4>《天梯》｜2015</h4>
+<p>绳梯、火药引线与氦气球，现场爆破事件，福建泉州惠屿岛。</p>
+<p>2015 年 6 月 15 日清晨，蔡国强在泉州泉港区惠屿岛海边实施这件爆破事件：500 米长、5.5 米宽的绳梯绑满金色火药引线，由约 6200 立方米氦气球牵入高空，焰火自下而上逐级燃烧，全程约一百五十秒。方案此前在巴斯（1994）、上海 APEC（2001）、洛杉矶（2012）三次尝试未果，作品献给百岁祖母、父母与故乡。2016 年麦克唐纳执导纪录片《天梯：蔡国强的艺术》发行，作品进入公共媒体传播。梯子不可留存，艺术史叙述将其与火药爆破系列并置，留存实体为影像、档案与巡展火药画。</p>
+<p><b>图注</b>：蔡国强，《天梯》，2015 年 6 月 15 日，福建泉州惠屿岛；绳梯、火药引线与氦气球，现场事件记录照。</p>
+<p><b>你去看的时候</b>：气球与梯顶连接；焰火燃烧方向；背景海岸村落。</p><figure><img src="终章_files/w67_z5-02_蔡国强_天梯_惠屿岛_2015.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z5-03"><div class="no">z5-03</div><h4>《绝唱——各打五十大板》｜1998</h4>
+<p>椅子、床、兽皮、木结构与鼓棍，224×980×1000 厘米，版本多处。</p>
+<p>片目记作《绝唱——各打各的鼓》，图录著录名为《绝唱——各打五十大板》（Jue Chang—Fifty Strokes to Each）。1998 年陈箴应以色列特拉维夫市美术馆之邀创作：百余把从巴黎、上海旧货市场收来的椅、床、凳张绷兽皮改成鼓，悬于木结构框架，鼓棍以警棍、棍棒为模型。开幕式三段：喇嘛先诵经击鼓，再由专业击鼓者演奏，最后观众上场；鼓面击破后随破随修。作品构思于中东局势紧张与科索沃战争期间，以禅宗棒喝意象处理冲突双方；1999 年随第 48 届威尼斯双年展展出，策展人哈拉德·塞曼。陈箴 2000 年在巴黎去世，作品后在回顾展中被整理为跨文化装置样本。</p>
+<p><b>图注</b>：陈箴，《绝唱——各打五十大板》，1998，椅、床、兽皮、木结构与鼓棍，224×980×1000 厘米，展览现场局部。</p>
+<p><b>你去看的时候</b>：椅鼓床鼓排列；兽皮张绷方式；鼓棍造型来源。</p><figure><img src="终章_files/w68_z5-03_陈箴_绝唱椅鼓装置_1998.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z5-04"><div class="no">z5-04</div><h4>《蝙蝠计划 II》｜2002</h4>
+<p>木脚手架与铝板复制 EP-3 侦察机机身及左翼，首届广州当代艺术三年展。</p>
+<p>作品以 2001 年 4 月中美军机南海相撞、EP-3 侦察机迫降海南为缘起，"蝙蝠"取自该机尾翼徽记。2001 年首版参加深圳"被移植的现场"第四届当代雕塑展，复制 EP-3 中段与尾翼约 20 米，开展前两周被移出。2002 年首届广州当代艺术三年展再度受邀，黄永砯补做机头与左翼约 15 米，10 月 23 日起在广东美术馆广场安装。法国驻广州总领事缺席开幕式，图录删去相关字样，批复名单未列入此作；11 月 16 日作品被解体拆除，分六车夜间拉出，艺术家联名抗议未果。项目后在海外回顾展中以档案与局部实物留存，被视为展览体制与外交干预相互作用的案例。</p>
+<p><b>图注</b>：黄永砯，《蝙蝠计划 II》，2002，复制 EP-3 机身及左翼，首届广州三年展广东美术馆广场安装现场，CAFA 美术馆档案照。</p>
+<p><b>你去看的时候</b>：复制段落位置；广场与馆舍关系；构件与人物尺度。</p><figure><img src="终章_files/w69_z5-04_黄永砯_蝙蝠计划II广场安装_2002.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z5-05"><div class="no">z5-05</div><h4>《犬勿近》｜2003</h4>
+<p>现场行为记录，约七分钟影像；八只比特犬、八台无动力木质跑步机。</p>
+<p>2003 年，孙原与彭禹在北京今日美术馆《二手现实》展中推出这件现场行为，后录为约七分钟影像。八只比特犬分成四对，拴在八台无动力木质跑步机上，铁链固定于机架顶梁；撤去隔板后两犬照面便奔跑扑咬，受铁链限制始终无法接触，犬只逐渐疲劳、口水增多。2017 年纽约古根海姆"1989 后的艺术与中国：世界剧场"大展计划展出该影像，PETA、ASPCA 公开批评其属斗狗训练方式。馆方先称作品意在检视权力与控制制度，四天后改为以安全为由，将其与另两件涉动物作品一同撤出。作品后被写入动物与伦理议题章节，争议进入作品档案。</p>
+<p><b>图注</b>：孙原、彭禹，《犬勿近》，2003，现场行为记录约七分钟影像，北京今日美术馆《二手现实》展现场。</p>
+<p><b>你去看的时候</b>：犬只固定方式；隔板位置；观众与现场距离。</p><figure><img src="终章_files/w70_z5-05_孙原彭禹_犬勿近现场_2003.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-z5-06"><div class="no">z5-06</div><h4>《竹林七贤》｜2003—2007</h4>
+<p>五段式黑白电影影像，总时长约五小时，35 毫米胶片与视频混合。</p>
+<p>2003 年起每年拍一段，2007 年完成，五段约五小时。标题取自魏晋七位文士竹林清谈的典故；七名当代青年被置于山林、城市与港口：第一部在黄山，着西装、提公文包，在松林山石间游走；第二部回到上海，众人在公寓交谈、饮食、演奏；第四部 2006 年在山东威海港口拍摄。全片没有完整情节，对话、声响与音乐断续并置，黑白胶片质感常被与 1930、1940 年代上海电影及黑色电影并读。作品 2007 年随第 52 届威尼斯双年展首次完整面世；艺术史叙述将其看作 2000 年后中国影像从单频道录像走向多段长片的代表样本。</p>
+<p><b>图注</b>：杨福东，《竹林七贤》之一，2003，35 毫米黑白胶片黄山段；全作 2003—2007，五段约五小时。</p>
+<p><b>你去看的时候</b>：服装携带物；场景人物比例；黑白影调与颗粒。</p><figure><img src="终章_files/w71_z5-06_杨福东_竹林七贤黄山群像_2003.jpg" alt="" loading="lazy"></figure></div>
+<div class="pcard"><div class="who"><b>蔡国强</b><span>　1957 年生　福建泉州，火药爆破事件与大型装置</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1957 年 12 月生于福建泉州，1981 年入上海戏剧学院舞台美术专业；1986 年赴日本，1995 年移居纽约，以火药、爆破事件与装置为媒介。</p><h5>问题</h5><p>以一次性现场火光处理自然、宇宙与地方历史，把不可留存的事件转化为档案、影像与后续火药画。</p><h5>代表作</h5><p>《万里长城延长一万米：为外星人作的计划第十号》（1993）；2008 年北京奥运会开幕式焰火"大脚印"；《天梯》（2015）。</p><h5>今天</h5><p>他是作品同时进入国际美术馆个展、双年展与公共传播的中国艺术家代表之一，现场事件如何进入收藏与艺术史，是其主要议题。</p></div></div>
+<h2 id="s4">四　同一时间的其他门类</h2>
+<p>绘画之外，1979 至 2000 年前后的建筑、电影、声音与摄影，在同一时段处理同一组问题：脱离既定图解与宣传口径，回到具体的人、土地与日常环境；作品先在现场、录像和展览中被看见，命名与评价随后补上。本节按门类排二十二件作品卡：建筑四件，电影五件，摇滚与实验音乐七件，磁带与港台流行三件，摄影三件。各件末尾说明它与同期绘画争夺的是哪一个问题，便于把门类并置回看。</p>
+<h3>建筑</h3>
+<div class="work hasimg" id="w-zm-01"><div class="no">zm-01</div><h4>贝聿铭 香山饭店｜1982</h4>
+<p>旅馆建筑，北京香山，1979 年委托设计，1982 年 9 月竣工、10 月试营业，贝聿铭主持设计。</p>
+<p>贝聿铭 1979 年受委托设计香山饭店，1982 年 9 月竣工，10 月试营业。建筑取低层院落布局：五组二至四层楼群由十一座庭院花园分割，单面景窗连廊贯通；立面用白墙灰瓦，取自江南民居意象，未采用宫殿式大屋顶。庭园内组织水池、叠石、漏窗与步行动线，现代结构嵌入传统园林空间。这是改革开放后外国建筑师在大陆落地的较早旅馆项目，1984 年获美国建筑师学会荣誉奖。讨论集中在两点：传统符号是进入了结构与空间，还是只停留在立面装饰；低层体量与山地环境的关系，是否提供了不同于高层地标的另一条路。它与同期绘画争夺的是同一个问题：本土空间经验能不能进入现代造型，而不退回旧式图解。</p>
+<p><b>图注</b>：贝聿铭，香山饭店，1982，旅馆建筑，北京香山；白墙灰瓦、庭院与连廊布局。</p>
+<p><b>你去看的时候</b>：楼群层数与院落分隔；漏窗与连廊的位置；立面有没有大屋顶。</p><figure><img src="终章_files/w74_zm-01_香山饭店_1982.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-02"><div class="no">zm-02</div><h4>东方明珠广播电视塔｜1994</h4>
+<p>广播电视塔，上海浦东陆家嘴，1991 年 7 月动工，1994 年 10 月建成、11 月 18 日对外营业，天线总高 468 米，华东建筑设计院方案。</p>
+<p>东方明珠广播电视塔 1991 年 7 月动工，1994 年 10 月建成，11 月 18 日对外营业，选址浦东陆家嘴，与外滩隔江相望。塔体为多筒结构：三根立柱、斜撑与大小球体串联，下球体、五个小球体、上球体与太空舱沿立柱排布，天线桅杆总高 468 米，建成时是国内较高的自立式结构之一，功能集发射、观光、餐饮与展陈于一体。1990 年代浦东开发背景下，这类塔首先是城市更新与城市形象的工程，其次才是建筑造型；它与后来陆家嘴超高层群一起，把"可拍照的地标"确立为城市建设的常规选项。它与同期绘画争夺的是同一个问题：一座公共造型如何代表一座正在变化的城市，形象与功能谁先谁后。</p>
+<p><b>图注</b>：东方明珠广播电视塔，1994，上海浦东陆家嘴；塔体立柱与球体组合外观。</p>
+<p><b>你去看的时候</b>：球体沿立柱的排布；立柱与斜撑的结构关系；塔与江面、外滩的相对位置。</p><figure><img src="终章_files/w75_zm-02_东方明珠电视塔_1994.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-03"><div class="no">zm-03</div><h4>国家大剧院｜2007</h4>
+<p>表演艺术中心，北京西长安街，保罗·安德鲁主持设计，2001 年 12 月开工，2007 年 9 月建成，12 月 22 日正式运营。</p>
+<p>国家大剧院由法国建筑师保罗·安德鲁主持设计，2001 年 12 月开工，2007 年 9 月建成，12 月 22 日正式运营，位于人民大会堂西侧。外部为半椭球形钢结构壳体，东西长轴 212.2 米，南北短轴 143.64 米，屋面以钛金属板饰面，中部为渐开式玻璃幕墙；壳体外环人工湖，湖面 3.55 万平方米，入口由水下通道进入。方案从 10 个国家 36 个设计单位、69 个竞标方案中选出。争议围绕两处：椭球壳体与周边长安街传统建筑肌理的关系；公共文化建筑的造型优先于内部功能到什么程度。它与同期绘画争夺的是同一个问题：公共建筑能不能用一个强造型独立于既有城市语境，而不承担符号图解的任务。</p>
+<p><b>图注</b>：保罗·安德鲁，国家大剧院，2007，表演艺术中心，北京；半椭球钢结构壳体与人工湖外景。</p>
+<p><b>你去看的时候</b>：壳体长轴与短轴方向；玻璃幕墙切面位置；水下入口与湖面的关系。</p><figure><img src="终章_files/w76_zm-03_国家大剧院_2007.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-04"><div class="no">zm-04</div><h4>中国美术学院象山校区｜2004</h4>
+<p>校园建筑，杭州，王澍、陆文宇主持设计，一期 2004 年完成，二期 2007 年落成；王澍 2012 年获普利兹克建筑奖。</p>
+<p>中国美术学院象山校区由王澍与陆文宇主持设计，一期 2004 年完成，二期 2007 年落成，沿象山南北两侧展开。建筑合院、坡顶与步道顺山势布置，墙面与屋顶使用从各地拆房现场收集的七百多万块旧砖弃瓦，以民间泥作工艺砌筑，砖墙、石墙、夯土本色墙并置；校区内保留菜地、水道与半室外院落，教学空间嵌入漫游路线。王澍 2012 年获普利兹克建筑奖，是第一位获该奖的中国籍建筑师。同一时期的央视大楼与国家体育场"鸟巢"（均 2008 年落成）走另一条路：以工程结构本身构成造型。象山校区对应的问题是旧材料、旧空间经验能不能在新建筑里继续使用。它与同期绘画争夺的是同一个问题：传统材料与日常空间能不能成为当代造型的材料，而不是被当作装饰符号引用。</p>
+<p><b>图注</b>：王澍、陆文宇，中国美术学院象山校区，一期 2004、二期 2007，杭州；旧砖瓦砌筑墙面与合院布局。</p>
+<p><b>你去看的时候</b>：旧砖瓦在墙面的砌筑方式；合院与山体的走向；半室外院落如何接入教学路线。</p><figure><img src="终章_files/w77_zm-04_中国美院象山校区_2004.jpg" alt="" loading="lazy"></figure></div>
+<h3>电影</h3>
+<div class="work hasimg" id="w-zm-05"><div class="no">zm-05</div><h4>《黄土地》｜1984</h4>
+<p>彩色故事片，89 分钟，广西电影制片厂摄制，陈凯歌导演，张艺谋摄影，赵季平配乐，改编自柯蓝散文《深谷回声》。</p>
+<p>《黄土地》1984 年由广西电影制片厂摄制，陈凯歌导演，张艺谋摄影，赵季平配乐，改编自柯蓝散文《深谷回声》，89 分钟，王学圻、薛白主演。影片以陕北黄土高原为场景：八路军文艺工作者顾青到乡下采集民歌，遇到女孩翠巧一家。镜头大量使用低机位固定长镜头，土塬占去画面大部分，人物压在下方一条窄带里；窑洞对话段落中，人物被墙与门框分割进画框。中国画与农民画里的"留白"在这里换成"留土"，土地成为画面主角。影片当年被视作影像语言的一次解放；保留意见是象征系统过于整齐，土地被等同于命运，人物容易变成符号。它与同期绘画争夺的是同一个问题：影像能不能脱离戏剧情节图解，把人和环境的位置关系本身作为内容。</p>
+<p><b>图注</b>：《黄土地》，1984，广西电影制片厂摄制，陈凯歌导演，张艺谋摄影；剧照或公映<a class="term" href="术语表.html#t-64">海报</a>。</p>
+<p><b>你去看的时候</b>：地平线压得多高；人物在画面中的纵向位置；门框与墙面如何切割人物。</p><figure><img src="终章_files/w78_zm-05_黄土地_剧照_1984.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-06"><div class="no">zm-06</div><h4>《红高粱》｜1987</h4>
+<p>彩色故事片，95 分钟，西安电影制片厂摄制，张艺谋导演，顾长卫摄影，改编自莫言中篇小说《红高粱》，巩俐、姜文主演。</p>
+<p>《红高粱》1987 年上映，西安电影制片厂摄制，张艺谋导演，顾长卫摄影，改编自莫言 1986 年发表的中篇小说《红高粱》，巩俐、姜文主演。影片在山东高密拍摄，颠轿、酿酒与伏击段落以高饱和红黄配色和横移、节奏化剪辑推进，动作被切成鼓点；结尾日食下的场面，颜色压过叙事。1988 年 2 月，影片获第 38 届柏林国际电影节金熊奖，是首部获该奖的亚洲电影。此后中国电影在国际电影节上被期待提供浓烈的东方图像；批评上的保留意见是形式强度盖过人物心理，民间生命力被提炼成一套可辨认的视觉符号。它与同期绘画争夺的是同一个问题：色彩与造型能不能先于故事成立，直接组织观众的观看。</p>
+<p><b>图注</b>：《红高粱》，1987，西安电影制片厂摄制，张艺谋导演；剧照或公映海报。</p>
+<p><b>你去看的时候</b>：主色用了哪几种红黄；横移镜头与剪辑节奏；人物与高粱地的比例。</p><figure><img src="终章_files/w79_zm-06_红高粱_剧照_1987.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-07"><div class="no">zm-07</div><h4>《流浪北京》｜1990</h4>
+<p>独立纪录片，约 70 分钟，吴文光导演、摄影、剪辑，拍摄于 1988 年夏至 1989 年底，1990 年完成。</p>
+<p>《流浪北京》（副标题《最后的梦想者》）1990 年完成，吴文光编导并摄制，约 70 分钟。拍摄从 1988 年夏天持续到 1989 年底，对象是五位从外地到北京的自由艺术家：作家张慈、摄影家高波、画家张大力与张夏平、戏剧导演牟森。他们租住圆明园附近的简易平房，没有北京户口和单位，收入没有保障，靠朋友接济和零星工作维持，同时继续写作、绘画、摄影和排戏。影片以跟随拍摄和访谈段落记录日常处境，没有旁白定论；后入选香港国际电影节、日本山形国际纪录片电影节等影展，被视为 1990 年代初较早的独立纪录片样本之一。它与同期绘画争夺的是同一个问题：镜头能不能把体制之外普通人的生存状态直接记录下来，而不提供既定的角色结论。</p>
+<p><b>图注</b>：吴文光，《流浪北京》（《最后的梦想者》），1990，独立纪录片，约 70 分钟；影片封面或放映海报。</p>
+<p><b>你去看的时候</b>：访谈段落的机位与景别；人物住处的空间条件；影片有没有旁白解说。</p><figure><img src="终章_files/w80_zm-07_流浪北京_海报_1990.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-08"><div class="no">zm-08</div><h4>《小武》｜1998</h4>
+<p>彩色故事片，16 毫米拍摄，约 105 分钟，贾樟柯编导，王宏伟主演，1998 年 2 月柏林国际电影节首映。</p>
+<p>《小武》1998 年完成，贾樟柯编导，王宏伟主演，16 毫米胶片拍摄，对白为山西话，约 105 分钟，取景于贾樟柯家乡山西汾阳。影片主人公是自称"干手艺活"的扒手小武，在小城拆迁与经商风气变化中游荡：找旧日同伴、陪歌女逛街、在澡堂练卡拉 OK，与已经成为纳税大户的"战友"相对无话。镜头贴近街巷、杂货铺与录像厅，段落按日常顺序铺开，不做情节高潮。影片 1998 年 2 月在柏林国际电影节首映，获青年论坛沃尔夫冈·斯道奖与亚洲电影促进联盟奖，后获法国南特三大洲电影节最佳影片金热气球奖。它把县城青年的边缘位置和小城的物质变化同时放进画面，是 1990 年代末独立剧情片的代表性作品之一。它与同期绘画争夺的是同一个问题：虚构叙事能不能回到具体城镇的具体人群，不把人物提炼成时代符号。</p>
+<p><b>图注</b>：贾樟柯，《小武》，1998，彩色故事片，16 毫米，约 105 分钟；剧照或公映海报。</p>
+<p><b>你去看的时候</b>：机位与人物的距离；街巷空间在段落中的比重；对白使用的方言。</p><figure><img src="终章_files/w81_zm-08_小武_海报_1998.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-09"><div class="no">zm-09</div><h4>《铁西区》｜2003</h4>
+<p>独立纪录片，三部分共约 545 分钟，王兵导演、摄影、剪辑，1999—2001 年拍摄，2003 年完成并展映。</p>
+<p>《铁西区》2003 年完成，王兵编导并摄影，1999 至 2001 年在沈阳铁西区拍摄，DV 素材约三百小时，剪成三部分：《工厂》约 240 分钟、《艳粉街》约 175 分钟、《铁路》约 130 分钟，全片九小时有余。《工厂》记录几家大型工厂最后阶段的劳动、休息、争执与拆除；《艳粉街》记录工人村平房区等待拆迁的日常；《铁路》记录连接厂区与外部路网的支线运输。影片以长镜头和现场声为主，不设旁白和评论，工人的聊天、抱怨和作息构成内容。作品后进入多个国际纪录片节展与机构收藏，被视为 2000 年代初较长篇幅独立纪录片的代表之一。它与同期绘画争夺的是同一个问题：长时间记录能不能呈现一个人群的处境，而不替他们下结论。</p>
+<p><b>图注</b>：王兵，《铁西区》，2003，独立纪录片，《工厂》《艳粉街》《铁路》三部分共约 545 分钟；影片剧照或展映海报。</p>
+<p><b>你去看的时候</b>：单镜头持续时长；现场声占比；三部分各自的空间类型。</p><figure><img src="终章_files/w82_zm-09_铁西区_展映海报_2003.jpg" alt="" loading="lazy"></figure></div>
+<h3>摇滚与中国的声音</h3>
+<div class="work hasimg" id="w-zm-10"><div class="no">zm-10</div><h4>1986.5.9 工体首唱《一无所有》｜1986</h4>
+<p>现场演出，1986 年 5 月 9 日，北京工人体育馆，"让世界充满爱"国际和平年百名歌星演唱会，崔健首唱《一无所有》。</p>
+<p>1986 年 5 月 9 日，"让世界充满爱"国际和平年百名歌星演唱会在北京工人体育馆举行，崔健作为演出者之一登台，首唱自己词曲的《一无所有》。据当时报道，他穿一件旧军装式上衣，一只裤脚挽起，怀抱吉他，乐队伴奏下唱出"我曾经问个不休，你何时跟我走"。此前内地舞台的歌曲以抒情独唱、民族唱法和集体演唱为主，这首作品的节奏、演唱方式和口语化歌词都不属于既有曲目范围；台下掌声、口哨与呼喊在第一段副歌后起来，通过电视收看的观众反应同样强烈。</p>
+<p>这场演出后来被反复叙述为内地摇滚乐公开亮相的场合。需要分清：当时并没有"摇滚"这一统一标签，曲目、乐队和听众都是在演出之后才被归入这一叙述；'85 新潮的群体宣言与摇滚现场一样，都是"先有现场、后有命名"。《一无所有》1989 年收入崔健首张专辑；1988 年 7 月《人民日报》文艺版以头条位置刊发讨论崔健作品的文章，是摇滚乐歌手较早进入内地主流媒体报道的一次。它与同期绘画争夺的是同一个问题：个人的处境和情绪能不能不经单位与宣传口径，直接成为公开舞台上的表达。</p>
+<p><b>图注</b>：1986 年 5 月 9 日北京工人体育馆"让世界充满爱"百名歌星演唱会，崔健演唱《一无所有》；演出档案照片。</p>
+<p><b>你去看的时候</b>：演出场合的阵容性质；演唱者装束与乐队配置；曲目在当时曲目中的位置。</p><figure><img src="终章_files/w83_zm-10_崔健一无所有工体_档案_1986.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-11"><div class="no">zm-11</div><h4>《新长征路上的摇滚》专辑与巡演｜1989</h4>
+<p>唱片专辑，1989 年 2 月发行，中国旅游声像出版社磁带版，崔健与 ADO 乐队合作，九首曲目；海外版名《一无所有》。</p>
+<p>1988 年 1 月，崔健在北京中山音乐堂举办第一次个人演唱会；1989 年 2 月，首张个人专辑《新长征路上的摇滚》由中国旅游声像出版社以磁带发行，与 ADO 乐队合作，收录《新长征路上的摇滚》《不是我不明白》《从头再来》《假行僧》《花房姑娘》《出走》《一无所有》等九首曲目，全部由崔健创作，海外版本专辑名改为《一无所有》。1989 年 3 月，崔健在北京展览馆举办同名个人演唱会；此后两年间，作品通过磁带翻录和高校、场馆演出向外地传播，观众以高校学生、文艺青年和城市青年为主。专辑把北方民歌曲调、唢呐等民间乐器与摇滚节奏、口语演唱结合，歌词写个人困惑、出走和爱情，不采用集体颂歌的结构。</p>
+<p>据当时乐评记述，这张专辑被听众当作一代人情绪的出口；讨论也集中在演唱方式与歌词的直白程度上。专辑销量与各地巡演票价缺少完整公开账目，这里不写具体数字。它与同期绘画争夺的是同一个问题：唱片作品能不能直接承载个人经验，而不承担既定的题材任务。</p>
+<p><b>图注</b>：崔健与 ADO 乐队，《新长征路上的摇滚》，1989，磁带专辑（盒带与歌词插页藏品），中国旅游声像出版社；海外版名《一无所有》。</p>
+<p><b>你去看的时候</b>：专辑曲目构成；民间乐器与节奏配置；磁带装帧的年代特征。</p><figure><img src="终章_files/w84_zm-11_新长征路上的摇滚_磁带装帧_1989.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-12"><div class="no">zm-12</div><h4>1989—1992 转入小场地与打口带传播｜1989—1992</h4>
+<p>传播与演出时段，1989—1992 年，内地城市小场地、歌舞厅与翻录磁带、打口带渠道。</p>
+<p>这一阶段大型公开演出机会减少，摇滚乐队转入高校礼堂、小剧场、歌舞厅和酒吧一类场地，演出场次和观众规模都有限。传播主要不靠正式发行：爱好者之间互相翻录磁带，节目单、手抄歌本和杂志文章补充曲目信息；1992 年前后，国外唱片店清仓报废的磁带、唱片以工业废品名义运入沿海城市，被钻孔或切口处理过的"打口带""打口碟"低价流入音像店和地摊，部分曲目在切口未伤及磁带的情况下可以播放。广东沿海成为这类音像制品的集散地之一，再通过寄售、邮寄和旅行带往内地城市。</p>
+<p>这一阶段的乐队信息多靠参与者回忆和后来的乐评整理，完整演出记录和票房账目未见系统留存。打口带同时承担了教材功能：爱好者从中听到国外摇滚、朋克和民谣的唱片版本，再回到自己的排练房模仿编曲和音色。传播路径的事实（翻录、打口、小场地）有较多口述与刊物记录；具体某场演出的人数、收入和处理经过，核不到完整记录的，本节不作陈述。它与同期绘画争夺的是同一个问题：作品在正式机构渠道之外，能不能靠翻录和小范围现场维持一条自己的脉络。</p>
+<p><b>图注</b>：1990 年代初翻录磁带与打口带流通场景，音像店或地摊陈列；文献照片或藏品档案。</p>
+<p><b>你去看的时候</b>：磁带切口位置与可播放段落；翻录带标签的手写方式；售卖场地的类型。</p><figure><img src="终章_files/w85_zm-12_打口带唱片陈列_档案_1990s.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-13"><div class="no">zm-13</div><h4>1994.12.17 香港红磡"摇滚中国乐势力"｜1994</h4>
+<p>演唱会，1994 年 12 月 17 日晚 8 点，香港红磡体育馆，窦唯、张楚、何勇与唐朝乐队，魔岩文化策划。</p>
+<p>1994 年 12 月 17 日晚 8 点，"摇滚中国乐势力"演唱会在香港红磡体育馆举行，窦唯、张楚、何勇与作为嘉宾的唐朝乐队演出，节目长约三个半小时。这场演出由魔岩文化策划，张培仁等推动；同年魔岩为窦唯、张楚、何勇分别推出个人专辑，宣传口径称"中国新音乐的春天"，三人后被并称为"魔岩三杰"。演出前三人在北京演过一场，状态与香港现场不同；红磡现场坐满香港观众与各地媒体，据事后报道，观众站立、欢呼和跺脚的反应超出当地演出惯例，次日港台报纸以较大版面报道。</p>
+<p>内地乐迷通过录像带、翻录磁带和后来的碟片回看这场演出，常把它当作 1990 年代摇滚的分水岭。后来的复盘指出两点：其一，这场演出被事后叙述神化，部分盛况描述来自乐迷记忆；其二，它依赖唱片公司、跨港演出安排和媒体包装，不是纯粹自发的现场。专辑在半年内正版销量据称近四十万张，盗版数倍于此，具体数字以当时唱片公司公布为准。它与同期绘画争夺的是同一个问题：一支地方乐队能不能进入商业演出体系，同时保留现场的对抗性。</p>
+<p><b>图注</b>："摇滚中国乐势力"演唱会，1994 年 12 月 17 日香港红磡体育馆，窦唯、张楚、何勇、唐朝乐队；演出海报或实况唱片封面。</p>
+<p><b>你去看的时候</b>：演出阵容与嘉宾次序；海报上的乐队名称与日期；录像记录的画质与机位。</p><figure><img src="终章_files/w86_zm-13_摇滚中国乐势力红磡_唱片封面_1994.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-14"><div class="no">zm-14</div><h4>1990 年代中后期乐队现场与"地下"标签｜1995—1999</h4>
+<p>小场地演出时段，北京及各地酒吧、俱乐部与音乐节，舌头、痛苦的信仰（痛仰）等乐队。</p>
+<p>1990 年代中后期，一批新乐队在小场地成形。舌头乐队 1994 年始于新疆，1997 年 2 月在乌鲁木齐组成阵容，同年 9 月赴北京；1998 年参加广州独立音乐节，后在北京与崔健"子曰"等同台，被当时媒体称作现场表现较强的新生代乐队之一。痛苦的信仰（痛仰）1999 年 6 至 7 月在北京成立，成员多为迷笛音乐学校学生，9 月在北大附近的 Everyday 酒吧首演，排练一个月后演出七首作品；2001 年签约嚎叫唱片，录制首张专辑《这是个问题》。同期北京树村一带聚居着夜叉、舌头、声音碎片、诱导社等近二十支乐队，排练、借宿和演出互相穿插。</p>
+<p>演出场地是酒吧、俱乐部和临时音乐节：北京有嚎叫俱乐部、D-22 一类据点，门票据当时记录在十元到三十元上下；观众以本地乐迷、学生和在京文艺青年为主，名单靠海报、口耳相传和杂志专栏流传。这一阶段"地下"不是正式分类，而是对场地、发行和观众位置的描述：乐队不在主流发行渠道内，现场是作品被听到的主要场合。它与同期绘画争夺的是同一个问题：边缘群体能不能在小场地里形成自己的观众和评价，而不必先进入机构展览。</p>
+<p><b>图注</b>：1990 年代中后期北京小场地乐队演出，舌头、痛苦的信仰等；俱乐部手绘海报或现场档案照片。</p>
+<p><b>你去看的时候</b>：海报手绘方式与票价标注；场地容量与站位；观众与舞台的距离。</p><figure><img src="终章_files/w87_zm-14_迷笛音乐节乐队现场_档案_2000.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-15"><div class="no">zm-15</div><h4>2000 年后音乐节规模化与万青 2010 专辑｜2000—2010</h4>
+<p>音乐节系列与唱片专辑；迷笛音乐节 2000 年首届，万能青年旅店同名专辑 2010 年 10 月独立发行。</p>
+<p>2000 年 4 月 30 日至 5 月 1 日，第一届迷笛音乐节在北京迷笛音乐学校院内举行，最初是学校内部的汇报演出，几支乐队、数百观众；2004 年第五届迷笛走出校园，在北京石景山雕塑公园举办，此前几届免票，2005 年起进入门票阶段。2007 年首届摩登天空音乐节在北京海淀公园举行，2009 年首届草莓音乐节在北京通州运河公园举办，户外音乐节向多城市扩散，舞台、市集和餐饮成为固定模块，观众从核心乐迷扩展到城市休闲人群。</p>
+<p>唱片这条线随后补上来。万能青年旅店 1996 年前身在石家庄成立，2002 年改用现名；2010 年 10 月 26 日独立发行首张同名专辑《万能青年旅店》，在主唱董亚千家中排练、录制，收录《杀死那个石家庄人》《十万嬉皮》《秦皇岛》等曲目，编曲加入小号、萨克斯等管乐。专辑获第 11 届音乐风云榜最佳摇滚新人、最佳摇滚专辑与最佳摇滚歌曲奖，2011 年获华语音乐传媒大奖最佳乐队。从 1990 年代依赖现场传播，到 2010 年前后以唱片作品被反复收听，乐队的完成方式从现场回到了唱片。它与同期绘画争夺的是同一个问题：边缘音乐能不能经过规模化演出和唱片制作进入大众收听范围，同时保留自己的题材处理。</p>
+<p><b>图注</b>：万能青年旅店，《万能青年旅店》，2010，同名唱片专辑封面；石家庄乐队，独立发行。</p>
+<p><b>你去看的时候</b>：专辑管乐编配；录制条件的简陋痕迹；曲目与工业城市题材的对应。</p><figure><img src="终章_files/w88_zm-15_万能青年旅店_专辑封面_2010.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-16"><div class="no">zm-16</div><h4>谭盾《九歌》与实验音乐｜1989</h4>
+<p>仪式歌剧《九歌》，1989 年作曲，1989 年 5 月 12 日纽约 Pace Downtown Theatre 首演，谭盾作曲并指挥。</p>
+<p>谭盾 1986 年赴美攻读作曲，此前在国内写室内乐。《九歌》1989 年作曲，同年 5 月 12 日在纽约首演。作品以屈原《九歌》为底本，归入仪式歌剧一类：素材取自楚地民歌、戏曲与民间器乐，用中西乐器和自制陶质乐器；演员与舞者在框架内即兴。</p>
+<p>两者与摇滚争的是同一件事：声音能不能不靠歌词叙事和既定曲式表意。摇滚走现场演唱，实验音乐走作曲与声音材料。它与同期绘画争夺的是同一个问题：脱离题材图解之后，声音材料本身能不能成为作品内容。</p>
+<p><b>图注</b>：谭盾，《九歌》，1989，仪式歌剧，四位独唱、合唱与舞蹈，纽约首演；演出档案照片或节目单。</p>
+<p><b>你去看的时候</b>：乐器组合中自制陶乐器的位置；演唱者与舞蹈者的关系；文本取自《九歌》的段落。</p><figure><img src="终章_files/w89_zm-16_谭盾九歌_演出记录_1989.jpg" alt="" loading="lazy"></figure></div>
+<h3>磁带、短波与港台的声音</h3>
+<p>摇滚是"自己造出来的现场"，港台是"外面传进来的录音"，两者在 1980 年代中期的同一个卡座里相遇，形成内地流行音乐的听觉底子。本节三件卡沿唱片传播的顺序排列：先有经磁带和短波进入的港台歌曲，再有两条并行的词曲脉络，最后是 1990 年代末以后盗版、选秀、KTV 与 MP3 叠加的收听条件。</p>
+<div class="work hasimg" id="w-zm-17"><div class="no">zm-17</div><h4>邓丽君与"靡靡之音"争论｜1978—1982</h4>
+<p>传播时段与评论事件，1978 年前后至 1980 年代初，内地翻录磁带、短波电台；1979 年流行音乐讨论会。</p>
+<p>1978 年前后，邓丽君的歌曲经南方沿海带入境的磁带、互相翻录的卡带和短波电台收听进入内地城市青年的圈子。此前日常收听以革命歌曲、民族唱法和电影插曲为主，气声唱法、抒情乐句和爱情题材的歌词构成陌生的听感；大学校园和青年职工中出现翻录、传抄歌词和私下讨论。</p>
+<p>评论一侧的批评从 1979 年起集中出现。据当时刊物与会议记录，中国音协相关讨论会（西山会议）把以邓丽君为代表的港台歌曲称作"黄色歌曲""靡靡之音"，认为其情调颓废、趣味低下；同期李谷一为电视片《三峡传说》演唱的《乡恋》因借鉴气声唱法，也被归入同类批评。1982 年配合批评声音出版《怎样鉴别黄色歌曲》一类小册子。电台与正式渠道不播放，禁令式的批评反而促使磁带在私下流传，出现委托沿海亲友、海员带磁带的传播路径。</p>
+<p>这一争论是当时音乐评论与管理口径的事件，具体处分、查抄范围和各年份政策文件，本节只陈述有刊物记录的部分，不复述传言。1990 年代以后港台流行歌曲通过正版引进、录像带和电视晚会逐步进入公开渠道。它与同期绘画争夺的是同一个问题：外来的抒情方式能不能进入本地日常听觉，私人情感有没有公开表达的位置。</p>
+<p><b>图注</b>：邓丽君演唱专辑磁带封面或 1980 年代初翻录卡带藏品；文献页或音像档案。</p>
+<p><b>你去看的时候</b>：磁带标签是原版还是手写翻录；歌曲题材与唱法；评论小册子的出版年代。</p><figure><img src="终章_files/w90_zm-17_邓丽君磁带卡带_藏品_1980s.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-18"><div class="no">zm-18</div><h4>粤语流行与台湾民歌两条线｜1975—1990 年代</h4>
+<p>两条并行脉络，1975 年至 1990 年代，经磁带、录像带进入内地。</p>
+<p>进入内地的港台流行音乐实际是两条并行线索。台湾一线从校园民歌运动开始：1975 年 6 月 6 日，杨弦与胡德夫在台北中山堂举办"现代民谣创作演唱会"，杨弦为余光中《白玉苦瓜》集中的诗作谱曲；1976 年前后，李双泽在校园演唱场合提出"唱自己的歌"，以可口可乐和洋文歌发问自己的歌曲在哪里，胡德夫、杨弦、李双泽后被并称为民歌运动的早期代表。1980 年代初，侯德健、罗大佑、李泰祥、李寿全等把社会关怀和编曲复杂度带入民歌脉络，校园歌曲与城市民谣先后成型。</p>
+<p>粤语流行一线以香港乐坛为中心：许冠杰把市民生活题材写入粤语歌曲，谭咏麟、张国荣、梅艳芳构成 1980 年代歌坛的主要阵容，Beyond 等乐队把吉他摇滚带入粤语流行；电视剧主题曲、电影插曲和演唱会唱片通过磁带、录像带和电视节目进入内地听众。两条线题材不同：民歌一线强调自作词曲和本土经验，粤语一线依赖唱片工业、影视联动和舞台包装。内地听众接触到的先是唱片，词曲作者、录音室制作和歌手形象多数在事后才被了解。它与同期绘画争夺的是同一个问题：经过唱片工业过滤的形象，怎样在本地听众那里被重新理解和模仿。</p>
+<p><b>图注</b>：1980 年代台湾民歌与粤语流行唱片、磁带陈列；藏品封面拼版或文献页。</p>
+<p><b>你去看的时候</b>：两条线的曲目来源（校园、影视）；磁带版本是原版还是引进版；编曲配器的差别。</p><figure><img src="终章_files/w91_zm-18_港台流行磁带陈列_藏品_1980s.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-19"><div class="no">zm-19</div><h4>盗版卡带、选秀、KTV、MP3 与周杰伦｜1997—2005</h4>
+<p>传播与产业时段，1990 年代末至 2000 年代；周杰伦首张专辑《Jay》2000 年 11 月发行。</p>
+<p>1990 年代末，内地城市的音乐传播渠道开始多层叠加。盗版卡带和 VCD 在音像店、地摊和集市流通，曲目与港版、台版唱片同步滞后不多；卡拉 OK 厅和 KTV 普及，听众从被动收听转为跟着曲目演唱，歌词记忆成为流行音乐的参与方式。2000 年前后 MP3 文件和网络下载进入日常，磁带、CD 之外出现第一条数字化传播路径；2004 年起电视选秀节目把普通参赛者推上屏幕，演唱能力和观众投票成为新的成名机制。</p>
+<p>唱片制作一侧，周杰伦 2000 年 11 月 6 日由 BMG 台湾发行首张同名专辑《Jay》，十首曲目，他本人作曲并制作，方文山、徐若瑄等参与作词，曲风融合 R&amp;B、嘻哈、古典与华语抒情；《可爱女人》《星晴》《龙卷风》等曲目随后经磁带、CD、网络下载和 KTV 翻唱扩散到内地。陶喆 1997 年同名专辑、王力宏等同期制作人把节奏与编曲更新带入华语流行，周杰伦之后成为 2000 年代唱片工业的主要名字之一。</p>
+<p>这一阶段的变化是收听条件的变化：作品先以盗版或数字文件到达听众，正版购买、现场演出和粉丝组织在后。传播速度快过版权清理，盗版与正版长期并存；具体销量和下载量缺少可靠公开统计，本节不写数字。它与同期绘画争夺的是同一个问题：在复制成本趋近于零的条件下，作品依靠什么被辨认、被记住。</p>
+<p><b>图注</b>：周杰伦，《Jay》，2000，首张同名唱片专辑封面，BMG 台湾发行；1990 年代末卡带、KTV 与 MP3 传播场景文献。</p>
+<p><b>你去看的时候</b>：专辑曲风与配器；传播载体的年代次序；选秀节目与唱片工业的衔接方式。</p><figure><img src="终章_files/w92_zm-19_周杰伦Jay_专辑封面_2000.jpg" alt="" loading="lazy"></figure></div>
+<h3>摄影</h3>
+<div class="work hasimg" id="w-zm-20"><div class="no">zm-20</div><h4>四月影会 1979 首展｜1979</h4>
+<p>民间摄影团体展览，1979 年 4 月 1 日开幕，北京中山公园兰室，"自然·社会·人——四月影会第一回展"。</p>
+<p>四月影会由王志平、李晓斌等人发起，成员多为 1970 年代后期在各地自发从事纪实拍摄的青年摄影者。1979 年 4 月 1 日，"自然·社会·人——四月影会第一回展"在北京中山公园兰室开幕，展期约二十五天，售票观众以统计计七万六千余人次。展览不收统一题材规定，作品拍普通人、街巷、风景和日常状态，脱离宣传图解式的主题构图。这是 1949 年以后较早由民间摄影团体自发组织、公开售票的摄影展览之一；此后第二回、第三回展接续举办，1985 年后相关成员转入"现代摄影沙龙"。它与同期绘画争夺的是同一个问题：镜头能不能不替标准形象服务，回到具体的人与日常环境。</p>
+<p><b>图注</b>：四月影会第一回展中山公园兰室门前观众与"自然·社会·人"横幅，1979 年 4 月，黑白档案照片。</p>
+<p><b>你去看的时候</b>：合影者着装年代；展览借用公园厅堂的方式；展品尺寸与悬挂方式。</p><figure><img src="终章_files/w93_zm-20_四月影会首展门前_档案_1979.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-21"><div class="no">zm-21</div><h4>解海龙《希望工程》系列｜1991</h4>
+<p>纪实摄影系列，1991 年起拍摄；代表件《我要读书》（俗称《大眼睛》），1991 年 4 月，安徽金寨，主人公苏明娟。</p>
+<p>解海龙自 1990 年起关注农村儿童上学问题，1991 年 4 月在安徽金寨县桃岭乡一所小学拍下《我要读书》：一年级学生苏明娟手握铅笔抬头望向黑板，头发蓬乱，眼神直视镜头，黑白照片。希望工程由共青团中央、中国青少年发展基金会 1989 年发起，救助贫困地区失学少年；1992 年 4 月，基金会新闻发布会向媒体分发解海龙拍摄的约两千张贫困地区教育题材照片，《我要读书》后被用作希望工程宣传照片。据后来记述，解海龙用约十年时间走访 26 个省份、128 个县级地区，拍摄上万张照片。</p>
+<p>这件作品的争议与纪实摄影的伦理问题相连：被拍摄者的形象被长期用于公益宣传，个人肖像与公共议题之间的授权和边界，后来被反复讨论。它与同期绘画争夺的是同一个问题：纪实影像能不能推动具体的社会议题，同时保留被拍摄者的位置。</p>
+<p><b>图注</b>：解海龙，《我要读书》（"大眼睛"），1991 年 4 月，安徽金寨，黑白纪实摄影，主人公苏明娟；希望工程宣传照片版本。</p>
+<p><b>你去看的时候</b>：铅笔与手部位置；教室光线与背景；肖像与宣传用途的关系。</p><figure><img src="终章_files/w94_zm-21_解海龙我要读书大眼睛_1991.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-zm-22"><div class="no">zm-22</div><h4>王庆松观念摄影｜1999—2000</h4>
+<p>观念摄影，王庆松；代表件《拿来千手观音系列之一》1999，《老栗夜宴图》2000，C-print 长卷。</p>
+<p>王庆松 1966 年生，1991 年毕业于四川美术学院，1993 年到北京，曾住圆明园画家村，1996 年以前画油画，其后转向摄影。1997 至 1999 年间，他的作品摄影与计算机合成参半，是国内较早使用数字合成的艺术家之一。《拿来千手观音系列之一》（1999）以千手观音打坐姿态为框架，手中持有大哥大、美钞、CD、香烟等当时商品；《老栗夜宴图》（2000）为 C-print 长卷，30×240 厘米，挪用五代顾闳中《韩熙载夜宴图》的夜宴结构，请来批评家栗宪庭、当代艺术家与群众演员摆拍，当代女子、可乐雪碧与俗艳陈设替换原画仕女珍馐。</p>
+<p>作品以大场景摆拍和群像构造情境，讽刺消费文化与传统符号的并置；后进入国内外机构收藏与当代摄影回顾展。它与同期绘画争夺的是同一个问题：摄影能不能像绘画一样构造摆拍情境，用图像组织社会评论，而不只是记录现成现实。</p>
+<p><b>图注</b>：王庆松，《老栗夜宴图》，2000，C-print，30×240 厘米，观念摄影长卷；挪用《韩熙载夜宴图》构图。</p>
+<p><b>你去看的时候</b>：长卷分段叙事结构；人物摆拍状态；商品符号在画面中的位置。</p><figure><img src="终章_files/w95_zm-22_王庆松老栗夜宴图_2000.jpg" alt="" loading="lazy"></figure></div>
+<h2 id="s5">五　事件与反响</h2>
+<h4>厦门达达焚烧作品｜1986 年 11 月</h4>
+<p>《厦门达达现代艺术展》1986 年 9 月 28 日至 10 月 5 日在厦门文化宫举行，十三位参展人，作品包括绘画、实物与装置（见 z2-13）。11 月 20 日成员决定焚烧作品，23 日将展出作品搬到宫外新艺术广场集中烧毁；刚下过雨，土场泥泞。黄永砯用石灰在地面写下"达达死了""不消灭艺术生活不得安宁"等字样，林嘉华以黑体字写立幅"达达展在此结束"；大火在白粉画成的圈内点燃，立幅同时烧毁。事后黄永砯撰《焚烧宣言》，在《中国美术报》发表，另撰《厦门达达——一种后现代？》。</p>
+<p>在场与反应分几层。11 月 17 日《中国美术报》头版头条刊出黄永砯文章，配发凡荻评论《厦门达达晚来风急》及作品、场景图片；据参与者回忆，厦大艺术学院曾用校车接教师到群艺馆看展；11 月 29 日晚，成员应厦大美术系、新闻系学生会之邀座谈。本地美术界有动静，社会层面关注有限，据参与者回忆，普通观众对这类作品缺乏判断依据。原定在《美术》1987 年第 1 期刊出的组稿，在当时文化系统自查整顿中被全部撤下。焚烧之后，部分参与者不再从事艺术，群体内部对继续创作还是彻底取消作品，态度分化。</p>
+<p>这件事提出的问题是：作品离开美术馆、被作者亲手销毁之后，还算不算作品；当成品随大火消失，行动、宣言与档案照片中哪一部分承担作品身份。这件事改变了什么：它把"作品能否被创作者取消"推到明面，此后<a class="term" href="术语表.html#t-02">前卫</a>实践中，行动、文本与档案记录开始与成品并列进入作品的定义。</p>
+<figure><img src="终章_files/f96_z2-13_厦门达达_焚烧现场广场_1986.jpg" alt="" loading="lazy"><figcaption>厦门达达成员，焚烧作品现场，1986 年 11 月 23 日，厦门新艺术广场；双联档案照片，地面白粉书写宣言与"达达展在此结束"立幅，摄影者未详。</figcaption></figure>
+<figure><img src="终章_files/f97_zz-05_天书_展场.jpg" alt="" loading="lazy"><figcaption>徐冰，《天书》（全称《析世鉴——世纪末卷》），1987—1991，伪汉字活字版印制线装书、长卷与装置；本图为后续展陈版本的现场照，多机构分藏。</figcaption></figure>
+<figure><img src="终章_files/f98_z3-01_中国现代艺术展_标志海报_1989.jpg" alt="" loading="lazy"><figcaption>《中国现代艺术展》标志"不许掉头"图形与 CHINA/AVANT-GARDE 字样档案照片，1989 年 2 月，北京中国美术馆；摄影者未详。</figcaption></figure>
+<div class="gal g2"><div class="galnote">1988—1989 年展场与文献档案</div><figure class="gi"><img src="终章_files/g99_0_zz-09_天书伪汉字书页_原作照_1988.jpg" alt="" loading="lazy"><figcaption>徐冰，《天书》线装书页伪汉字近景，原作照，M+ 藏品页</figcaption></figure><figure class="gi"><img src="终章_files/g99_1_zz-10_现代艺术展现场_档案_1989.jpg" alt="" loading="lazy"><figcaption>1989 年 2 月中国现代艺术展展厅内，档案照片，着制服人员在场</figcaption></figure></div>
+<h4>后感性展与上海双年展外围展｜1999—2000</h4>
+<p>1999 年 1 月 8 日至 9 日，吴美纯、邱志杰策划的"后感性：异形与妄想"在北京芍药居一处公寓地下室举行（见 zz-11 展手记）。展览提前一晚以电话通知，不设公开广告；阚萱拍摄布展过程纪录片；画册印制一千册，当天送出七百多册。参展约二十位青年艺术家，媒介含录像装置、装置与现场行为；序言分"异形"与"妄想"两类，指向身体问题与精神症候。2000 年 11 月第三届上海双年展"海上·上海"在上海美术馆开幕，十八个国家和地区六十七位艺术家带来三百余件作品，装置与影像进入官方展线。展期前后另有非官方外围展，冯博一、艾未未策划的"不合作方式"在上海一处仓库空间举行，参展四十余位艺术家；据当时记述，闭幕前被关闭。</p>
+<p>后感性到场者多为圈内相互通知，作品材料的刺激性在理论界引发关于行为与装置底线的争论；双年展期间海外美术馆长、评论人与媒体到场，外围展与主展被同期对照观看。外围作品不进入官方图录，靠画册、录像与档案留存。</p>
+<p>这件事打开的问题是：官方展线接纳装置与影像之后，独立空间与外围展还承担什么位置；地下室、仓库这类非展厅空间如何成为展场；展览机制变化与媒介变化如何互相推动。这件事改变了什么：行为与装置从场外自办逐步进入双年展与美术馆的正式展线，民间外围展同时保留另一条不合作的通道，展览格局由此分成体制内与野生两侧并行。</p>
+<figure><img src="终章_files/f100_zz-11_后感性异形与妄想_手稿_1999.jpg" alt="" loading="lazy"><figcaption>邱志杰、吴美纯策划，《后感性：异形与妄想》展手记，1999，手写"异形""妄想"条目与身体线条草图，手稿文献页；北京芍药居展场档案。2000 年"不合作方式"外围展未见公开可授权的现场图，暂缺图。</figcaption></figure>
+<h2 id="s6">六　行为艺术：身体作为现场</h2>
+<h4>朱发东《寻人启事》｜1993</h4>
+<p>1993 年，朱发东在昆明实施《寻人启事》（z3-05）。他把自己的照片、出生年月与个人信息排成寻人启事，复印数千份，张贴在火车站、电线杆与人流密集的墙面，一面墙曾贴三百余张；复印件随后寄往北京，并托人带到国外张贴。启事寻找的对象就是他自己。</p>
+<p>现场反应据艺术家访谈与当时报道复原。张贴时常有路人围看，造成短暂拥堵，有便衣人员上前询问并要求离开；本地报社前来采访并刊登，云南电视台等媒体此前已采访过他 1992 年的三人联展。批评家王林在《江苏画刊》撰文讨论这件作品；1994 年，作品收入艾未未、徐冰、曾小俊策划、冯博一编辑的《黑皮书》，此后被多种行为艺术年表著录。路人多把它当作真实启事查看，在不知作者身份的情况下议论张贴者是什么人。</p>
+<p>作品打开的问题是：自我失踪与自我寻回如何借助街头广告形式呈现；艺术家个人在城市人流中的可见性由什么决定；印刷品、张贴位置与观看者的误读如何共同构成作品。当一张寻找自己的启事贴满街头，被找到的究竟是这个人，还是一个可以被公开张贴的身份？</p>
+<h4>朱发东《此人出售，价格面议》｜1994</h4>
+<p>1994 年 5 月，朱发东到北京，延续《寻人启事》的自我设定，实施《此人出售，价格面议》（z3-06）。他穿一件蓝色中山装，背后缝一块亲手书写的帆布片，上书"此人出售，价格面议"，手提深色公文包，行走于街头、公共场所、美术馆周边与劳务市场，前后持续约一年，在北京出现约二三十次；帆布片在昆明写好，中山装购于昆明。</p>
+<p>路上行人围上来询问："你出售自己吗？""你会干什么？""看你这么瘦。"他以对话应答，说明这件事无法成交，只呈现一种观念。据艺术家访谈，在东四一带曾有便衣人员例行盘问其身份与包内物品；一次被带往派出所核查，确认无异常后放行。作品依靠照片记录；那件蓝色中山装后被国外收藏者购藏。1997 年他另起"生活方式"计划，以计时受雇的方式把出售的时间分段落实。</p>
+<p>作品打开的问题是：人的身体与劳动能否被标价、被估价；艺术家把自身放入商品格式，对应市场化加速的处境；街头对话与围观如何成为作品材料。把自己挂到"出售"的牌子上之后，议价的人到底在买一件商品，还是在照见自己看待他人的方式？</p>
+<h4>张洹《十二平方米》｜1994</h4>
+<p>1994 年 5 月 31 日下午 2 时，气温约三十二摄氏度，张洹进入东村（大山庄）一间十二平方米的公共厕所，周身涂抹蜂蜜与鱼腹腥液，端坐约六十分钟，苍蝇聚集于全身（z3-02）。事先他曾用两片纸板，分别涂蜂蜜与腥液放在院中试验，观察引蝇情况；实施时请来摄影师荣荣与录像师记录。结束后他走进附近湖水洗去身上附着物。</p>
+<p>过程没有安排公开观众。其间有村民进来用厕，发现有人端坐其中，既尴尬又惊讶，惊慌退出后骂街；据荣荣回忆，他戴了口罩，混杂的腥臭仍难以忍受，靠忍耐完成拍摄。作品当时只在圈子内通过照片与录像流传，未进入公开展出渠道；记录照片后部分入藏 M+、纽约大都会等机构，并被多种行为艺术史著作与画册用作东村身体实践的代表图像。</p>
+<p>作品打开的问题是：聚居环境中被忽视的日常空间如何成为材料；身体承受力与环境污秽之间是什么关系；一次性现场如何依靠照片、录像转化为可收藏、可进入图录的作品。当身体被放进最不适的日常空间，留下来的是承受的证据，还是观看者对自身处境的辨认？</p>
+<div class="note"><p>缺图：作品/-</p></div>
+<div class="note"><p>缺图：作品/-</p></div>
+<figure><img src="终章_files/f103_z3-04_芬马六明_女妆记录_1993.jpg" alt="" loading="lazy"><figcaption>马六明，《芬·马六明》，1993，行为摄影，120×79 厘米，北京泰康美术馆藏；本图为着装记录，裸体画面不取用。</figcaption></figure>
+<figure><img src="终章_files/f104_z5-05_孙原彭禹_犬勿近现场_2003.jpg" alt="" loading="lazy"><figcaption>孙原、彭禹，《犬勿近》，2003，现场行为记录，约七分钟影像；2003 年北京今日美术馆《二手现实》展现场，现场记录照片。</figcaption></figure>
+<div class="gal g3"><div class="galnote">三件早期现场的记录照片</div><figure class="gi"><img src="终章_files/g105_0_z3-05_寻人启事_张贴现场_1993.jpg" alt="" loading="lazy"><figcaption>朱发东，《寻人启事》，1993，昆明街头张贴现场，行为记录照片</figcaption></figure><figure class="gi"><img src="终章_files/g105_1_z3-06_此人出售_街头行走_1994.jpg" alt="" loading="lazy"><figcaption>朱发东，《此人出售，价格面议》，1994，北京街头行走记录照片</figcaption></figure><figure class="gi"><img src="终章_files/g105_2_z3-09_洗河_洗冰现场_1995.jpg" alt="" loading="lazy"><figcaption>尹秀珍，《洗河》，1995，成都府南河边冰块堆与红桶，行为现场记录照片</figcaption></figure></div>
+<h2 id="s7">七　五栏对位表</h2>
+<div class="tw"><table class="tbl"><tr><th>年份</th><th>中国现场</th><th>同时期西方／日本</th><th>同一问题的两种答法</th><th>差在哪里</th></tr><tr><td>1979</td><td>星星美展、无名画会、四月影会在场外自找展场与观众</td><td>西方：观念艺术已进入美术馆与批评的整理叙述；日本：具体派、物派等战后前卫由现场转入回顾与收藏</td><td>作品不经官方评审，能不能被公众看见</td><td>中国先争展出权，西方先争艺术定义权，所处机构位置相反</td></tr><tr><td>1980—1981</td><td>《父亲》《西藏组画》以普通人与日常经验进入青年美展和毕业展</td><td>西方：新表现主义在画廊与市场登场；日本：战后绘画的题材与语言整理持续</td><td>绘画还要不要以人和现实经验为对象</td><td>中国争题材的合法性，西方争绘画媒介在观念艺术之后是否仍然成立</td></tr><tr><td>1985—1986</td><td>北方群体理性绘画、谷文达文字水墨、红色幽默与各地群体结社，《美术思潮》《中国美术报》集中刊发讨论</td><td>西方：后现代主义与新绘画并行，波普与新表现主义同时在市场流通；日本：都市消费社会进入美术视野</td><td>绘画语言要不要脱离题材抒情与叙事图解</td><td>中国以群体宣言和理论讨论先行，西方由画廊、批评与收藏网络驱动，组织方式不同</td></tr><tr><td>1986—1987</td><td>厦门达达焚烧作品、洗衣机搅拌水墨等动作现场</td><td>西方：达达、激浪派与观念艺术的历史已被图录和美术馆整理，现成品与动作作为既有方法被引用；日本：影像与装置进入创作视野</td><td>现成品、动作和文本能不能代替成品绘画</td><td>中国把这些方法当作新事物较早一批试用，西方是在已制度化的观念脉络里再选择</td></tr><tr><td>1988</td><td>张培力《30×30》、丁乙《十示》、徐冰复数系列</td><td>西方：录像与装置作为成熟媒介进入双年展和画廊体系；日本：影像、装置创作在亚洲展脉中获得位置</td><td>时间、重复与符号能不能成为绘画之外的材料</td><td>中国媒介实验缺少配套的放映、收藏与批评渠道，作品多靠档案留存；西方记录与收藏链条相对完整</td></tr><tr><td>1989</td><td>中国现代艺术展，作品、展场约定与现场处置同时构成边界</td><td>西方：冷战末期国际双年展体系成型，身份与地域问题进入策展议题</td><td>一场大型前卫展览如何与场馆、观众和舆论相处</td><td>中国的展览边界以事先约定和现场处置为准，西方双年展的协商主要在策展、评审与市场环节</td></tr><tr><td>1990—1992</td><td>圆明园画家村聚集；1992年广州首届九十年代艺术双年展引入企业集资、评奖与作品买断</td><td>西方：国际画廊与双年展网络向非西方地区扩展</td><td>脱离单位之后，作品靠什么渠道被评价和定价</td><td>中国市场机制在展览中临时搭建，规则与纠纷同时出现；西方定价链条由画廊、批评与拍卖长期磨合而成</td></tr><tr><td>1993—1994</td><td>威尼斯双年展走向东方、香港后89中国新艺术展、悉尼Mao Goes Pop；张晓刚《大家庭》、方力钧《系列二》、刘炜《自画像》（革命家庭系列）一类绘画进入海外展览回路</td><td>西方：后殖民批评与多元文化展览策略进入国际策展</td><td>地方艺术如何进入国际展览回路并被命名</td><td>中国作品由海外策展人与批评家先归类，标签先于创作者自述；西方讨论的是既有身份与地域框架内部的代表权</td></tr><tr><td>1995—1999</td><td>东村与街头行为、玩世与新生代绘画持续出现</td><td>西方：行为与身体实践已被机构收藏史纳入，录像艺术进入常设序列</td><td>身体、日常处境与个人面孔能不能成为作品材料</td><td>中国现场缺少长期放映、出版与收藏配套，作品主要靠照片与档案回流；西方有较完整的记录、收藏与研究链条</td></tr><tr><td>2000年前后</td><td>上海双年展纳入海外艺术家，公立与民营当代展线逐步增设</td><td>西方：全球化展览与市场体系成熟，跨媒介流通成为常规</td><td>一套本土实践如何接入跨国展览、收藏与媒体系统</td><td>中国机构体系在短时间内补课，规则、标准与收藏经验先后到位；西方这套体系经过数十年累积</td></tr></table></div>
+<figure class="vfig"><img src="终章_files/v107_zz-21_美术思潮创刊号封面_1985.jpg" alt="" loading="lazy"><figcaption>《美术思潮》1985年创刊号封面，彭德主编，武汉</figcaption><div class="vnote"><p>这份刊物是85新潮时期集中刊载群体宣言、理论讨论与译文介绍的阵地之一，表中1985—1986年一行所对应的讨论空间，主要由这类刊物和报纸版面提供。</p></div></figure>
+<p>表中第2、3、5、8行属于同一问题在不同处境下的两种答法：题材与人、语言与叙事、媒介与材料、身份与命名，两边面对的是相近的艺术史环节，只是中国处在补课与选择同时发生的阶段，参与者往往要在同一批作品里同时补上前几代人的功课。这些行可以对照看，对照的是问题结构，不是水平高下；同一问题在不同机构条件下得到的回答，不能换算成作品完成度的直接比较，也不能据此排列出先后次序。</p>
+<p>第1、6、7、9、10行更多是年代上的并置：机构位置、市场渠道、记录链条与体系成熟度的差异，使同期发生的实践并不处在同一问题阶段。表中西方、日本一栏只标出可考的同期脉络，不能据此推断影响路线；某件中国作品借鉴了哪种西方方法，要回到原作、刊物译文与展览记录单独查证，年代相近不构成借鉴关系的证据。日本一栏的战后前卫整理与中国80年代的现场并行，两者面对的观众、收藏与出版条件也不相同，并列仅作背景参照。</p>
+<p>这张表解释不了作品完成度与个人差异，也压缩了误读、取舍和材料条件；观众接受、出版与收藏的滞后，以及批评命名先于作品解释等情况，都不在五行之内。门类之间的节奏也不一致：绘画、装置、行为、影像与设计、影视在同一年代进入讨论的先后并不相同，表内以综合现场概括。它只能作为进入下一阶段讨论的参照，不能当作评分表；表中未列入的地区、群体与未被刊物记录的实践，需要在各自专节的线索里补足。</p>
+<h2 id="s8">八　当时的几种说法</h2>
+<figure class="vfig"><img src="终章_files/v108_zz-25_中国美术报28期_重要的不是艺术_版面_1986.jpg" alt="" loading="lazy"><figcaption>《中国美术报》1986年第28期（总第51期），1986年7月14日</figcaption><div class="vnote"><p>此版下半版刊出《重要的不是艺术》一文，署名李家屯，系栗宪庭当时使用的笔名。同版还刊出《重复与悲剧》《陌生的历史》等讨论文章。</p></div></figure>
+<h3>传统派的反批评</h3>
+<p>反批评来自长期承担写实教学、美展评审与出版编辑的一侧，依据的是既有造型标准与题材规范。1981年，邵养德在《美术》第9期发表《创作·欣赏·评论——读〈父亲〉并与有关评论者商榷》，围绕罗中立《父亲》的造型与心理刻画提出不同意见，认为部分评论把画面中的苦相当作现实深度来肯定，立论并不稳妥。1985年李小山文章之后，商榷文章集中出现在《江苏画刊》：丁涛《〈当代中国画之我见〉读后》刊于1985年第8期；马振国在1985年第12期撰文，指李文以虚无态度否定中国画传统；侗瘘《从〈当代中国画之我见〉说开去》刊于1986年第5期，主张中国画应正视民族美的历程与民族精神。1986年，马南驰在《美术》第6期发表《一股美术思潮之概观》，不同意把超现实主义、抽象主义与革命现实主义放在同一平面上并列。1990年5月，蔡若虹在《忘年书简——给青年画家邢庆仁的一封信》中批评评奖结果，认为该得奖的作品没有得奖、不该得奖的反而得奖，是把青年画家引向迷途。这一侧的意见在艺术机构内有正式发表渠道，并不只是场外杂音；它与新潮一方的分歧，实质是评判标准之争。</p>
+<h3>“近现代”与“现代”之争</h3>
+<p>1979年《世界美术》复刊后，连载介绍西方现代派绘画与雕塑，现代派一词重新进入公开讨论。1980年第1期《美术》发表张平杰、王炯、王向明《“主题性”创作可以借鉴“现代派”》，主张在主题性创作中吸收现代派语言；邵大箴《现实主义精神与现代派艺术》刊于《美术》1981年第11期，在现实主义框架内讨论现代派可借鉴的部分。此后刊物与会议上的名称使用并不统一：一部分批评者把这批新作看作20世纪初以来中西融合过程的延续，归入近现代美术的补课阶段，认为作品重复的是西方早期现代主义已经走完的路程，算不上与西方共时的现代艺术；另一部分参与者则以现代美术、现代派自我标识，强调观念与语言的当代更新。争论的实质是分期口径：同一批作品，按本土写实与融合的脉络看，属于近现代阶段的延伸；按观念更新的尺度看，被叙述为现代艺术的开端。两边都不只是在争一个标签，争的是作品应放进哪条艺术史线索评价。这一时期没有形成公认的术语结论，后续的当代艺术叙述另用当代一词加以区分；80年代刊物中现代与近现代两种口径并行的情况，保留在原文用语里。</p>
+<h3>李小山 1985</h3>
+<p>1985年第7期《江苏画刊》发表李小山《当代中国画之我见》，作者当时为南京艺术学院中国画山水专业研究生。文章开头即指出，中国画已到了穷途末日的时候，这一判断已成为画界时常出现的话题；文中提出，中国画的历史实际是一部在技术处理上不断完善、在绘画观念上不断缩小的历史，并以绘画观念的变化作为绘画革命的开端。文章矛头指向传统中国画体系的评价方式：既有的笔墨程式、题材范式与品评标准被视为封闭系统，新的观念输入被认为比技艺完善更紧迫。1985年10月，《中国美术报》以《中国画已经到了穷途末日的时候》为题摘要转载，讨论从刊物版面扩大到读者层面。次年起，丁涛、马振国、侗瘘等商榷文章陆续刊出，观点集中在虚无主义否定传统、忽视中国画文脉连续性等方面。需要区分的是，李小山文章批评的是传统国画体系，并不直接为后来85新潮中的油画、装置与行为作品辩护；它在当时的作用是把观念更新推到讨论前台，使后来的群体宣言借这一语境获得题目。文章后来被反复引用时，常被简化为一句危机判断，具体论证与所针对的国画问题在转述中有所流失。</p>
+<h3>“重要的不是艺术”</h3>
+<p>1986年7月14日《中国美术报》第28期刊出《重要的不是艺术》一文，署名李家屯，即栗宪庭当时使用的笔名。文章在新潮声势上升时提出不同看法：85美术运动还谈不上一个艺术运动，因为国内基本没有现代艺术的社会文化基础；现代艺术在西方是理性主义、自然科学与心理科学等知识结构长期演化的结果，中国两边并不同步。文章写道，这一批实践充其量只是一个思想准备阶段，因为科学、经济的落后使他们愈加走进沙龙，哲学的贫困使他们不得不去冒充哲学家，思想的无力使艺术作品不得不承担它负担不起的思想重任——这正是当代中国艺术的骄傲，也正是它的可悲。这篇评论出自新潮一侧内部：栗宪庭自1979年起参与《美术》编辑工作，1985至1989年任《中国美术报》编辑，是85思潮主要的推介者之一。他的批评不是否定新艺术，而是指出作品承担了超出自身能力的思想重量，观念依托不足。该文后来收入文集《重要的不是艺术》（江苏美术出版社，2000年）。把这篇文章与传统派反批评放在一起可以看出，1986年前后对新潮的不满来自两个方向：一端质疑传统标准是否过时，另一端质疑新作品自身的观念基础是否扎实。</p>
+<h3>“中国方式”与“文化针对性”</h3>
+<p>1991年4月，中国艺术研究院美术研究所召开新时期美术创作学术研讨会，讨论新潮之后本土创作的位置。尹吉男在会上提出“文化针对性”概念：生存在中国现代文化背景下的艺术家，首先要回答中国的问题，从而去回答人类共同的问题，而没有必要去回答某个纯属西方国家的特殊问题。这一表述针对两个方向的疑问：一边担心创作脱离本土文脉，另一边担心作品成为西方问题的本地副本；概念要求批评与创作先说明自己面对的具体处境，再谈普遍艺术语言。90年代前期，新生代这一名称也由尹吉男提出，用于概括脱离宏大叙事、回到个人日常经验的一批画家；1991年7月，《北京青年报》主办新生代艺术展（中国历史博物馆），名称进入展览叙述。与文化针对性相近的另一个说法是中国方式。栗宪庭在90年代前期的评论杂谈中，以这一说法总括从中国社会实情出发、区别于西方既有类型的实践，玩世现实主义与政治波普在这一脉络中被分别描述。后来的批评文章借用中国方式一词，多指有本土文化依据、而非图式搬用的表达；2004年、2006年前后，肖丰、任建军等撰文对该概念作了进一步梳理。需要说明，这两个提法在当年是批评工作术语，不是展览定评；其具体所指随讨论变化，引用时应回到各自文章与展览的语境。</p>
+<h3>1990 年代的市场与“国际身份”</h3>
+<p>90年代上半期，中国当代艺术开始进入海外展览回路与初步市场渠道。1992年10月，广州举办首届九十年代艺术双年展，由企业集资支持，批评家组成评委会评奖，获奖作品由主办机构买断，是这一时期少见的把资金、评审与作品收购放在同一展事里的尝试。1993年2月，后89中国新艺术展在香港艺术中心和大会堂开幕，栗宪庭、张颂仁策划；同年5月，Mao Goes Pop: China Post-1989在悉尼当代艺术博物馆展出，图录由白杰明、张颂仁等编；6月，第45届威尼斯双年展设走向东方单元，中国艺术家集中入选；1994年，第22届圣保罗双年展继续邀请一批中国艺术家。政治波普、玩世现实主义等标签先由展览策划与批评文章拟定，之后成为通行的画派称呼；图式鲜明、可被快速辨识的作品先进入海外画廊代理与后续交易。国内收藏与拍卖渠道在90年代后期逐步成形，观念性强、依赖现场与档案的实践进入收藏的节奏较慢。围绕这一阶段的争议集中在身份表述：一部分意见认为海外展览与标签构成外部视角下的中国形象，另一部分意见认为当代艺术本就处在国际共时语境中，不存在单向迎合的问题。两种意见都只说明了过程的一端，作品在当时的处境要放在展览、代理、评论与记录的具体链条里看。</p>
+<h2 id="s9">九　反方：当时就有人反对</h2>
+<h3>学院系统的技术性质疑</h3>
+<p>学院一侧的质疑落在技术标准上。长期的写实训练以造型准确、结构成立、笔触与色彩关系可辨为基本要求，学生习作、毕业创作与美展评审共用这套尺度。新潮作品中大量出现的非具象、现成品、动作与文本，在这套标准下难以被判定为完成度合格的绘画：形的处理不依据写实结构，画面没有可辨认的刻画过程，作者把说明性文字与现场记录当作作品本身。1981年邵养德对《父亲》的商榷已经包含造型与观看习惯层面的分歧；1986年马南驰《一股美术思潮之概观》从教学与创作关系出发，对新潮作品的造型依据提出疑问。1990年6月2日，杨成寅在《文艺报》发表《“新潮”美术论纲》（后刊《新美术》1990年第3期），从造型规律与教学角度梳理新潮作品的方法来源，认为其中不少实践放弃了学院训练所维护的技术底线。同年12月29日，杜键在《文艺报》发表《对〈新潮美术论纲〉的意见》，对杨文的历史分析与判断方式提出疑义，说明学院内部在如何评价新潮上也并非一致。学院标准在摄影普及之前承担记录与教化职能，这一背景是理解其技术立场的前提；标准本身随媒介环境变化，但当年的质疑不能简单读作保守立场。</p>
+<h3>“跟着西方走”的指控</h3>
+<p>这一指控的核心是：新潮作品在图式与方法上摹仿西方现代主义，缺少针对本土问题的思考，同时割断了自身的民族传统。1986年第5期《江苏画刊》刊出侗瘘《从〈当代中国画之我见〉说开去》，文章认为中国画不可能像西方流派那样频繁翻转型式，对传统持全盘否定、抱怨祖宗的态度，是被西风吹昏头脑的浅薄无知。1990年杨成寅《“新潮”美术论纲》把85新潮整体放在西方现代主义、后现代主义脉络中考察，认为追随这一路线的创作没有处理好继承民族传统的问题。1991年4月新时期美术创作研讨会上，内部讨论同样涉及借鉴西方现代艺术与研究继承民族传统的关系；尹吉男提出的文化针对性，可视为新潮一侧对这一指控的回应：创作先回答本土处境中的具体问题，再进入普遍艺术语言，而不是套用西方流派已经形成的图式。需要区分两类说法：一类指控把借鉴本身等同于失去主体性，另一类批评针对的是只搬用形式、不交代问题来源。当年刊物与会议记录中，这两类说法时有混杂；按艺术批评史的线索看，争议实质是方法来源与问题来源是否一致，而不是是否可以接触西方艺术资料。</p>
+<h3>1990 年代以后“符号化”的自我批评</h3>
+<p>90年代中期以后，批评界内部出现对符号化与图式重复的自我批评。一部分艺术家在早期作品中确立一套鲜明面孔、符号或构图之后，后续创作反复沿用同一图式；国际展览与市场把可辨识的中国符号当作识别标准，跟风作品随之形成泛政治波普、艳俗艺术一类程式。易英在90年代中后期的评论中指出，当艺术家开始批量复制个人符号时，政治波普与玩世现实主义原有的前卫精神随之减弱（据后来批评综述转述，具体篇目不一一注明）。艺术家一侧有相应的自我意识：刘小东在2006年与王萌的对话中谈到，自己首先害怕作品结壳，不愿意画很明确、让人一眼就认出来的东西。前述作品卡的保留意见与此一致：曾梵志面具系列在图式成立后被反复沿用，张晓刚《大家庭》的构图与情绪趋于单一。这类自我批评不否定早期作品在当时语境中的针对性，而是指出图式重复会消耗作品最初面对的问题；判断标准回到作品离开展览解释框架之后能否独立成立。它也是90年代以后批评工作的一次内部校正：命名与标签能够帮助作品进入展览回路，但长期沿用同一标签，会反过来限制观看。</p>
+<h2 id="s10">十　观念的移交</h2>
+<p>从1979年场外自办展到2000年前后双年展体系初步成形，这二十年间发生的变化，不只是作品样式的更换，也是判定一件作品是否成立所依据的制度、教学、交易与观看方式的逐步移交。前面各节讨论的群体宣言、展览争议、刊物论辩与反方意见，最终落到四层具体安排上。</p>
+<p>展览制度是第一层。1979年星星美展在公园栅栏外自找墙面，无名画会与四月影会以自办场地解决展出问题；1985年前后各地群体的联展、座谈与刊物讨论，仍需借用工坊、教室与民间场所；1989年中国现代艺术展进入中国美术馆，展品、展场约定与现场处置共同构成展览边界。90年代起，双年展、海外巡回展、画廊空间与民营机构先后出现，展览不再只是美展评审名额内的安排，而由策展选择、场地方约定、作品运输、图录出版与现场记录共同组成。评审权不再集中在单一美展体系内，而由策展选择、机构立场、评委会意见与观众反馈共同形成；公开展示与公开记录成为同一过程。一件作品是否被看到、被怎样介绍，越来越多由展览情境与后续档案参与决定，而不再只依据主办单位的一次评审结论。展览图录、作品照片、评论文章与巡展记录成为作品身份的一部分；当年缺少记录条件的现场作品，后来往往只能依靠这些材料被重新讨论。</p>
+<p>学院教学是第二层。写实基础训练在这一时期没有被取消，素描、造型、色彩与习作批评仍是教学主干；变化发生在青年教师与学生的视野中，跨媒介、装置、录像与观念作品通过讲座、刊物、校外展览和毕业创作逐步进入课堂。1985年赵无极讲习班在杭州举办，把造型结构与画面构成的讨论带入油画教学；版画的复数性、素描基础与手工训练，成为部分后来以观念方式工作的艺术家的起点。讲习班、教师外出交流与毕业创作选题，把校外现场带回课堂；出身版画、国画、油画等不同画种的学生，后来以各自的媒介经验转向装置、录像与行为。教学层面的调整普遍滞后于创作现场：课程设置、教科书与展览学分的改变，往往要等到一批新作品已经被讨论之后才跟进，教材与课堂范例同校外展览之间长期存在时差。学院同时保留了反方位置：它既培养了参与新潮的创作者，也持续提供技术标准与历史参照，对偏离写实规范的实践提出疑问。今天美术学院的当代艺术课程、跨媒介工作室与毕业展选题，可以看作这一移交在教学安排上的结果；基础训练与媒介实验之间的关系，仍是各学院内部长期讨论的题目。</p>
+<p>市场与收藏是第三层。80年代多数创作者依靠单位工资、订件与少量机构收藏维持创作，交易渠道零散，作品价格主要参照既有美术市场习惯，机构收藏的数量有限，私人收藏基本不成规模。1992年广州双年展把企业集资、批评家评奖与作品买断放进同一展事，是市场机制进入当代艺术的一次较早尝试；90年代中期以后，海外画廊代理、双年展曝光与私人收藏逐步衔接，先进入代理的作品形成价格参照，国内私人收藏在90年代后期逐步起步，拍卖图录与交易报道后来才进入公众视野。进入收藏的节奏并不均匀：图式鲜明、可被直观辨识的作品先获得定价，观念性强、依赖现场与档案记录的实践，进入收藏序列的时间较晚。收藏记录随后进入艺术史叙述，成为后人判断作品位置的材料之一，但价格记录不能替代创作年代的实际处境。公立美术馆、民营机构与私人收藏在90年代以后逐步形成层次，作品保存、文献整理与长期陈列由不同机构分担；这一链条在80年代多数现场中并不存在，是后来逐步补建起来的。</p>
+<p>观众是第四层。早期场外展览的观众主要是自发路人、美院师生与闻讯赶来的文化界人士，观看依据是日常绘画经验，看不懂成为常见反应。随着刊物连载、报纸版面、展览图录与后来的媒体报道扩散，观众结构逐步扩大，评论文章、作品说明与展览介绍参与组织观看方式；藏家、画廊从业者、外地参观者与学界研究者陆续进入现场。讨论的载体也在变化：80年代主要依靠刊物与报纸版面，90年代增加了展览图录、画册与后续的媒体报道；观众中既有长期跟随讨论的学界与媒体人士，也有初次接触当代艺术的普通参观者，两类观看习惯在同一场展览中并存。观众结构的变化反过来影响作品：对现场反应的预期、对说明文字的依赖、作品可读性的安排，都在创作与展示中被考虑。今天进入美术馆的当代艺术观众，已经习惯把装置、录像、行为记录与现成品纳入观看范围，这一习惯不是自然形成的，而是二十年间展览、出版与教学反复磨合的结果。</p>
+<p>移交留下的问题也需要记下。80年代部分现场作品只有照片与录像留存，原始材料不完整；批评命名常在作品被充分讨论之前先行，标签反过来限定了后续观看；价格记录、展览宣传与当时的学术判断混杂在同一份史料里，使用时需要分开核对。档案留存的厚薄并不与作品当时的分量成正比，现场处置中的约定与纠纷，也只有一部分进入公开记录。研究这些材料时，需要把创作现场、展览叙述与市场记录分开核对，避免用后来的标签倒推当年的判断。这些问题不属于某一件作品的评价，而属于后续研究与整理工作需要继续处理的范围。</p>
+<h2 id="s11">十一　延伸资源</h2>
+<div class="lab">馆藏与档案</div><ul class="res"><li><a href="https://www.aaa.org.hk/en/collection/search/library" target="_blank" rel="noopener">亚洲艺术文献库馆藏检索库</a><span class="meta">收录1979年以来展览、艺术家与机构档案，可按人名、展览名检索原始文献、图录与口述记录条目。</span></li><li><a href="https://www.mplus.org.hk/en/collection/" target="_blank" rel="noopener">M+ 藏品库</a><span class="meta">希克藏品及中国当代艺术作品、行为记录照片可在线检索，覆盖本章多位艺术家早期作品与现场影像档案。</span></li><li><a href="https://www.powerstationofart.com/en" target="_blank" rel="noopener">上海当代艺术博物馆</a><span class="meta">公立当代美术馆，藏品与展线覆盖2000年后装置、影像及重要回顾展，可核对近年机构展览与收藏记录。</span></li><li><a href="https://www.guggenheim.org/collection" target="_blank" rel="noopener">古根海姆美术馆馆藏</a><span class="meta">国际机构收藏在线目录，可对照本章作品进入双年展与国际回路之后的馆藏著录与展出记录。</span></li><li><a href="https://www.stedelijk.nl/en/collection" target="_blank" rel="noopener">阿姆斯特丹市立博物馆馆藏</a><span class="meta">欧洲当代艺术收藏在线目录，用于对照同期西方抽象、观念实践的作品著录方式与媒介分类。</span></li></ul>
+<div class="lab">展览与年表</div><ul class="res"><li><a href="https://www.aaa.org.hk/en/programmes" target="_blank" rel="noopener">亚洲艺术文献库活动项目</a><span class="meta">历年展览、讲座与档案研究项目页面，保存85新潮及后续自办展、外围展的原始资料与参与者线索。</span></li><li><a href="https://www.tate.org.uk/art" target="_blank" rel="noopener">泰特美术馆作品库</a><span class="meta">作品与艺术家条目在线目录，可把本章人物放到西方现代艺术参照系中比对作品位置与媒介分类。</span></li><li><a href="https://www.tate.org.uk/visit/tate-modern" target="_blank" rel="noopener">泰特现代馆</a><span class="meta">伦敦南岸当代艺术展场信息，对照本章所述国际美术馆机构一侧的展陈条件与观众构成。</span></li><li><a href="https://www.theartstory.org/artist/xu-bing/" target="_blank" rel="noopener">The Art Story 徐冰条目</a><span class="meta">艺术家生平、代表作与评论脉络条目；同站其他艺术家页须逐条打开核实后再引用，路径形式为 artist/&lt;名称&gt;/。</span></li><li><a href="https://holtsmithsonfoundation.org/spiral-jetty" target="_blank" rel="noopener">Holt/Smithson 基金会《螺旋防波堤》档案</a><span class="meta">大地艺术代表作的项目记录页，对照本章现成品与现场行动一类实践的方法来源与档案留存方式。</span></li></ul>
+<div class="lab">期刊与批评</div><ul class="res"><li><a href="https://www.artforum.com/columns/" target="_blank" rel="noopener">Artforum 专栏</a><span class="meta">国际当代艺术评论与专题文章，可查1990年代以来中国艺术家进入国际批评语境后的讨论与展览评述。</span></li><li><a href="https://www.randian-online.com/" target="_blank" rel="noopener">燃点 Randian Online</a><span class="meta">华语当代艺术线上杂志，刊载艺术家访谈、展览评论与现场记录，侧重近年实践与策展脉络。</span></li><li><a href="https://www.artlinkart.com/" target="_blank" rel="noopener">雅昌艺术网</a><span class="meta">艺术资讯与数据库平台，收录展览新闻、作品著录与拍卖记录，供核查条目出处、收藏流向与后续市场位置。</span></li><li><a href="https://www.getty.edu/publications" target="_blank" rel="noopener">Getty 出版物</a><span class="meta">盖蒂研究所图录与专著目录，可检索85新潮、行为艺术与中国当代艺术相关的西文研究著作与展览图录。</span></li></ul>
+<div class="lab">影音与现场记录</div><ul class="res"><li><a href="https://www.imdb.com/" target="_blank" rel="noopener">IMDb 影片检索入口</a><span class="meta">电影条目与演职人员检索页，可核对本章五部影片的导演、出品年代、片长与电影节获奖记录。</span></li><li><a href="https://www.imdb.com/title/tt0087433/" target="_blank" rel="noopener">《黄土地》IMDb 条目</a><span class="meta">1984年陈凯歌导演、张艺谋摄影影片条目，列主创、片长与电影节记录，供对照章节影片信息。</span></li><li><a href="https://www.imdb.com/title/tt0093206/" target="_blank" rel="noopener">《红高粱》IMDb 条目</a><span class="meta">1987年张艺谋导演影片条目，含巩俐、姜文主演信息与1988年柏林电影节金熊奖等记录。</span></li><li><a href="https://www.imdb.com/title/tt0144020/" target="_blank" rel="noopener">《小武》IMDb 条目</a><span class="meta">1998年贾樟柯编导影片条目，列王宏伟主演信息与柏林青年论坛、南特三大洲电影节等获奖记录。</span></li></ul>
+<div class="lab">建筑、音乐与学院</div><ul class="res"><li><a href="https://www.pritzkerprize.com/laureates" target="_blank" rel="noopener">普利兹克建筑奖得主名录</a><span class="meta">历年得主条目与作品说明，含王澍及其中国美院象山校区项目，可核对获奖背景与设计表述。</span></li><li><a href="https://www.archdaily.com/tag/china" target="_blank" rel="noopener">ArchDaily 中国建筑标签</a><span class="meta">建筑作品与项目报道聚合页，可检索香山饭店、国家大剧院等同期公共建筑的项目记录与评述。</span></li><li><a href="https://www.modernsky.com/" target="_blank" rel="noopener">摩登天空</a><span class="meta">唱片厂牌与演出机构站点，留存1990年代末以来乐队唱片、音乐节与现场演出线索，对应本章摇滚一节。</span></li><li><a href="https://www.cafa.edu.cn/" target="_blank" rel="noopener">中央美术学院官网</a><span class="meta">学院建制、系科与教学沿革资料，对应本章由美院培养、留校任教的人物线索与毕业创作背景。</span></li></ul>
+<div class="lab">工具与检索方法</div><ul class="res"><li><a href="https://www.cnki.net/" target="_blank" rel="noopener">中国知网</a><span class="meta">中文学术期刊、学位论文与报纸文献检索库，可查85新潮、画家个案与展览事件的国内评论与研究文章。</span></li><li><a href="https://www.nlc.cn/" target="_blank" rel="noopener">国家图书馆</a><span class="meta">馆藏目录与数字资源检索入口，可查美术期刊、图录与专著的纸质收藏与版本信息。</span></li><li><a href="https://www.jstor.org/action/showAdvancedSearch" target="_blank" rel="noopener">JSTOR 高级检索</a><span class="meta">西文期刊论文检索入口，用于查找中国当代艺术、行为艺术与跨文化展览的英文研究文献。</span></li><li><a href="https://www.zotero.org/" target="_blank" rel="noopener">Zotero 文献管理</a><span class="meta">开源文献管理工具，可对上述检索到的书目、图录与网络条目统一分类、标注与引用整理。</span></li></ul>
+<div class="summary"><p>这批资源按馆藏、展览、批评、影像、门类与检索工具分列。先从馆藏与数据库核对作品著录和收藏流向，再回到期刊和专著查当时评论与后续研究；影片、建筑与音乐条目用于对照同期其他门类的记录。检索到的文献应与本章叙述的年份、作品名互相印证，存疑处回到原始图录和档案核对。</p></div><div class="orn">◆</div><div class="chapfoot"><div class="rule"></div><div class="row"><div class="side prev"><span class="tag">上一讲·1975—2000</span><a href="第十讲.html">第十讲　谁的艺术</a></div><div class="idx">◈</div><div class="side next"><span class="tag">下一讲</span><span class="none">—</span></div></div></div>
+</main></div></div></body></html>

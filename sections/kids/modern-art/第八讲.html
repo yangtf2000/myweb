@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第八讲　美国的世纪：抽象如何成了自由的招牌</title>
+<style>
+:root{
+  --bg-page:#12141a; --card-1:#1e222b; --card-2:#252b36; --card-3:#2d343f;
+  --line:#333a45; --ink-1:#d8d5cd; --ink-2:#aaa79f; --ink-3:#7d7a73;
+  --gold:#c8a45a; --teal:#6fa8a0; --rust:#b5645a;
+  --s1:.4rem; --s2:.75rem; --s3:1.3rem; --s4:1.8rem;
+  --serif:"Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC",sans-serif;
+  --kai:"STKaiti","KaiTi","楷体",serif;
+  --mono:"JetBrains Mono","Consolas",monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg-page);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg-page);color:var(--ink-1);font-family:var(--serif);
+     font-size:15.5px;font-weight:330;line-height:1.68;letter-spacing:.02em;
+     -webkit-font-smoothing:antialiased;overflow-x:hidden}
+b,strong{font-weight:500;color:#eae6dd}
+.shell{max-width:1280px;margin:0 auto;padding:0 16px 48px}
+.topnav{position:sticky;top:0;z-index:20;background:rgba(18,20,26,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  margin:0 -16px;padding:7px 16px;display:flex;gap:6px;overflow-x:auto;
+  scrollbar-width:none;font-family:var(--mono);font-size:11px}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{flex:0 0 auto;color:var(--ink-3);text-decoration:none;padding:4px 9px;
+  border:1px solid var(--line);border-radius:14px;white-space:nowrap}
+.topnav a.on{color:var(--gold);border-color:rgba(200,164,90,.55)}
+.topnav a.gl{margin-left:auto;color:var(--teal);border-color:rgba(111,168,160,.4)}
+.masthead{padding:26px 0 16px;border-bottom:1px solid var(--line);margin-bottom:var(--s3)}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink-3);margin-bottom:9px}
+h1{font-family:var(--sans);font-size:clamp(28px,8vw,40px);line-height:1.28;
+   letter-spacing:.05em;margin:0 0 11px;font-weight:400;color:#e6e2d9}
+.judge{border-left:1px solid rgba(200,164,90,.5);padding-left:12px;font-family:var(--kai);
+  color:#cfae74;font-size:16.5px;line-height:1.7;margin:0 0 8px}
+/* 层级铁律：任何标题字号必须大于正文 15.5px，层级越高越大 */
+h2{font-family:var(--sans);font-size:clamp(22px,5vw,26px);line-height:1.4;
+   letter-spacing:.08em;font-weight:500;color:#e8e4db;margin:var(--s4) 0 var(--s1);position:relative}
+h2::before{content:"";display:block;width:24px;height:1px;background:rgba(200,164,90,.75);margin-bottom:11px}
+h3{font-family:var(--sans);font-size:clamp(18px,4vw,21px);line-height:1.45;
+   letter-spacing:.05em;font-weight:500;color:#ddd9d0;margin:var(--s3) 0 var(--s1)}
+h4{font-family:var(--sans);font-size:18.5px;letter-spacing:.04em;color:#ddd9d0;
+   line-height:1.45;margin:0 0 8px;font-weight:500}
+h4.gold{color:var(--gold)}
+h5{font-family:var(--sans);font-size:17px;letter-spacing:.03em;color:#d5d1c8;
+   line-height:1.45;margin:0 0 8px;font-weight:400}
+p{margin:0 0 var(--s2);color:var(--ink-1)}
+ul{margin:0 0 var(--s2);padding-left:1.1em}
+ul li{margin-bottom:5px;color:var(--ink-2);font-size:15px}
+.block{background:var(--card-1);border-radius:6px;padding:15px 16px;margin:var(--s2) 0;
+  border-left:2px solid var(--gold);border-top:1px solid var(--line)}
+.note{background:var(--card-3);border-radius:4px;padding:11px 13px;margin:var(--s2) 0;border-left:2px solid var(--rust)}
+.lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;color:var(--teal);margin:0 0 8px;font-weight:500}
+.lab.gold{color:var(--gold)}
+.account .row{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;align-items:baseline;
+  font-size:14.5px;margin-bottom:7px;line-height:1.62}
+/* 图版组 */
+.plate{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0 8px}
+.plate figure{margin:0;background:var(--card-1);border-radius:5px;overflow:hidden;border:1px solid rgba(51,58,69,.9)}
+.plate img{width:100%;height:190px;object-fit:cover;display:block;background:#0e1015}
+.plate figcaption{margin:0;padding:8px 10px 9px;font-size:11.5px;line-height:1.55;color:var(--ink-3)}
+.vfig{margin:14px 0 10px}
+.vfig img{display:block;max-width:100%;max-height:560px;width:auto;height:auto;margin:0 auto;border-radius:4px;background:#0e1015}
+.vfig figcaption{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--ink-3)}
+.vfig .vnote{margin-top:7px;padding-left:10px;border-left:2px solid rgba(200,164,90,.35)}
+.vfig .vnote p{margin:0 0 6px;font-size:13px;line-height:1.78;color:#b3afa7}
+/* 要点框 */
+.points{background:rgba(111,168,160,.055);border-left:2px solid rgba(111,168,160,.55);
+  border-radius:4px;padding:11px 14px;margin:12px 0 16px}
+.points .lab{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--teal);margin-bottom:6px}
+.points ul{margin:0;padding-left:0}
+.points li{list-style:none;font-size:14.5px;line-height:1.7;color:#b6b2a9;margin-bottom:4px;
+  padding-left:12px;position:relative}
+.points li::before{content:"·";position:absolute;left:0;color:rgba(200,164,90,.7)}
+/* 鉴赏：五条小标题式点评 */
+.acct{margin:16px 0 4px;padding-top:14px;border-top:1px solid rgba(51,58,69,.85)}
+.acct h5{display:flex;align-items:baseline;gap:8px;font-family:var(--sans);font-size:16.5px;
+  line-height:1.5;color:#d9d4ca;font-weight:500;letter-spacing:.04em;margin:14px 0 4px}
+.acct h5::before{content:"";width:12px;height:1px;background:rgba(200,164,90,.6);flex:0 0 auto;
+  transform:translateY(-3px)}
+.acct p{margin:0 0 4px;font-size:15px;line-height:1.72;color:#b4b0a7;padding-left:20px}
+.acct p.cap{margin:9px 0 0;font-size:12px;line-height:1.7;color:var(--ink-3);letter-spacing:.01em}
+.account .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em}
+.tag.good{color:var(--gold)}.tag.hype{color:var(--ink-2)}.tag.limit{color:var(--rust)}
+.logic{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:var(--s2) 0;
+  font-size:12px;font-family:var(--mono)}
+.cond{background:var(--card-2);border:1px solid var(--line);border-radius:4px;padding:6px 9px}
+.result{background:rgba(200,164,90,.12);border:1px solid rgba(200,164,90,.5);border-radius:4px;
+  padding:6px 9px;color:var(--gold)}
+.arrow{color:var(--gold)}
+.summary{border:1px dashed var(--line);border-radius:5px;padding:13px 15px;margin:var(--s2) 0;
+  background:rgba(255,255,255,.015);position:relative}
+.summary::before{content:"本章小结";position:absolute;top:-9px;left:13px;background:var(--bg-page);
+  padding:0 6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3)}
+.summary p{margin:0 0 .5em;font-family:var(--kai);font-style:italic;font-size:17px;line-height:1.78;color:#c6bda8}
+.summary p:last-child{margin:0}
+figure{margin:var(--s3) -16px var(--s2)}
+figure img{width:100%;display:block;background:#0e1015}
+figcaption{margin:7px 16px 0;font-size:11px;line-height:1.55;color:var(--ink-3)}
+figcaption b{color:var(--ink-2);font-weight:500}
+/* 人物主卡 */
+.pcard{background:var(--card-2);border-radius:8px;padding:16px 16px 6px;margin:var(--s3) 0;
+  border-top:2px solid rgba(111,168,160,.55)}
+.pcard .who{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--teal);margin-bottom:9px}
+.pcard .who span{color:var(--ink-3);letter-spacing:.01em;font-size:11.5px}
+.pcard .who b{color:#e6e2d9;font-family:var(--sans);font-size:19px;letter-spacing:.05em}
+/* 作品卡：置于时段之下时按容器宽度自适应两栏；嵌在人物主卡内时回落单栏 */
+.work{background:var(--card-1);border-radius:6px;padding:15px 16px;margin:0 1.2% 12px 0;
+  border-left:2px solid var(--gold);display:inline-block;width:48.4%;vertical-align:top}
+.pcard .work{display:block;width:auto;margin:0 0 12px;vertical-align:baseline}
+/* 带作品图的卡：单栏大图，宽度占满容器，竖幅按高度封顶，不裁切不变形 */
+.work.hasimg{display:block;width:auto;margin:0 0 14px}
+.work figure img{width:auto;max-width:100%;max-height:640px;display:block;margin:0 auto}
+@media (max-width:820px){.work{display:block;width:auto;margin:0 0 12px}}
+.work .no{font-family:var(--mono);font-size:10.5px;color:var(--gold);letter-spacing:.14em;margin-bottom:5px}
+.work figure{margin:12px 0 4px}
+.work figure img{border-radius:4px}
+.res{padding-left:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 18px}
+.res li{margin-bottom:10px;list-style:none;padding-left:9px;border-left:1px solid rgba(200,164,90,.22)}
+@media (min-width:760px){.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res a{color:#cfae74;text-decoration:none;border-bottom:1px solid rgba(200,164,90,.35);word-break:break-all}
+.res .meta{display:block;color:var(--ink-2);font-size:14px;line-height:1.62;margin-top:2px}
+@media (min-width:760px){
+  .pcard .work{margin-left:14px}
+}
+@media (min-width:1080px){
+  .layout{display:grid;grid-template-columns:172px minmax(0,1fr);gap:44px;align-items:start}
+  .topnav{position:sticky;top:32px;display:block;background:none;border:0;padding:0;
+    margin:0;font-size:11.5px;line-height:1.75}
+  .topnav a{display:block;padding:5px 9px;border:0;border-left:2px solid transparent;border-radius:0;
+    color:var(--ink-3);white-space:normal;word-break:break-all}
+  .topnav a.on{color:var(--gold);border-left-color:var(--gold)}
+  figure{margin-right:0;margin-left:0}
+  figcaption{margin-left:0}
+}
+/* 装饰分隔 */
+.orn{display:flex;align-items:center;gap:12px;margin:38px 0 6px;color:rgba(200,164,90,.55);
+  font-family:var(--mono);font-size:10px;letter-spacing:.3em}
+.orn::before,.orn::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(200,164,90,0),rgba(200,164,90,.42),rgba(200,164,90,0))}
+/* 作品索引：章首紧凑两栏，点击跳卡 */
+.windex{margin:22px 0 8px;border-top:1px solid rgba(200,164,90,.28);border-bottom:1px solid rgba(200,164,90,.16);padding:12px 0}
+.windex .lab{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold);margin-bottom:9px}
+.windex .wl{display:grid;grid-template-columns:minmax(0,1fr);gap:3px 18px}
+@media (min-width:760px){.windex .wl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.windex a{display:block;text-decoration:none;font-size:13px;line-height:1.6;color:var(--ink-2);padding:1px 0}
+.windex a:hover .t{color:var(--gold)}
+.windex .n{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.06em;margin-right:7px}
+.windex .y{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-left:7px}
+/* 术语链接 */
+a.term{color:var(--gold);text-decoration:none;border-bottom:1px dashed rgba(200,164,90,.55)}
+a.term:hover{border-bottom-color:var(--gold)}
+/* 联图（拼合块）：2/3/4 联，同一图注带，图下各自短注 */
+.gal{display:grid;gap:8px;margin:var(--s3) 0;padding:14px 16px;background:var(--card-2);border-radius:7px}
+.gal.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gal.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gal .galnote{grid-column:1/-1;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  color:var(--gold);padding-bottom:6px;border-bottom:1px solid rgba(200,164,90,.22)}
+.gal figure.gi{margin:0}
+.gal figure.gi img{width:100%;height:auto;max-height:420px;object-fit:contain;background:#0e1015;border-radius:3px}
+.gal figure.gi figcaption{margin:5px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink-3)}
+@media (max-width:900px){.gal.g2,.gal.g3,.gal.g4{grid-template-columns:minmax(0,1fr)}}
+/* 时段分隔带 */
+.band{display:flex;align-items:center;gap:14px;margin:34px 0 16px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold)}
+.band span{white-space:nowrap}
+.band::before,.band::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(200,164,90,0),rgba(200,164,90,.5),rgba(200,164,90,0))}
+/* 对位表 */
+.tw{overflow-x:auto;margin:var(--s2) 0;-webkit-overflow-scrolling:touch;
+  border-left:2px solid rgba(200,164,90,.28)}
+.tbl{width:100%;min-width:640px;border-collapse:collapse}
+.tbl th{text-align:left;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.12em;
+  color:var(--gold);padding:9px 10px;border-bottom:1px solid rgba(200,164,90,.38);white-space:nowrap}
+.tbl td{padding:10px;vertical-align:top;font-size:13.5px;line-height:1.7;color:var(--ink-2);
+  border-bottom:1px solid rgba(255,255,255,.055)}
+.tbl td:first-child{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+  color:var(--gold);white-space:nowrap}
+/* 章末分隔带 */
+.chapfoot{margin:8px 0 0;padding-bottom:56px}
+.chapfoot .rule{height:1px;margin-bottom:20px;
+  background:linear-gradient(90deg,rgba(200,164,90,.55),rgba(200,164,90,.14),rgba(200,164,90,0))}
+.chapfoot .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.chapfoot .side{flex:1 1 42%;min-width:180px}
+.chapfoot .side.next{text-align:right}
+.chapfoot .tag{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:5px}
+.chapfoot a{display:inline-block;color:#cfae74;text-decoration:none;font-family:var(--sans);
+  font-size:16px;letter-spacing:.04em;border-bottom:1px solid rgba(200,164,90,.2);padding-bottom:2px}
+.chapfoot .none{color:var(--ink-3);font-size:13px}
+.chapfoot .idx{text-align:center;flex:0 0 auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="layout"><nav class="topnav"><a href="#s1">一·这一讲覆盖哪一段</a><a href="#s2">二·时代断面：巴黎退场之后的五条条件</a><a href="#s3">三·先做出来的人和画</a><a href="#s4">四·同一时间的其他门类</a><a href="#s5">五·思潮汇总：这批人共同改变了什么</a><a href="#s6">六·反方与争议</a><a href="#s7">七·观念的移交</a><a href="#s8">八·延伸资源</a><a class="gl" href="术语表.html">术语表</a></nav><main>
+<div class="masthead"><div class="kicker">十讲之八　1945—1962　纽约画派与冷战年代</div><h1>第八讲　美国的世纪：抽象如何成了自由的招牌</h1><div class="judge">1945 年之后，现代艺术的中心从巴黎移到纽约：画派的技术突破是真实的，它的国际地位则由博物馆、学院、批评话语与国家形象共同托举；本讲要把这两层分开算账。</div><div class="windex"><div class="lab">本讲作品索引　共 16 件</div><div class="wl"><a href="#w-08-01"><span class="n">08-01</span><span class="t">《秋韵：第 30 号，1950》</span><span class="y">1950</span></a><a href="#w-08-02"><span class="n">08-02</span><span class="t">《一号 A，1948》</span><span class="y">1948</span></a><a href="#w-08-03"><span class="n">08-03</span><span class="t">《女人一》</span><span class="y">1950—1952</span></a><a href="#w-08-09"><span class="n">08-09</span><span class="t">《挖掘》</span><span class="y">1950</span></a><a href="#w-08-10"><span class="n">08-10</span><span class="t">《首领》</span><span class="y">1950</span></a><a href="#w-08-11"><span class="n">08-11</span><span class="t">《无题》</span><span class="y">1949</span></a><a href="#w-08-12"><span class="n">08-12</span><span class="t">《肝是公鸡的鸡冠》</span><span class="y">1944</span></a><a href="#w-08-04"><span class="n">08-04</span><span class="t">西格拉姆壁画</span><span class="y">1958—1959</span></a><a href="#w-08-05"><span class="n">08-05</span><span class="t">《英雄的崇高的人》</span><span class="y">1950—1951</span></a><a href="#w-08-13"><span class="n">08-13</span><span class="t">《山与海》</span><span class="y">1952</span></a><a href="#w-08-14"><span class="n">08-14</span><span class="t">《1957-D No.1》</span><span class="y">1957</span></a><a href="#w-08-15"><span class="n">08-15</span><span class="t">《抽象绘画》</span><span class="y">1960—1961</span></a><a href="#w-08-06"><span class="n">08-06</span><span class="t">《根据委拉斯开兹〈英诺森十世肖像〉的研究》</span><span class="y">1953</span></a><a href="#w-08-07"><span class="n">08-07</span><span class="t">白发一雄《挑战泥》</span><span class="y">1955</span></a><a href="#w-08-08"><span class="n">08-08</span><span class="t">凯奇《4′33″》</span><span class="y">1952</span></a><a href="#w-08-16"><span class="n">08-16</span><span class="t">《旗》</span><span class="y">1954—1955</span></a></div></div></div>
+<h2 id="s1">一　这一讲覆盖哪一段</h2>
+<p>这一讲覆盖二战结束到 1962 年前后的十七年。战后欧洲的画廊、出版社与藏家都在恢复期，美国成为唯一保有完整工业体系与现金市场的国家。一批在纽约活动的画家把形象从画面里拿掉，用动作、色域和竖线组织大尺寸画布；博物馆、杂志、大学课程与对外文化项目，则把这批画推成"自由世界"的视觉代表。本讲涉及十六件作品，分属纽约、伦敦与大阪等线索。</p>
+<p>可以先记住五个时间点：</p>
+<p>- 1948 年，德库宁在贝蒂·帕森斯画廊办纽约首次个展，展出十幅黑白<a class="term" href="术语表.html#t-40">抽象</a>画；同年波洛克完成《一号 A，1948》，滴画方法进入成熟期之前的过渡阶段。</p>
+<p>- 1950 年 7 月，摄影师汉斯·纳穆思到东汉普顿拍摄波洛克在地上作画的过程；这批照片与短片，把"行动中的画家"固定成公众形象。</p>
+<p>- 1952 年 8 月 29 日，钢琴家大卫·都铎在伍德斯托克 Maverick 音乐厅首演凯奇《4′33″》；同年罗森伯格在 ARTnews 发表《美国行动画家》，"行动绘画"进入批评话语。</p>
+<p>- 1954 年吉原治良在关西创立具体美术协会；1955 年 10 月首届展在东京小原会馆举行，白发一雄在庭院完成《挑战泥》。</p>
+<p>- 1958 年罗斯科接受西格拉姆大厦四季餐厅<a class="term" href="术语表.html#t-63">壁画</a>委托，1959 年察看场地后退出、退回订金；壁画此后分散于伦敦泰特、华盛顿国家美术馆等收藏。</p>
+<p>这一讲真正被改写的，不是某一种画法，而是"一幅画的价值由谁认证"。巴黎<a class="term" href="术语表.html#t-04">沙龙</a>与学院的裁判权退场之后，接上的是博物馆理事会、批评家、大学课程与对外文化机构；画家在工作室解决画面问题，画的地位则在这些机构里一步步定下来。</p>
+<h2 id="s2">二　时代断面：巴黎退场之后的五条条件</h2>
+<h3>条件一　战争把现代主义的人流与现金都推过大西洋</h3>
+<p>1940 年德军占领巴黎，<a class="term" href="术语表.html#t-13">超现实主义</a>与<a class="term" href="术语表.html#t-10">立体主义</a>一代陆续流亡纽约：布勒东、马松、恩斯特、夏加尔、蒙德里安先后在曼哈顿落脚。1945 年战争结束，欧洲画廊、出版商和私人藏家处于恢复阶段，画材短缺，订单稀少；美国本土没有遭到轰炸，工业体系完整，藏家手里有现金。<a class="term" href="术语表.html#t-01">现代主义</a>的语言原本在巴黎成形，战后能够继续发展的地点只剩下纽约。这是地理与经济条件。</p>
+<h3>条件二　博物馆体系掌握展陈与定价的入口</h3>
+<p>纽约现代艺术博物馆（MoMA）1929 年 11 月开馆，创办人包括艾比·奥尔德里奇·洛克菲勒，首任馆长阿尔弗雷德·巴尔；纳尔逊·洛克菲勒 1939 年出任博物馆主席，戴维·洛克菲勒 1948 年进入董事会。博物馆的收藏、陈列图录与巡回展览，决定哪些画家进入公众视野。1952 年 MoMA 设立国际项目，由洛克菲勒兄弟基金会五年资助启动，把美国展览送往海外；这套网络与同期对外文化工作有交集，第六节再说明。</p>
+<h3>条件三　白墙、射灯与杂志跨页改变了观看方式</h3>
+<p>战后博物馆展厅改用白墙与射灯，大尺寸画布在展厅里获得压迫感；画被拍成跨页大图进入《生活》《艺术新闻》等杂志，印刷品先于原作到达多数读者面前。艺术家因此面对两套观看条件：站在画前的距离，和印刷复制后的距离。大画面在画册里更有效，色域与线条在小尺寸复制品里也更容易辨认，这反过来影响画家的尺度选择。</p>
+<figure class="vfig"><img src="第八讲_files/v00_08-23_生活杂志波洛克专页_1949.jpg" alt="" loading="lazy"><figcaption>1949 年 8 月 8 日《生活》杂志波洛克专题页，标题提问"他是美国在世最伟大的画家吗"</figcaption><div class="vnote"><p>页面上方是波洛克抱臂站在滴画长卷前的照片，下方排开作品小图与多栏文字；印刷跨页把工作室里的方法直接送到全国读者面前。</p><p>这张版面提供了传播条件的证据：画家的名声先由杂志跨页建立，购藏与教材收录都在其后；观众关于抽象画的最初印象，大多来自复制图像而非原作。</p></div></figure>
+<h3>条件四　退伍军人与大学扩招扩大了观众基数</h3>
+<p>1944 年美国《退伍军人权利法案》（GI Bill）实施，大批退伍军人进入大学，艺术院校扩招，观众基数随之扩大。大学课程开始收录当代绘画，批评家在学院与刊物之间建立话语；绘画不再只是画廊和藏家之间的事，而要进入课堂、教材和公开讨论。</p>
+<h3>条件五　冷战需要一套可以对照的视觉语言</h3>
+<p>战后两大阵营在文化上互相标示：苏联一侧推行社会主义<a class="term" href="术语表.html#t-59">现实主义</a>，要求形象可以被劳动者读懂；美国一侧则把不画对象、拒绝题材约束的抽象绘画，表述成个人自由的视觉证据。抽象画在这里同时是美学主张和宣传资产：它不直接画政治，却可以被双方各自引为立场。需要分清的是，艺术家作画动机与作品后来被如何使用是两件事；第六节会把档案与推断分开。</p>
+<div class="logic"><div class="cond">流亡与现金越过大西洋</div><div class="arrow">→</div><div class="result">纽约成为现代主义唯一可继续发展的地点</div></div><div class="logic"><div class="cond">博物馆收藏与陈列</div><div class="arrow">→</div><div class="result">掌握哪些画家进入公众视野</div></div><div class="logic"><div class="cond">白墙射灯与杂志跨页</div><div class="arrow">→</div><div class="result">大尺度与色域成为可行选择</div></div><div class="logic"><div class="cond">退伍军人入大学</div><div class="arrow">→</div><div class="result">当代绘画进入课程与公开讨论</div></div><div class="logic"><div class="cond">冷战文化对峙</div><div class="arrow">→</div><div class="result">抽象被表述为自由的视觉证据</div></div>
+<h2 id="s3">三　先做出来的人和画</h2>
+<p>本节按问题分三组：行动与痕迹、色域与观看时间、身体声音与符号。人物卡平铺在本节之后，讲的是路子；作品卡讲的是这一次具体解决了什么。</p>
+<h3>组一　行动与痕迹：身体动作留在画布上（1947—1950）</h3>
+<p>这一组处理动作与痕迹：身体走动留下的滴线、钩线与粗笔能不能单独撑住一幅画。波洛克把画布铺到地上，德库宁在抽象边缘留住人物碎片，克莱恩压成黑白大笔，克拉斯纳密排私人符号。六件作品都在 1947 至 1950 年前后成形。</p>
+<div class="work hasimg" id="w-08-01"><div class="no">08-01</div><h4>《秋韵：第 30 号，1950》｜1950</h4>
+<p>1950 年夏天，波洛克在斯普林斯的谷仓工作室作画。画布不上框，直接铺在地面，他用木棍、刮刀和搅拌棍蘸珐琅漆，从四个方向走近画布，把颜料滴、甩、泼上去。画面没有中心，黑白灰的线相互交叠成网，近看是一笔笔痕迹，退后看是一层压一层的密度。</p>
+<p>1950 年 7 月，摄影师汉斯·纳穆思到工作室记录他作画过程，先拍静态照片，秋天又带电影机连续四个周末拍摄，素材剪成短片《杰克逊·波洛克 51》。照片与影片把注意力从成品转向动作过程：一个人绕着画布走动、出手、停顿、再出手。《秋韵》1957 年由大都会艺术博物馆通过乔治·A·赫恩基金入藏，编号 57.92；1949 年《生活》杂志曾刊专题提问他是不是美国最伟大的画家之一，工作室方法先经杂志成为全国话题，购藏与教材收录都在其后。</p><figure><img src="第八讲_files/w02_08-01_秋韵第30号_整幅_met.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>证明一幅画可以不靠形象与传统构图，仅凭动作痕迹和颜料层次成立。</p><h5>好在哪（可指认的地方）</h5><p>线的疏密承担深度而不是透视；滴珠、甩弧与断笔可逐一指认；画面四周不封口。</p><h5>吹在哪（可疑之处）</h5><p>"美国绘画顶点"来自批评家抬举，不是画面自证；滴画方法可被讲解重复，门槛不在神秘灵感。</p><h5>影响为何大</h5><p>动作痕迹成为画面本身，影响后来的行动绘画、身体表演与材料实践；教材必收。</p><h5>局限在哪</h5><p>拒绝图像与叙事，也拒绝了多数观众的进入路径；被当作国家象征后，画面强度容易被遮住。</p><p class="cap"><b>你去看的时候</b>：退后看整体疏密，找有没有视觉中心；凑近看颜料厚度与滴痕。</p><p class="cap"><b>图注</b>：杰克逊·波洛克，《秋韵：第 30 号，1950》，1950，布面珐琅漆，约 267×526 厘米，纽约大都会艺术博物馆。</p></div>
+<div class="work hasimg" id="w-08-02"><div class="no">08-02</div><h4>《一号 A，1948》｜1948</h4>
+<p>1948 年的波洛克还在摸索滴画边界。画布约一米七二高、两米六四宽，油与珐琅漆层层叠压，米黄底色上布满黑、白、银灰细线，右上角留有几处手印——直接用手接触画布留下的标记。这一时期他不再给画起描述性标题，改用编号；克拉斯纳解释，编号是中性的，让人们把画当作纯粹的绘画来看。</p>
+<p>作品 1949 年在贝蒂·帕森斯画廊第二次个展首次公开，当时题作《一号》。MoMA 1950 年购藏，编号 77.1950，是该馆较早收藏的波洛克滴画之一。档案显示，1949—50 年波洛克全年收入约 6500 美元，其中约 1500 美元来自这笔交易；对没有稳定订单的画家，博物馆购藏既是认可，也是实打实的收入。放在 1948 年语境里，这张画比《秋韵》更紧：线条仍能看出走向，局部残留形状影子。</p><figure><img src="第八讲_files/w04_08-02_一号A1948_整幅_moma.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>把地面作画、滴甩颜料的方法落到一件可被博物馆收藏的大尺寸作品上，证明它不是即兴涂鸦。</p><h5>好在哪（可指认的地方）</h5><p>手印位于右上，是身体直接接触画面的证据；细线方向可循，局部仍有形状残留。</p><h5>吹在哪（可疑之处）</h5><p>它常与后来的《秋韵》混为一谈，实际完成度仍有差距；作为过渡阶段作品，单看画面并不比成熟期更有力。</p><h5>影响为何大</h5><p>它是 MoMA 系统收藏<a class="term" href="术语表.html#t-19">抽象表现主义</a>的早期节点，机构认这条路线，后续展览与购藏才有依据。</p><h5>局限在哪</h5><p>底色与线条对比偏弱，复制品里容易糊成一片；没有形象依托，观众很难找到进入抓手。</p><p class="cap"><b>你去看的时候</b>：找右上角手印位置；辨认线条是否仍有走向；对比底色与线条明度差。</p><p class="cap"><b>图注</b>：杰克逊·波洛克，《一号 A，1948》，1948，油与珐琅漆布面，172.7×264.2 厘米，纽约现代艺术博物馆。</p></div>
+<div class="work hasimg" id="w-08-03"><div class="no">08-03</div><h4>《女人一》｜1950—1952</h4>
+<p>1950 年起，德库宁回到女性人物这个老题目，一张画画了两年多。他先画大量小稿，再上大画布；据 MoMA 资料，1950 年到 1952 年夏天，这张画被反复画上去、刮掉、重来，前后约五十次。中途他曾把画布从框上取下丢掉，经人劝说才捡回。</p>
+<p>画面是一个坐在椅上的女人：两只乳房是两团堆起的颜料，眼睛不对称，嘴被画成一道裂口；身体由粗细黑线勾勒，线条自成回环与滴痕；橙、蓝、黄、绿笔触多方向堆叠，有的地方被刮开再补回。她既是一团颜料，又能被认出是个人。德库宁说过，肉体是油画被发明出来的理由；他不回避身体，也不把身体画成供欣赏的对象。</p>
+<p>1953 年系列在西德尼·贾尼斯画廊展出，现场反应强烈；《时代》杂志报道，这位原本受<a class="term" href="术语表.html#t-02">前卫</a>抽象派推崇的画家，画了两年谁都认得出的女人。MoMA 1953 年购藏，编号 478.1953；收藏委员会记录写得坦率：画相当吓人，但充满活力，色彩品质可取。后世争议集中在形象上：有人读出粗暴与厌女，有人认为画的是怪诞生命力；德库宁否认有具体模特。</p><figure><img src="第八讲_files/w06_08-03_女人一_整幅_moma.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>证明抽象表现主义的笔触语言可以回头处理人物，<a class="term" href="术语表.html#t-41">具象</a>与抽象不是非此即彼。</p><h5>好在哪（可指认的地方）</h5><p>黑线轮廓与彩色笔触分层清楚；裂口、不对称的眼与堆起的乳房可逐一指认；刮擦痕迹说明反复修改。</p><h5>吹在哪（可疑之处）</h5><p>"最凶的女人"这类解读把画当成心理证据，超出画面能支持的范围；政治含义多是观者投射。</p><h5>影响为何大</h5><p>把人物题材重新接回抽象语言，通向八十年代新表现主义人物绘画；也是机构在争议中仍购藏的样本。</p><h5>局限在哪</h5><p>形象粗暴，容易被读成对女性的攻击；系列重复之后，方法本身也显出套路。</p><p class="cap"><b>你去看的时候</b>：找椅子位置；看两只眼睛是否对称；辨认哪些颜料层被刮过又补回。</p><p class="cap"><b>图注</b>：威廉·德库宁，《女人一》，1950—52，油与金属颜料布面，192.7×147.3 厘米，纽约现代艺术博物馆。</p></div>
+<div class="work hasimg" id="w-08-09"><div class="no">08-09</div><h4>《挖掘》｜1950</h4>
+<p>1950 年 6 月，德库宁完成这幅当时最大的画布，赶上第二十五届<a class="term" href="术语表.html#t-47">威尼斯双年展</a>。米白底上黑色钩线滑动分层，构成一片片错开的平面与开口轮廓；零星的红、黄、蓝碎片从线网里露出，像解剖后散落的器官、牙齿与工具形。形象始终若隐若现，不落到具体人物，但人物解剖的碎片已经在线条里涌动。它介于 1940 年代末的黑白抽象与后来的《女人》系列之间。</p>
+<p>1951 年芝加哥艺术博物馆以洛根购藏奖买下此画，编号 1952.1，205.7×254.6 厘米。本地评论当时并不买账，馆方董事会一度要求把画撤下；批评家托马斯·赫斯后来称它为本世纪大画之一。艺术史把它看作德库宁抽象阶段的代表作，也是机构在争议中确认纽约抽象路线的一个样本。</p>
+<p><b>图注</b>：威廉·德库宁，《挖掘》，1950，布面油画，205.7×254.6 厘米，芝加哥艺术博物馆（1952.1）。</p><figure><img src="第八讲_files/w08_08-09_挖掘_整幅_artic.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-08-10"><div class="no">08-10</div><h4>《首领》｜1950</h4>
+<p>克莱恩 1940 年代末从城市招牌、速写与书法式线条里提炼出黑白大幅笔痕。这幅画只有粗黑块面与斜线压在白底上，笔锋的宽窄、拖曳与回环直接留在布面；画面不指认具体物件，标题"首领"来自火车头的名字。黑色笔触彼此咬合，留出的白底同样参与结构，不靠颜色与细节推进。</p>
+<p>作品 1952 年由 MoMA 入藏，编号 2.1952，148.3×186.7 厘米，是行动绘画黑白一路的代表。格林伯格一路把它读作平面性的推进，罗森伯格一路则把粗笔痕迹读成画家身体的动作记录；两种批评框架在这件作品上都能找到依据。它以书法性的大块线条，影响了后来继续在黑白之间做抽象的画家。</p>
+<p><b>图注</b>：弗朗茨·克莱恩，《首领》，1950，布面油画，148.3×186.7 厘米，纽约现代艺术博物馆（2.1952）。</p><figure><img src="第八讲_files/w09_08-10_首领_整幅_moma.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-08-11"><div class="no">08-11</div><h4>《无题》｜1949</h4>
+<p>克拉斯纳 1948 年前后在卧室桌面上画出一批小尺幅"小图像"系列。这幅密排网格里挤满不可辨认的小符号，颜料多从管中直接挤出，重复短笔触叠成密层；她把这些符号比作童年学过、后来已不能读写的希伯来字母，有意不传达单一含义，而是建立一套私人符号的语言。与同时代大幅英雄式画面相比，它尺度小、信息密，走的是另一条路子。</p>
+<p>作品 1969 年由阿方索·奥索里奥捐赠入藏 MoMA，编号 500.1969，木板油画，121.9×93.9 厘米。克拉斯纳长期被"波洛克夫人"的身份遮住，1980 年代以后才被重新计入纽约画派；她在波洛克之外另有一条私密符号的路线。</p>
+<p><b>图注</b>：李·克拉斯纳，《无题》，1949，木板油画，121.9×93.9 厘米，纽约现代艺术博物馆（500.1969）。</p><figure><img src="第八讲_files/w10_08-11_无题1949_整幅_moma.jpg" alt="" loading="lazy"></figure></div>
+<div class="gal g3"><div class="galnote">画室与动作的现场记录</div><figure class="gi"><img src="第八讲_files/g11_1_08-24_德库宁画室绘制女人一_1950.jpg" alt="" loading="lazy"><figcaption>鲁迪·伯克哈特摄，德库宁 1950 年在画室绘制《女人一》小稿</figcaption></figure><figure class="gi"><img src="第八讲_files/g11_2_08-26_纳穆思影片波洛克地面作画_1951.jpg" alt="" loading="lazy"><figcaption>纳穆思短片《杰克逊·波洛克 51》画面，波洛克在地面画布上滴色，1951</figcaption></figure><figure class="gi"><img src="第八讲_files/g11_3_08-20_纳穆思拍波洛克作画_1950.jpg" alt="" loading="lazy"><figcaption>纳穆思 1950 年所摄波洛克工作室工作照</figcaption></figure></div>
+<div class="band"><span>组二 · 色域与观看时间</span></div>
+<h3>组二　色域：颜色、尺度与等待（1944—1961）</h3>
+<p>这一组处理色域与观看时间：画面不靠动作痕迹推进，而靠整片颜色、尺度与竖线组织，要求观众站定久看。从戈尔基的抒情生物形态，到罗斯科、纽曼的大色域，再到弗兰肯塞勒的渗色、斯蒂尔的厚涂断裂与莱因哈特的近黑画面，颜色与尺度各自承担结构。</p>
+<div class="work hasimg" id="w-08-12"><div class="no">08-12</div><h4>《肝是公鸡的鸡冠》｜1944</h4>
+<p>戈尔基生于亚美尼亚，1920 年流亡美国。这幅 1944 年大画把毕加索立体主义的形体打散，接上米罗式生物形态与超现实自动联想；画面布满器官状、禽鸟状的漂浮形，红、蓝、黄与灰白交织，没有可辨认的叙事。线条勾出的轮廓与晕染的色块彼此叠压，空间不是透视出来的，而是形状相互挤压出来的。</p>
+<p>作品 1956 年由西摩·诺克斯捐赠入藏布法罗 AKG 美术馆，编号 K1956:4，186.1×249.9 厘米。艺术史把他放在超现实主义通向抽象表现主义的接口上：欧洲流亡者带来的自动书写与生物形态，经他转为纽约一代的抒情抽象。戈尔基 1948 年因车祸去世，未及看到这条路线成为主流。</p>
+<p><b>图注</b>：阿希尔·戈尔基，《肝是公鸡的鸡冠》，1944，布面油画，186.1×249.9 厘米，布法罗 AKG 美术馆（K1956:4）。</p><figure><img src="第八讲_files/w13_08-12_肝是公鸡的鸡冠_整幅_akg.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-08-04"><div class="no">08-04</div><h4>西格拉姆壁画｜1958—1959</h4>
+<p>1958 年 6 月，约瑟夫·西格拉姆父子公司委托罗斯科为公园大道 375 号西格拉姆大厦底层四季餐厅绘制壁画。大厦由密斯·凡德罗与菲利普·约翰逊设计，1958 年落成；餐厅是曼哈顿最贵的用餐空间之一。酬劳 3.5 万美元，是当时抽象表现主义画家接到的最大一笔私人订件。罗斯科在工作室搭起脚手架，按餐厅现场尺寸比例制作画面。</p>
+<p>1958 年秋到 1959 年，他集中工作，先后画出三十幅左右大画，前期明亮强烈的颜色退去，换成栗红、暗红与黑；画面常是门框般的竖向结构，边缘慢慢过渡。他对朋友说过，想要让人感到被关进一间门窗都砌死的屋子那种压力。1959 年他与妻子察看餐厅后，认为这个奢华环境不适合自己的画；1960 年退出委托，退回订金。这批画此后分散：九幅归伦敦泰特，其余分藏华盛顿国家美术馆等机构及家族收藏。</p>
+<p>退出委托被后人讲成"艺术家拒绝金钱"的道德神话；实际合约、空间条件与画家本人判断都参与其中，不能简化成一句反抗商业。委托没有落成，画反而成了色域绘画最常被讨论的一组。</p><figure><img src="第八讲_files/w14_08-04_西格拉姆壁画红栗色_整幅_tate.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>检验大色域画面能不能为特定建筑空间服务，把绘画从单件挂画变成环境的一部分。</p><h5>好在哪（可指认的地方）</h5><p>色块边缘是过渡带而不是线；竖向门框结构收拢视线；暗色明度变化细，近看有微弱透光底色。</p><h5>吹在哪（可疑之处）</h5><p>"为艺术拒绝资本"的故事讲得过于干净，委托过程里也有空间测量、合约履行与人际考虑；精神性解释多来自后人追认。</p><h5>影响为何大</h5><p>确立色域绘画与<a class="term" href="术语表.html#t-24">装置</a>式观看的关系：画不是一扇窗，而是一面墙；分组陈列影响后来的美术馆专用展厅设计。</p><h5>局限在哪</h5><p>观看条件苛刻，灯光、距离与周边颜色都会毁掉效果；画册复制品几乎无法呈现现场压迫感。</p><p class="cap"><b>你去看的时候</b>：站近看色块边缘过渡；退后看整体明度；找有没有一处透出底色。</p><p class="cap"><b>图注</b>：马克·罗斯科，西格拉姆壁画（《红栗色上的红》，1959），1958—59，布面油画与合成颜料，分藏伦敦泰特、华盛顿国家美术馆等机构。</p></div>
+<div class="work hasimg" id="w-08-05"><div class="no">08-05</div><h4>《英雄的崇高的人》｜1950—1951</h4>
+<p>这张画约两米四二高、五米四二宽，是纽曼当时最大的一幅。整片暗红色域被几条竖向色带切开：有的是亮白细线，有的沉入红色之中，位置不对称，从顶到底贯通。画面没有人物，没有场景，标题来自他论文里的"崇高"一词，可译作"英雄的、崇高的人"。</p>
+<p>纽曼对观看距离有明确要求。他说，站在这张画前和遇见另一个人没有区别：先是身体上的反应，再有一层形而上的接触；如果人与人的相遇有意义，它会改变双方。作品 1950—51 年完成，MoMA 1969 年由本·海勒夫妇捐赠入藏，编号 240.1969。纽曼回应的是浪漫主义留下的题目：崇高原本来自人面对自然巨物时的渺小感，风景是崇高的载体；他把自然拿掉，只留色域和竖线，让崇高发生在观众与画面的直接遭遇里。</p><figure><img src="第八讲_files/w16_08-05_英雄的崇高的人_整幅_moma.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>在不依赖自然风景与人物形象的条件下，把崇高感放进一幅画的尺度与结构里。</p><h5>好在哪（可指认的地方）</h5><p>竖线宽窄与明度各有不同，贯通全画；红色域本身有深浅变化；尺度与人体比例形成直接对照。</p><h5>吹在哪（可疑之处）</h5><p>"崇高"的宣称与实际观看体验常有落差；理论文字大于画面说明，是这件作品常被批评的地方。</p><h5>影响为何大</h5><p>它是色域绘画与<a class="term" href="术语表.html#t-20">极少主义</a>之间的环节，竖线母题后来反复出现在装置、建筑立面与空间设计引用中。</p><h5>局限在哪</h5><p>母题重复，看多容易疲劳；小尺寸复制品里尺度感完全丢失，只剩一块红。</p><p class="cap"><b>你去看的时候</b>：看竖线是否等宽；注意红色深浅变化；对照画高与自己身体的比例。</p><p class="cap"><b>图注</b>：巴内特·纽曼，《英雄的崇高的人》，1950—51，布面油画，242.2×541.7 厘米，纽约现代艺术博物馆（240.1969）。</p></div>
+<div class="work hasimg" id="w-08-13"><div class="no">08-13</div><h4>《山与海》｜1952</h4>
+<p>从加拿大新斯科舍旅行回来后，弗兰肯塞勒在未上底、不上胶的粗纹画布上作画，把稀释颜料直接渗进布纹，炭笔线条压在透明色块之间；粉、蓝、绿的形状隐约对应海岸与山，不画具体风景。渗色画法让画面没有笔触堆叠的表面，颜色像浮在布纹里，底子的经纬始终透出来。</p>
+<p>作品 1952 年完成，219.4×297.8 厘米，长期借展华盛顿国家美术馆。1953 年莫里斯·路易丝与肯尼斯·诺兰看到此画，路易丝称它是"波洛克与之后可能性之间的桥"。渗色方法直接通向 1960 年代色域与染色绘画；她也是纽约画派中被长期低估的女性画家之一。</p>
+<p><b>图注</b>：海伦·弗兰肯塞勒，《山与海》，1952，油彩与炭笔于未上底布面，219.4×297.8 厘米，借展华盛顿国家美术馆。</p><figure><img src="第八讲_files/w18_08-13_山与海_整幅_nga.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-08-14"><div class="no">08-14</div><h4>《1957-D No.1》｜1957</h4>
+<p>斯蒂尔是行动绘画与色域两路之间的衔接者。这幅大画以厚堆颜料划出纵向断裂：黑底上黄与白呈锯齿状撕开，边缘参差如地层断层；画面不出现形象，颜色与笔触的厚度承担全部结构。颜料不是平涂在表面，而是被刮刀与画刀堆出层次，露出底下被掀开的色层。</p>
+<p>作品 1959 年由西摩·诺克斯 Jr. 捐赠入藏布法罗 AKG 美术馆，编号 K1959:26，287×403.9 厘米。斯蒂尔 1951 年起与商业画廊和同行圈子疏离，作品长期少被陈列；1960 年代以后批评界重新把他计入抽象表现主义的早期创新者。其厚涂断裂的表面，后来被色域绘画与极简雕塑分别取用。</p>
+<p><b>图注</b>：克利福德·斯蒂尔，《1957-D No.1》，1957，布面油画，287×403.9 厘米，布法罗 AKG 美术馆（K1959:26）。</p><figure><img src="第八讲_files/w19_08-14_1957D第一号_整幅_akg.jpg" alt="" loading="lazy"></figure></div>
+<div class="work hasimg" id="w-08-15"><div class="no">08-15</div><h4>《抽象绘画》｜1960—1961</h4>
+<p>莱因哈特 1953 年以后只画近黑方画。这幅画初看是一块纯黑，久看才分出几种黑与三乘三网格：角上偏红，中间竖条偏蓝黑、横条偏绿黑。他追求"纯粹、抽象、非对象、无时间无空间、无关系、无私心"的绘画，把手笔刷到看不出手笔；画面不提供图像焦点，也不保留个人情绪的痕迹。</p>
+<p>作品 1963 年由 MoMA 经交换购入，编号 570.1963，152.4×152.4 厘米。它把色域绘画对观看时间的要求推到极限：细节在复制品里几乎丢失，只有站在原作前久看才显现。这条反图像、反个人表现的路线，直接通向极少主义与 1960 年代<a class="term" href="术语表.html#t-21">观念艺术</a>。</p>
+<p><b>图注</b>：阿道夫·莱因哈特，《抽象绘画》，1960—61，布面油画，152.4×152.4 厘米，纽约现代艺术博物馆（570.1963）。</p><figure><img src="第八讲_files/w20_08-15_抽象绘画196061_整幅_moma.jpg" alt="" loading="lazy"></figure></div>
+<div class="gal g3"><div class="galnote">机构、城市与陈列空间</div><figure class="gi"><img src="第八讲_files/g21_1_08-22_西格拉姆大厦外观_1958.jpg" alt="" loading="lazy"><figcaption>西格拉姆大厦，1958 年落成，罗斯科壁画委托的场地</figcaption></figure><figure class="gi"><img src="第八讲_files/g21_2_08-28_曼哈顿天际线_1950s.jpg" alt="" loading="lazy"><figcaption>1950 年代曼哈顿天际线，纽约作为艺术中心的城市背景</figcaption></figure><figure class="gi"><img src="第八讲_files/g21_3_08-21_愤怒者合影_1951.jpg" alt="" loading="lazy"><figcaption>1951 年《生活》杂志刊出的"愤怒者"合影，纽约画派的群体图像</figcaption></figure></div>
+<div class="band"><span>组三 · 身体、声音与符号</span></div>
+<h3>组三　身体、声音与符号：纽约之外与波普前奏（1952—1955）</h3>
+<p>这一组把问题推出画布与乐器：培根拆解经典肖像里的身体状态，具体派用身体搅动泥土，凯奇把环境声当作作品，约翰斯把现成符号重新画回画面。四件作品分处英国、日本、美国，时间集中在 1952 至 1955 年前后，末一件已露出波普前奏。</p>
+<div class="work hasimg" id="w-08-06"><div class="no">08-06</div><h4>《根据委拉斯开兹〈英诺森十世肖像〉的研究》｜1953</h4>
+<p>1650 年前后，委拉斯开兹画过教皇英诺森十世肖像：教皇坐在椅上，红衣白裘，目光直视观者。培根没见过原作，依据的是照片复制件。1953 年他画出这件变体：教皇仍坐在椅中，双手搭在扶手上，头脸被拉成一道竖着的模糊带，嘴张开，像在尖叫；背景是垂直条纹，两道黄色弧线像栏杆把人物围住。原作的红与紫被保留，尊严被抽走。</p>
+<p>这是培根约五十幅教皇变体中的一件，作于 1949 至 1971 年间。所据版本为得梅因艺术中心藏本，布面油画，153×118 厘米。画在英美都引起争议：观众习惯的教皇肖像应庄重、有权势，培根给出的却是被压在栏杆后面、张嘴失控的身体。他在访谈中谈的是对委拉斯开兹这幅画的迷恋，而不是对权力的嘲讽；读成政治讽刺，多是观者投射。</p>
+<p>技法上，培根用拖扫笔触让面部失去轮廓，身体与背景之间没有清晰边界；黄色弧线既像空间结构，也像囚禁的栏。他引用经典的方式不是致敬，而是解剖：保留姿势与配色，换掉人物的内在状态。</p><figure><img src="第八讲_files/w23_08-06_研究英诺森十世肖像_整幅_desmoines.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>示范经典图像可以被拆开重写：保留姿势与配色，替换人物内在状态，而不依赖<a class="term" href="术语表.html#t-39">写实</a>记录。</p><h5>好在哪（可指认的地方）</h5><p>面部模糊方向是竖向；栏杆弧线与垂直条纹把人物框住；服饰红白关系仍可辨，与失控的脸形成反差。</p><h5>吹在哪（可疑之处）</h5><p>"嘲讽教权"的政治读法没有画家自述支持；暴力画面被当作情绪标本消费，也是常见误读。</p><h5>影响为何大</h5><p>图像挪用成为后来艺术的常规手段；扭曲人体的表现语言影响新表现主义与摄影影像实践。</p><h5>局限在哪</h5><p>变体重复之后手法可被识别；痛苦题材容易进入视觉消费，复制传播时强度被稀释。</p><p class="cap"><b>你去看的时候</b>：对照原作看哪部分被保留（姿势、颜色）；看脸的模糊方向；辨认栏杆线条位置。</p><p class="cap"><b>图注</b>：弗朗西斯·培根，《根据委拉斯开兹〈英诺森十世肖像〉的研究》，1953，布面油画，153×118 厘米，美国得梅因艺术中心（所据版本）。</p></div>
+<div class="work hasimg" id="w-08-07"><div class="no">08-07</div><h4>白发一雄《挑战泥》｜1955</h4>
+<p>具体美术协会 1954 年在关西结成，1955 年 10 月首届展在东京小原会馆举行。成员白发一雄在馆外庭院堆起混合料：水泥、壁灰、砂、砾石、黏土与树枝搅在一起。他只着腰布，三次当众跳进泥堆，用身体的翻滚、推挤和蹬踏搅动材料，留下身体挣扎的痕迹。</p>
+<p>这不是一幅可以挂进画廊的画。泥堆在展览期间留在现场，展后丢弃，作品只通过照片与影片记录留存；它属于后来所说的行为与绘画之间的实践。白发一雄把脚作画的方法从画布延伸到身体与材料的直接遭遇：颜料或泥土不再是被手施加的对象，而是被身体重量搅动的物质。</p>
+<p>具体派常被外界贴上"东方禅意"标签，这与实际纲领不符。协会早期发言反传统、带攻击性，强调材料直接使用和身体动作，与禅宗没有直接承继关系。1958 年在纽约玛莎·杰克逊画廊办首次美国展览，批评界指责它模仿波洛克；西方观众长期把它当作抽象表现主义的亚洲分支，低估了它自身方法。</p><figure><img src="第八讲_files/w25_08-07_挑战泥_现场记录_1955.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>检验抽象是否可以不经过画笔与画布，直接成为身体与材料的一次遭遇。</p><h5>好在哪（可指认的地方）</h5><p>痕迹来自身体重量与动作方向；材料被翻动、压陷、推挤，状态不可重复；记录照片保留现场空间关系。</p><h5>吹在哪（可疑之处）</h5><p>"东方精神"的解释框架把具体派塞进神秘化的东方想象，掩盖了它具体的技术与组织主张。</p><h5>影响为何大</h5><p>它是行动绘画在亚洲的对应实践，预演了 1960 年代<a class="term" href="术语表.html#t-55">偶发艺术</a>、<a class="term" href="术语表.html#t-23">行为艺术</a>与材料实践；也是战后跨国艺术网络节点。</p><h5>局限在哪</h5><p>作品依赖现场，照片无法传达身体强度；方法一旦固定为表演，后续重复容易流于姿态。</p><p class="cap"><b>你去看的时候</b>：看泥堆上身体压出的痕迹方向；辨认混合料里的不同材料；注意作品没有可移动成品。</p><p class="cap"><b>图注</b>：白发一雄，《挑战泥》，1955，首届具体美术协会展现场行为，水泥、壁灰、砂、砾、黏土与树枝混合料；残留物展后丢弃，以记录照片与影片留存，无单一永久馆藏。</p></div>
+<div class="work hasimg" id="w-08-08"><div class="no">08-08</div><h4>凯奇《4′33″》｜1952</h4>
+<p>1952 年 8 月 29 日晚，纽约州伍德斯托克 Maverick 音乐厅举行当代钢琴作品音乐会，为艺术家福利基金筹款，节目还包括布列兹、厄尔·布朗、考埃尔、费尔德曼与沃尔夫的作品。钢琴家大卫·都铎坐到钢琴前，首演约翰·凯奇《4′33″》。</p>
+<p>作品分三个乐章，演奏者全程不发出有意的声音。都铎以开合琴盖标记每个乐章起止，用秒表计时；第一乐章时听众听见室外风吹树动，第二乐章有雨滴打在屋顶，第三乐章厅内响起低语和走动声。凯奇后来回忆，第一乐章是风声，第二乐章是雨声，第三乐章是听众自己制造的各种声音。作品结构是时间，不是音高；乐谱上没有音符，只标明沉默。</p>
+<p>MoMA 藏有 1952/53 年比例记谱版乐谱，是现存最早版本；首演所用原始手稿已经佚失。这件作品常被当作恶作剧，凯奇坚持它是严肃创作：音乐不必只发生在乐器上，听见本身就是内容；每次演出环境不同，作品必然每次都不一样。它把"听"从作品里拆出来，影响了后续的舞蹈、戏剧与行为实践。</p><figure><img src="第八讲_files/w27_08-08_4分33秒乐谱_整幅_moma.jpg" alt="" loading="lazy"></figure></div>
+<div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>回答音乐能不能没有演奏出的声音仍然成立，把注意力从乐器转到听众所处的环境声。</p><h5>好在哪（可指认的地方）</h5><p>三乐章结构由时间长度划分；乐谱以竖线比例记录时长，页面近乎空白；演奏动作只剩翻谱、看表与开合琴盖。</p><h5>吹在哪（可疑之处）</h5><p>"沉默的音乐"说法不准确：作品里充满声音，只是不由演奏者发出；把它看成玩笑，是当年多数听众的反应，也延续到今天。</p><h5>影响为何大</h5><p>取消声音等级，环境声进入作曲；直接通向观念音乐、<a class="term" href="术语表.html#t-56">环境艺术</a>与后来的行为表演。</p><h5>局限在哪</h5><p>一次体验足够，重复演出容易变成仪式；录音无法传达现场差异，作品必须在场理解。</p><p class="cap"><b>你去看的时候</b>：注意乐手动作（翻谱、看表、琴盖开合）；听厅内环境声；留意总时长是否精确到四分三十三秒。</p><p class="cap"><b>图注</b>：约翰·凯奇，《4′33″》（比例记谱版乐谱），1952/53，纸本墨水，纽约现代艺术博物馆藏；1952 年 8 月 29 日伍德斯托克 Maverick 音乐厅首演，大卫·都铎演奏。</p></div>
+<div class="work hasimg" id="w-08-16"><div class="no">08-16</div><h4>《旗》｜1954—1955</h4>
+<p>约翰斯 1954 年梦见一面国旗，随后以烧蜡颜料、油彩与报纸<a class="term" href="术语表.html#t-27">拼贴</a>在布面三合板上画出星条旗。布条与报纸浸进热蜡贴到铅笔轮廓里，表面厚而有裂纹，星与条纹是人人认得的现成符号；手工笔触、拼贴残字与国家图案叠在同一平面上，分不清哪一层是画、哪一层是物。</p>
+<p>作品 1973 年由菲利普·约翰逊为纪念巴尔捐赠入藏 MoMA，编号 106.1973，蜡画、油彩与拼贴于布面裱三合板，三拼板，107.3×153.8 厘米。它出现在抽象表现主义高潮的尾巴上：画面仍是手工笔触，对象却是最普通的国家符号。按约翰斯自己的说法，他画的是"心智已经知道的东西"；这一思路拆掉了抽象与再现之间的墙，直接接出下一章的波普与图像艺术。</p>
+<p><b>图注</b>：贾斯珀·约翰斯，《旗》，1954—55（背面署 1954），蜡画、油彩与拼贴于布面裱三合板三拼板，107.3×153.8 厘米，纽约现代艺术博物馆（106.1973）。</p><figure><img src="第八讲_files/w29_08-16_旗_整幅_moma.jpg" alt="" loading="lazy"></figure></div>
+<div class="gal g3"><div class="galnote">跨国实践与同期门类</div><figure class="gi"><img src="第八讲_files/g30_1_08-25_具体派首届展现场_1955.jpg" alt="" loading="lazy"><figcaption>1955 年首届具体美术协会展，嶋本昭三《请走上去》现场</figcaption></figure><figure class="gi"><img src="第八讲_files/g30_2_08-27_都铎在预置钢琴前_1950s.jpg" alt="" loading="lazy"><figcaption>钢琴家大卫·都铎在预置钢琴前，凯奇作品的首演演奏者</figcaption></figure><figure class="gi"><img src="第八讲_files/g30_3_08-29_鸟园俱乐部比波普演出_1950s.jpg" alt="" loading="lazy"><figcaption>纽约鸟园俱乐部比波普演出，1950 年代黑白现场照</figcaption></figure></div>
+<h3>人物卡</h3>
+<div class="pcard"><div class="who"><b>杰克逊·波洛克</b><span>　1912—1956　美国，滴画与身体动作</span></div><p>波洛克生于怀俄明州科迪，在加州长大，1929 年到纽约，跟随本顿学画，三十年代受墨西哥壁画与荣格心理学影响。1943 年进入佩吉·古根海姆画廊办展，1947 年前后发展出地面滴画做法。1945 年与克拉斯纳搬到东汉普顿斯普林斯，在谷仓工作室作画，1956 年车祸去世。他要回答的问题是：一幅画不靠构图与形象，只靠颜料落地时的物理行为，能不能立得住。</p></div>
+<div class="pcard"><div class="who"><b>威廉·德库宁</b><span>　1904—1997　荷兰裔美国，在抽象边缘上留住人物</span></div><p>德库宁生于鹿特丹，早年在本地商业画室当学徒，1926 年移居美国。他受过扎实造型训练，素描与人体功夫在同代人之上，三十年代一度参与公共壁画设计。他和波洛克走两条路：波洛克把形象彻底拿掉，德库宁始终在抽象与具象之间来回。1948 年在贝蒂·帕森斯画廊办纽约首次个展，1953 年《女人》系列在西德尼·贾尼斯画廊展出，引起艺术界骚动。</p></div>
+<div class="pcard"><div class="who"><b>马克·罗斯科</b><span>　1903—1970　俄裔美国，色域与观看空间</span></div><p>罗斯科生于俄国德文斯克（今陶格夫匹尔斯），1913 年随家移居美国。早年画城市景与神话题材，1940 年代末转向色域绘画：边缘模糊的长方形色块在画布上浮动，尺寸随观看距离放大。他强调自己关心的是基本人类情感——悲剧、狂喜、厄运，而不是装饰效果。1970 年在工作室自杀。</p></div>
+<div class="pcard"><div class="who"><b>巴内特·纽曼</b><span>　1905—1970　美国，崇高与竖线</span></div><p>纽曼生于纽约，早年做过教师、撰稿人与艺术组织工作，1940 年代末才形成自己的画面语言。他把贯穿画面的竖向色带称为"拉链"（zip）：贴胶带留出边界，再涂满两侧色域。1948 年写成论文《崇高即在此时》，提出在缺少崇高传说的时代艺术如何创造崇高感。他与罗森伯格、罗斯科同属纽约画派圈子，展出机会长期不顺。</p></div>
+<div class="pcard"><div class="who"><b>弗朗茨·克莱恩</b><span>　1910—1962　美国，黑白大笔痕与书法性线条</span></div><p>克莱恩生于宾夕法尼亚，早年在伦敦学绘画，回纽约后先画城市景与商业题材，1940 年代末转向黑白抽象。他从招牌速写、炭笔放大稿里提炼出粗黑块面与斜线，笔锋的拖曳、回环与咬合直接留在布面；画面不要颜色，不要可指认的物件，只留下动作留下的线条结构，是行动绘画黑白一路的代表。</p></div>
+<div class="pcard"><div class="who"><b>李·克拉斯纳</b><span>　1908—1984　美国，小图像系列与私密符号</span></div><p>克拉斯纳生于纽约布鲁克林，先后在普拉特学院、国家设计学院与霍夫曼工作室学习，1930 年代参与联邦艺术项目。她长期在波洛克的身份阴影下工作，画面线索连续不断：1940 年代末的"小图像"以密排私人符号为特征，此后又有大幅抒情抽象与拼贴阶段。她同时是波洛克作品的整理者与圈子的连接者，1980 年代以后独立创作才被系统计入纽约画派。</p></div>
+<div class="pcard"><div class="who"><b>海伦·弗兰肯塞勒</b><span>　1928—2011　美国，渗色画法与色域桥梁</span></div><p>弗兰肯塞勒生于纽约，在亨特学院学习，受纳基安与霍夫曼影响。1952 年《山与海》把稀释颜料渗进未上底的粗纹画布，开出染色绘画路径；1950 年代中期以后在色域与风景画之间来回。她介于行动绘画与 1960 年代色域、染色绘画之间，是承上启下的一环。</p></div>
+<div class="pcard"><div class="who"><b>弗朗西斯·培根</b><span>　1909—1992　爱尔兰裔英国，扭曲的人体与经典引用</span></div><p>培根生于都柏林，父母是英国人，少年离家，在柏林、巴黎短暂停留后定居伦敦。他几乎没受过正规学院训练，早年做过家具与地毯设计，1940 年代中期才以绘画立足。1944 年《十字架底座三人物习作》在伦敦展出，成为职业起点。他画尖叫的教皇、孤立的人体和笼子般的结构，关心人的神经系统状态，而不是长相。</p></div>
+<div class="pcard"><div class="who"><b>吉原治良</b><span>　1905—1972　日本，具体美术协会的组织者</span></div><p>吉原治良生于大阪，实业家庭出身，后任吉原制油社长，自学绘画。1954 年在关西组织年轻画家结成具体美术协会，座右铭是"不要模仿别人"，要求每件作品找到一种别人没做过的方法。成员包括白发一雄、嶋本昭三、上前条耳等人，以身体动作、材料直接使用与可参与的装置为特征；1958 年在纽约玛莎·杰克逊画廊办首次美国展览。</p></div>
+<div class="pcard"><div class="who"><b>约翰·凯奇</b><span>　1912—1992　美国，把听与时间推出乐器</span></div><p>凯奇生于洛杉矶，早年学作曲，受勋伯格影响，1930 年代接触禅宗，在北卡罗来纳黑山学院任教。他研究偶然操作、静默与环境声，把作曲从音高组织转到时间结构与听者所处的空间。与具体派的身体实践分处美国与日本，门类不同，指向同一方向：艺术不必停在手和乐器上，身体与时间本身可以成为作品。</p></div>
+<h2 id="s4">四　同一时间的其他门类</h2>
+<p>绘画之外，同一个年代的其他门类也在处理同一道题：把作者的身体、环境与时间纳入作品，同时回应战后的城市与社会条件。</p>
+<h3>建筑：玻璃盒子与公司立面</h3>
+<p>西格拉姆大厦是这一时期国际风格摩天楼的样本：密斯·凡德罗与菲利普·约翰逊设计，1958 年落成，青铜立面与深色玻璃网格，楼前留出广场，成为战后公司建筑的模板。同一时期密斯 1951 年建成的范斯沃斯住宅是另一方向：玻璃盒子架在钢柱上，架空于草地。建筑在这一代已用结构与材料回答空间问题，不再依附绘画的造型规则。</p>
+<h3>音乐：即兴成为作者性</h3>
+<p>凯奇之外，爵士乐在同一时期完成转型。比波普（bebop）在四十年代中期由查理·帕克、迪兹·吉莱斯皮等人推进，快速旋律、复杂和声与即兴演奏成为核心；即兴不再是乐队里的装饰段落，而被当作演奏者个人风格的展示。交响乐一侧，科普兰、伯恩斯坦把本土题材写进管弦乐。</p>
+<h3>文学与戏剧：垮掉的一代与等待的人</h3>
+<p>凯鲁亚克 1957 年出版《在路上》，长句快节奏，写一群人横穿各州的公路生活，过程本身成为内容。金斯堡 1956 年出版长诗《嚎叫》，1957 年在旧金山因淫秽指控受审，判决不成立，案件成为言论自由的公开讨论。戏剧上，贝克特《等待戈多》1953 年在巴黎上演，两个人等一个不来的人，两幕循环；观众抱怨"什么都没发生"，这恰是作品的内容。文学与戏剧都在取消情节的必然性，与绘画取消形象是同一个方向。</p>
+<h3>摄影：外来者拍本国形象</h3>
+<p>罗伯特·弗兰克是瑞士裔摄影师，1958 年在法国出版摄影集《美国人》，八十三张黑白照片，拍国旗、汽车、酒吧、病床与葬礼，顺序经过编排。构图常偏斜，人物多背对镜头，不追求"决定性瞬间"的完美；画册先在瑞士出版，1959 年美国版跟进，改变了纪实摄影语法，允许粗糙、失衡与私人视角。纳穆思拍摄的画家工作照是另一条线索：动作被镜头记录后，反过来成为画派公众形象的一部分。</p>
+<h3>电影：重复剪辑与不可靠叙述</h3>
+<p>《午后的迷惘》（梅雅·德伦，1943，约十四分钟，无对白）靠重复剪辑制造不确定：一个女人反复回到同一栋房子，楼梯上出现另一个自己，手里的钥匙变成刀；结尾两个"她"同时在画面里。同一段路走了几次，每次略有不同，观众开始怀疑哪一次是真的；象征道具偏直给，今天看略显图解。</p>
+<p>第二部只作比较：《双重赔偿》（比利·怀尔德，1944）开场男主角夜里开车，对着录音机独白，交代自己为钱和女人杀了人；百叶窗条纹把影子切在人脸和墙上，像牢房栏杆。影片从开头就给出结局，剩下篇幅看人物如何一步步走进去。前者拆现实连续性，后者维持现实感却调整叙述位置；两者都在处理"观众知道什么、何时知道"。</p>
+<h2 id="s5">五　思潮汇总：这批人共同改变了什么</h2>
+<h3>共享的做法与成形年份</h3>
+<p>这批人路径并不统一：波洛克与德库宁靠手势动作，罗斯科与纽曼靠色域尺度，培根处理扭曲人体，具体派与凯奇把身体和时间推出画布。他们在 1940 年代末到 1950 年代中先后成形，共享一个判断：画不必先完成对物体的规范复制，画家在动作、材料与当下感受中的遭遇，可以成为画面核心。</p>
+<h3>命名：词从哪里来</h3>
+<p>"抽象表现主义"一词早有使用，流行开来是战后的事；"行动绘画"由罗森伯格 1952 年 12 月在 ARTnews 文章《美国行动画家》中提出，他写画布是行动的舞台，画布上发生的不是一幅画，而是一个事件。格林伯格 1955 年文章《美国式绘画》则从平面性出发梳理这条路线。两者框架不同：罗森伯格强调动作与事件，格林伯格强调画面<a class="term" href="术语表.html#t-34">媒介</a>本身。词先是批评话语，后来才成为画派招牌。</p>
+<h3>三层影响：哪些当时生效，哪些后来追认</h3>
+<p>制度上，1948 年之后独立画廊与博物馆购藏成为通道，MoMA 国际项目 1952 年启动，巡回展览把美国绘画送往海外，这些在五十年代已经落地。教学上，当代绘画进入大学课程与教材，是战后教育扩招之后逐步进入的，五十年代末到六十年代初见效。市场上，画商与杂志先把画家做成公众人物，<a class="term" href="术语表.html#t-43">拍卖</a>价格与机构地位随后跟上；"美国艺术的成年"这类封号属于后来由美术史与展览追认。</p>
+<div class="points"><div class="lab">本节要点</div><ul><li>共同改变的不是画法松紧，而是作品成立的依据：动作、材料与当下遭遇可以替代对物体的复制</li><li>机构、教学、市场三条腿接力：博物馆先认路线，课程随后收录，价格与封号最后跟上</li><li>批评话语先于流派命名："行动绘画""美国式绘画"都来自批评家文章，再被回收为招牌</li></ul></div>
+<h2 id="s6">六　反方与争议</h2>
+<h3>学院与机构的标准：画不像、画不完</h3>
+<p>学院体制遗留的标准在战后仍然有效：素描不准确、透视不成立、画面没有完成度，是保守评审对这批画的主要指责。这套标准在摄影普及之前有其合理性，因为绘画长期承担记录与教化职能；抽象画放弃形象之后，这些指责失去了原有验收对象，但标准本身不会自动退场。大都会 1950 年《今日美国绘画》展览的评选争议，就是两套标准在机构内部的冲突。</p>
+<h3>同行内部：抽象路线之间的分歧</h3>
+<p>同行内部的反对声来自两个方向。一部分画家反对格林伯格把"平面性"写成绘画的唯一归宿，认为这条理论把媒介条件说成了艺术的全部；另一部分人认为波洛克被过度解释，动作痕迹被赋予超出画面的心理与政治含义。纽约画派圈子内部关系也不稳定，帕森斯画廊时期的盟友在五十年代陆续分手。</p>
+<h3>审查与公众：不爱国、看不懂与冷战两端</h3>
+<p>公众一侧的反应分两头。美国保守派在麦卡锡年代把抽象艺术指为"不爱国"，甚至与共产主义嫌疑挂钩；苏联一侧的社会主义现实主义批评则把抽象表现主义判为"帝国主义的没落艺术"。两边标准相反，逻辑相似：作品必须服务于集体目标，个人实验不构成豁免理由。普通观众最直接的意见是"这我也能画"：滴画门槛被讲得神秘，实际方法可以教，难的是控制与持续。</p>
+<h3>冷战资金：档案与推断分开</h3>
+<p>关于这批画与冷战的关系，需要把有据可查的部分和推断分开。档案可以证实：文化自由大会 1950 年 6 月在西柏林成立，总部设在巴黎；1966 年《纽约时报》披露其接受中央情报局资助，1967 年《堡垒》杂志等跟进报道，前 CIA 人员汤姆·布拉登公开承认资金渠道。MoMA 国际项目在 1952 至 1962 年间与 CIA 资助的文化机构有过协调。档案不能证实的是：具体哪一次展览、哪一件购藏受到情报官员直接指导；"抽象表现主义是情报机构制造出来的"属于推断，不是文件记录。</p>
+<p>吉尔博《纽约如何窃取了现代艺术的观念》把艺术崛起放进冷战政治、机构与市场的语境考察，不是为"中情局造画"提供证据。桑德斯《文化冷战》梳理了资金链，也有评论指出她把赞助与作品之间的线画得过直。结论是：技术成就是真实的，对外推广也是真实的；两者之间的因果强度，目前没有档案支持强断言。</p>
+<h2 id="s7">七　观念的移交</h2>
+<p>送走的旧观念是：现代艺术的中心固定在巴黎，风格按时间先后排队进步，作品价值由学院沙龙裁判。换上的观念是：艺术中心可以跨大西洋迁移；"自由"既可以是美学主张，也可以成为被机构使用的形象；一幅画的地位由博物馆、批评、课程与对外文化网络共同认证。留给下一讲的难题是：如果连"自由"都可以被营销和陈列，商品、广告图像与现成物为什么不能进入美术馆。</p>
+<h2 id="s8">八　延伸资源</h2>
+<div class="lab">一　馆方藏品页</div><ul class="res"><li><a href="https://www.moma.org/collection/works/78699" target="_blank" rel="noopener">波洛克《一号 A，1948》</a><span class="meta">MoMA 藏品页 works/78699。1950 年购藏，过渡阶段滴画。</span></li><li><a href="https://www.moma.org/collection/works/79810" target="_blank" rel="noopener">德库宁《女人一》</a><span class="meta">MoMA 藏品页 works/79810。1950—52 年反复修改约五十次。</span></li><li><a href="https://www.artic.edu/artworks/76244/excavation" target="_blank" rel="noopener">德库宁《挖掘》</a><span class="meta">芝加哥艺术博物馆藏品页 76244。1950 年作，205.7×254.6 厘米。</span></li><li><a href="https://www.moma.org/collection/works/78319" target="_blank" rel="noopener">克莱恩《首领》</a><span class="meta">MoMA 藏品页 works/78319。1950 年作，黑白大幅笔痕。</span></li><li><a href="https://www.moma.org/collection/works/79836" target="_blank" rel="noopener">克拉斯纳《无题，1949》</a><span class="meta">MoMA 藏品页 works/79836。"小图像"系列，木板油画 121.9×93.9 厘米。</span></li><li><a href="https://www.moma.org/collection/works/79250" target="_blank" rel="noopener">纽曼《英雄的崇高的人》</a><span class="meta">MoMA 藏品页 works/79250。1950—51 年作，色域与竖线母题。</span></li><li><a href="https://www.moma.org/collection/works/79982" target="_blank" rel="noopener">莱因哈特《抽象绘画》</a><span class="meta">MoMA 藏品页 works/79982。1960—61 年作，近黑画面与三乘三网格。</span></li><li><a href="https://www.moma.org/collection/works/78805" target="_blank" rel="noopener">约翰斯《旗》</a><span class="meta">MoMA 藏品页 works/78805。1954—55 年作，蜡画、油彩与拼贴。</span></li><li><a href="https://www.moma.org/collection/works/163616" target="_blank" rel="noopener">凯奇《4′33″》乐谱</a><span class="meta">MoMA 藏品页 works/163616。1952/53 年纸本比例记谱版，现存最早版本。</span></li></ul>
+<div class="lab">二　他馆藏品与艺术家档案</div><ul class="res"><li><a href="https://www.tate.org.uk/visit/tate-modern/display/in-the-studio/mark-rothko-seagram-murals" target="_blank" rel="noopener">罗斯科西格拉姆壁画</a><span class="meta">泰特现代展厅页。1958—59 年委托，退出后九幅归泰特。</span></li><li><a href="https://buffaloakg.org/artworks/k195926-1957-d-no-1" target="_blank" rel="noopener">斯蒂尔《1957-D No.1》</a><span class="meta">布法罗 AKG 美术馆藏品页。1957 年作，287×403.9 厘米。</span></li><li><a href="https://www.theartstory.org/artist/frankenthaler-helen/" target="_blank" rel="noopener">弗兰肯塞勒《山与海》</a><span class="meta">The Art Story 艺术家条目。1952 年作，未上底布面渗色画法起点。</span></li><li><a href="https://www.theartstory.org/artist/gorky-arshile/" target="_blank" rel="noopener">戈尔基《肝是公鸡的鸡冠》</a><span class="meta">The Art Story 艺术家条目。1944 年作，超现实抒情抽象通向行动绘画的环节。</span></li><li><a href="https://desmoinesartcenter.org/wp-content/uploads/2021/05/transcripts-for-AC-audio-tours.pdf" target="_blank" rel="noopener">培根《英诺森十世肖像研究》</a><span class="meta">得梅因艺术中心馆藏音频导览记录。1953 年版本，教皇变体系列之一。</span></li><li><a href="https://www.tate.org.uk/art/art-terms/gutai" target="_blank" rel="noopener">具体派（Gutai）</a><span class="meta">泰特艺术术语词条。1954 年结成，1955 年首届展。</span></li></ul>
+<div class="lab">三　研究专著与批评</div><ul class="res"><li><a href="https://press.uchicago.edu/ucp/books/book/chicago/H/bo25998669.html" target="_blank" rel="noopener">吉尔博《纽约如何窃取了现代艺术的观念》</a><span class="meta">芝加哥大学出版社书页。抽象表现主义、自由与冷战的语境研究。</span></li><li><a href="https://www.artnews.com/artnews/news/top-ten-artnews-stories-not-a-picture-but-an-event-181/amp/" target="_blank" rel="noopener">罗森伯格《美国行动画家》</a><span class="meta">ARTnews 1952 年 12 月原文重刊摘录。画布是行动舞台，发生的是事件而非画面。</span></li><li><a href="https://academic.oup.com/jah/article-lookup/doi/10.2307/2700530" target="_blank" rel="noopener">桑德斯《文化冷战》</a><span class="meta">牛津学术期刊书评条目（JSTOR 收录）。梳理文化自由大会资金链，亦被批评把赞助与作品的线画得过直。</span></li></ul>
+<div class="summary"><p>1945 年之后，现代艺术的裁判权从巴黎学院与沙龙转到纽约的博物馆、批评、课程与对外文化机构。波洛克的滴画、德库宁的人物、罗斯科与纽曼的色域，在工作室里解决的是画面问题；这些画的国际地位，则由收藏陈列、杂志传播、大学教学和文化项目一步步托举。培根从经典肖像里拆出失控的身体，具体派与凯奇把身体动作和环境时间推出画笔与乐器的边界，约翰斯把现成符号重新画回画面，通向波普前奏。需要分开算账的是：这批作品的技术突破有画面依据，而它被表述为"自由世界的视觉代表"，是冷战语境下机构选择的结果。档案可以证实文化自由大会与情报资金的渠道，但不能证明具体展览或购藏受情报机构直接指导；混为一谈，既高估宣传的力量，也低估画面自身的改变。</p></div><div class="orn">◆</div><div class="chapfoot"><div class="rule"></div><div class="row"><div class="side prev"><span class="tag">上一讲·1929—1945</span><a href="第七讲.html">第七讲　艺术家站哪边</a></div><div class="idx">◈</div><div class="side next"><span class="tag">下一讲·1962—1975</span><a href="第九讲.html">第九讲　超市里的艺术</a></div></div></div>
+</main></div></div></body></html>
