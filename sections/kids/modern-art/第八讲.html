@@ -168,6 +168,15 @@ b.pn{font-weight:700;color:#f4ead2;letter-spacing:.01em}
   color:#948d80;letter-spacing:.02em;margin:-4px 0 8px}
 .pcard .pen{font-style:italic;font-size:12px;font-weight:400;color:#8c857a;
   letter-spacing:.04em;margin-left:10px}
+/* 人物卡带肖像：左文右图，窄屏上图下文 */
+.pcard.hasp{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:22px;padding-right:16px}
+.pcard.hasp .pbody{min-width:0}
+.pcard.hasp .pfig{margin:16px 0 10px}
+.pcard.hasp .pfig img{width:100%;height:auto;display:block;border-radius:4px;filter:grayscale(.25)}
+.pcard.hasp .pfig figcaption{margin:6px 0 0;font-size:10px;color:var(--ink-3);font-family:var(--mono);
+  letter-spacing:.06em}
+@media (max-width:820px){.pcard.hasp{grid-template-columns:minmax(0,1fr)}
+  .pcard.hasp .pfig{order:-1;max-width:240px}}
 /* 联图（拼合块）：2/3/4 联，同一图注带，图下各自短注 */
 .gal{display:grid;gap:8px;margin:var(--s3) 0;padding:14px 16px;background:var(--card-2);border-radius:7px}
 .gal.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -179,6 +188,24 @@ b.pn{font-weight:700;color:#f4ead2;letter-spacing:.01em}
 .gal figure.gi img{width:100%;height:auto;max-height:420px;object-fit:contain;background:#0e1015;border-radius:3px}
 .gal figure.gi figcaption{margin:5px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink-3)}
 @media (max-width:900px){.gal.g2,.gal.g3,.gal.g4{grid-template-columns:minmax(0,1fr)}}
+/* 侧图块：文字与图并排，宽度 30/36/45 可选，窄屏堆叠上图下文 */
+.side{display:grid;gap:20px;align-items:start;margin:26px 0 38px}
+.side.w30{grid-template-columns:minmax(0,1fr) 30%}
+.side.w36{grid-template-columns:minmax(0,1fr) 36%}
+.side.w45{grid-template-columns:minmax(0,1fr) 45%}
+.side.rev.w30{grid-template-columns:30% minmax(0,1fr)}
+.side.rev.w36{grid-template-columns:36% minmax(0,1fr)}
+.side.rev.w45{grid-template-columns:45% minmax(0,1fr)}
+.side .stxt{min-width:0}
+.side .stxt>p:first-child{margin-top:0}
+.side .sfig{margin:0}
+.side .sfig img{width:100%;height:auto;display:block;border-radius:3px}
+.side .sfig figcaption{margin:6px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-3);
+  font-family:var(--sans);letter-spacing:.01em}
+@media (max-width:760px){
+  .side.w30,.side.w36,.side.w45,.side.rev.w30,.side.rev.w36,.side.rev.w45{grid-template-columns:minmax(0,1fr)}
+  .side .sfig{order:-1}
+}
 /* 时段分隔带 */
 .band{display:flex;align-items:center;gap:14px;margin:34px 0 16px;
   font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold)}
@@ -318,13 +345,13 @@ b.pn{font-weight:700;color:#f4ead2;letter-spacing:.01em}
 <p><b>图注</b>：贾斯珀·约翰斯，《旗》，1954—55（背面署 1954），蜡画、油彩与拼贴于布面裱三合板三拼板，107.3×153.8 厘米，纽约现代艺术博物馆（106.1973）。</p><figure><img src="第八讲_files/w29_08-16_旗_整幅_moma.jpg" alt="" loading="lazy"></figure></div>
 <div class="gal g3"><div class="galnote">跨国实践与同期门类</div><figure class="gi"><img src="第八讲_files/g30_1_08-25_具体派首届展现场_1955.jpg" alt="" loading="lazy"><figcaption>1955 年首届具体美术协会展，嶋本昭三《请走上去》现场</figcaption></figure><figure class="gi"><img src="第八讲_files/g30_2_08-27_都铎在预置钢琴前_1950s.jpg" alt="" loading="lazy"><figcaption>钢琴家大卫·都铎在预置钢琴前，凯奇作品的首演演奏者</figcaption></figure><figure class="gi"><img src="第八讲_files/g30_3_08-29_鸟园俱乐部比波普演出_1950s.jpg" alt="" loading="lazy"><figcaption>纽约鸟园俱乐部比波普演出，1950 年代黑白现场照</figcaption></figure></div>
 <h3>人物卡</h3>
-<div class="pcard"><div class="who"><b>杰克逊·波洛克</b><i class="pen">Jackson Pollock</i><span>　1912—1956　美国，滴画与身体动作</span></div><p>波洛克生于怀俄明州科迪，在加州长大，1929 年到纽约，跟随本顿学画，三十年代受墨西哥壁画与荣格心理学影响。1943 年进入佩吉·古根海姆画廊办展，1947 年前后发展出地面滴画做法。1945 年与克拉斯纳搬到东汉普顿斯普林斯，在谷仓工作室作画，1956 年车祸去世。他要回答的问题是：一幅画不靠构图与形象，只靠颜料落地时的物理行为，能不能立得住。</p></div>
-<div class="pcard"><div class="who"><b>威廉·德库宁</b><i class="pen">Willem de Kooning</i><span>　1904—1997　荷兰裔美国，在抽象边缘上留住人物</span></div><p>德库宁生于鹿特丹，早年在本地商业画室当学徒，1926 年移居美国。他受过扎实造型训练，素描与人体功夫在同代人之上，三十年代一度参与公共壁画设计。他和波洛克走两条路：波洛克把形象彻底拿掉，德库宁始终在抽象与具象之间来回。1948 年在贝蒂·帕森斯画廊办纽约首次个展，1953 年《女人》系列在西德尼·贾尼斯画廊展出，引起艺术界骚动。</p></div>
-<div class="pcard"><div class="who"><b>马克·罗斯科</b><i class="pen">Mark Rothko</i><span>　1903—1970　俄裔美国，色域与观看空间</span></div><p>罗斯科生于俄国德文斯克（今陶格夫匹尔斯），1913 年随家移居美国。早年画城市景与神话题材，1940 年代末转向色域绘画：边缘模糊的长方形色块在画布上浮动，尺寸随观看距离放大。他强调自己关心的是基本人类情感——悲剧、狂喜、厄运，而不是装饰效果。1970 年在工作室自杀。</p></div>
-<div class="pcard"><div class="who"><b>巴内特·纽曼</b><i class="pen">Barnett Newman</i><span>　1905—1970　美国，崇高与竖线</span></div><p>纽曼生于纽约，早年做过教师、撰稿人与艺术组织工作，1940 年代末才形成自己的画面语言。他把贯穿画面的竖向色带称为"拉链"（zip）：贴胶带留出边界，再涂满两侧色域。1948 年写成论文《崇高即在此时》，提出在缺少崇高传说的时代艺术如何创造崇高感。他与罗森伯格、罗斯科同属纽约画派圈子，展出机会长期不顺。</p></div>
-<div class="pcard"><div class="who"><b>弗朗茨·克莱恩</b><i class="pen">Franz Kline</i><span>　1910—1962　美国，黑白大笔痕与书法性线条</span></div><p>克莱恩生于宾夕法尼亚，早年在伦敦学绘画，回纽约后先画城市景与商业题材，1940 年代末转向黑白抽象。他从招牌速写、炭笔放大稿里提炼出粗黑块面与斜线，笔锋的拖曳、回环与咬合直接留在布面；画面不要颜色，不要可指认的物件，只留下动作留下的线条结构，是行动绘画黑白一路的代表。</p></div>
-<div class="pcard"><div class="who"><b>李·克拉斯纳</b><i class="pen">Lee Krasner</i><span>　1908—1984　美国，小图像系列与私密符号</span></div><p>克拉斯纳生于纽约布鲁克林，先后在普拉特学院、国家设计学院与霍夫曼工作室学习，1930 年代参与联邦艺术项目。她长期在波洛克的身份阴影下工作，画面线索连续不断：1940 年代末的"小图像"以密排私人符号为特征，此后又有大幅抒情抽象与拼贴阶段。她同时是波洛克作品的整理者与圈子的连接者，1980 年代以后独立创作才被系统计入纽约画派。</p></div>
-<div class="pcard"><div class="who"><b>海伦·弗兰肯塞勒</b><i class="pen">Helen Frankenthaler</i><span>　1928—2011　美国，渗色画法与色域桥梁</span></div><p>弗兰肯塞勒生于纽约，在亨特学院学习，受纳基安与霍夫曼影响。1952 年《山与海》把稀释颜料渗进未上底的粗纹画布，开出染色绘画路径；1950 年代中期以后在色域与风景画之间来回。她介于行动绘画与 1960 年代色域、染色绘画之间，是承上启下的一环。</p></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>杰克逊·波洛克</b><i class="pen">Jackson Pollock</i><span>　1912—1956　美国，滴画与身体动作</span></div><p>波洛克生于怀俄明州科迪，在加州长大，1929 年到纽约，跟随本顿学画，三十年代受墨西哥壁画与荣格心理学影响。1943 年进入佩吉·古根海姆画廊办展，1947 年前后发展出地面滴画做法。1945 年与克拉斯纳搬到东汉普顿斯普林斯，在谷仓工作室作画，1956 年车祸去世。他要回答的问题是：一幅画不靠构图与形象，只靠颜料落地时的物理行为，能不能立得住。</p></div><figure class="pfig"><img src="第八讲_files/pf32_Jackson Pollock.jpg" alt="" loading="lazy"><figcaption>杰克逊·波洛克</figcaption></figure></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>威廉·德库宁</b><i class="pen">Willem de Kooning</i><span>　1904—1997　荷兰裔美国，在抽象边缘上留住人物</span></div><p>德库宁生于鹿特丹，早年在本地商业画室当学徒，1926 年移居美国。他受过扎实造型训练，素描与人体功夫在同代人之上，三十年代一度参与公共壁画设计。他和波洛克走两条路：波洛克把形象彻底拿掉，德库宁始终在抽象与具象之间来回。1948 年在贝蒂·帕森斯画廊办纽约首次个展，1953 年《女人》系列在西德尼·贾尼斯画廊展出，引起艺术界骚动。</p></div><figure class="pfig"><img src="第八讲_files/pf33_Willem de Kooning.jpg" alt="" loading="lazy"><figcaption>威廉·德库宁</figcaption></figure></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>马克·罗斯科</b><i class="pen">Mark Rothko</i><span>　1903—1970　俄裔美国，色域与观看空间</span></div><p>罗斯科生于俄国德文斯克（今陶格夫匹尔斯），1913 年随家移居美国。早年画城市景与神话题材，1940 年代末转向色域绘画：边缘模糊的长方形色块在画布上浮动，尺寸随观看距离放大。他强调自己关心的是基本人类情感——悲剧、狂喜、厄运，而不是装饰效果。1970 年在工作室自杀。</p></div><figure class="pfig"><img src="第八讲_files/pf34_Mark Rothko.jpg" alt="" loading="lazy"><figcaption>马克·罗斯科</figcaption></figure></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>巴内特·纽曼</b><i class="pen">Barnett Newman</i><span>　1905—1970　美国，崇高与竖线</span></div><p>纽曼生于纽约，早年做过教师、撰稿人与艺术组织工作，1940 年代末才形成自己的画面语言。他把贯穿画面的竖向色带称为"拉链"（zip）：贴胶带留出边界，再涂满两侧色域。1948 年写成论文《崇高即在此时》，提出在缺少崇高传说的时代艺术如何创造崇高感。他与罗森伯格、罗斯科同属纽约画派圈子，展出机会长期不顺。</p></div><figure class="pfig"><img src="第八讲_files/pf35_Barnett Newman.jpg" alt="" loading="lazy"><figcaption>巴内特·纽曼</figcaption></figure></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>弗朗茨·克莱恩</b><i class="pen">Franz Kline</i><span>　1910—1962　美国，黑白大笔痕与书法性线条</span></div><p>克莱恩生于宾夕法尼亚，早年在伦敦学绘画，回纽约后先画城市景与商业题材，1940 年代末转向黑白抽象。他从招牌速写、炭笔放大稿里提炼出粗黑块面与斜线，笔锋的拖曳、回环与咬合直接留在布面；画面不要颜色，不要可指认的物件，只留下动作留下的线条结构，是行动绘画黑白一路的代表。</p></div><figure class="pfig"><img src="第八讲_files/pf36_Franz Kline.jpg" alt="" loading="lazy"><figcaption>弗朗茨·克莱恩</figcaption></figure></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>李·克拉斯纳</b><i class="pen">Lee Krasner</i><span>　1908—1984　美国，小图像系列与私密符号</span></div><p>克拉斯纳生于纽约布鲁克林，先后在普拉特学院、国家设计学院与霍夫曼工作室学习，1930 年代参与联邦艺术项目。她长期在波洛克的身份阴影下工作，画面线索连续不断：1940 年代末的"小图像"以密排私人符号为特征，此后又有大幅抒情抽象与拼贴阶段。她同时是波洛克作品的整理者与圈子的连接者，1980 年代以后独立创作才被系统计入纽约画派。</p></div><figure class="pfig"><img src="第八讲_files/pf37_Lee Krasner.jpg" alt="" loading="lazy"><figcaption>李·克拉斯纳</figcaption></figure></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>海伦·弗兰肯塞勒</b><i class="pen">Helen Frankenthaler</i><span>　1928—2011　美国，渗色画法与色域桥梁</span></div><p>弗兰肯塞勒生于纽约，在亨特学院学习，受纳基安与霍夫曼影响。1952 年《山与海》把稀释颜料渗进未上底的粗纹画布，开出染色绘画路径；1950 年代中期以后在色域与风景画之间来回。她介于行动绘画与 1960 年代色域、染色绘画之间，是承上启下的一环。</p></div><figure class="pfig"><img src="第八讲_files/pf38_Helen Frankenthaler.jpg" alt="" loading="lazy"><figcaption>海伦·弗兰肯塞勒</figcaption></figure></div>
 <div class="pcard"><div class="who"><b>弗朗西斯·培根</b><i class="pen">Francis Bacon</i><span>　1909—1992　爱尔兰裔英国，扭曲的人体与经典引用</span></div><p>培根生于都柏林，父母是英国人，少年离家，在柏林、巴黎短暂停留后定居伦敦。他几乎没受过正规学院训练，早年做过家具与地毯设计，1940 年代中期才以绘画立足。1944 年《十字架底座三人物习作》在伦敦展出，成为职业起点。他画尖叫的教皇、孤立的人体和笼子般的结构，关心人的神经系统状态，而不是长相。</p></div>
 <div class="pcard"><div class="who"><b>吉原治良</b><i class="pen">Jiro Yoshihara</i><span>　1905—1972　日本，具体美术协会的组织者</span></div><p>吉原治良生于大阪，实业家庭出身，后任吉原制油社长，自学绘画。1954 年在关西组织年轻画家结成具体美术协会，座右铭是"不要模仿别人"，要求每件作品找到一种别人没做过的方法。成员包括白发一雄、嶋本昭三、上前条耳等人，以身体动作、材料直接使用与可参与的装置为特征；1958 年在纽约玛莎·杰克逊画廊办首次美国展览。</p></div>
 <div class="pcard"><div class="who"><b>约翰·凯奇</b><i class="pen">John Cage</i><span>　1912—1992　美国，把听与时间推出乐器</span></div><p>凯奇生于洛杉矶，早年学作曲，受勋伯格影响，1930 年代接触禅宗，在北卡罗来纳黑山学院任教。他研究偶然操作、静默与环境声，把作曲从音高组织转到时间结构与听者所处的空间。与具体派的身体实践分处美国与日本，门类不同，指向同一方向：艺术不必停在手和乐器上，身体与时间本身可以成为作品。</p></div>

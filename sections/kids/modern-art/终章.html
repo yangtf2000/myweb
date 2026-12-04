@@ -168,6 +168,15 @@ b.pn{font-weight:700;color:#f4ead2;letter-spacing:.01em}
   color:#948d80;letter-spacing:.02em;margin:-4px 0 8px}
 .pcard .pen{font-style:italic;font-size:12px;font-weight:400;color:#8c857a;
   letter-spacing:.04em;margin-left:10px}
+/* 人物卡带肖像：左文右图，窄屏上图下文 */
+.pcard.hasp{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:22px;padding-right:16px}
+.pcard.hasp .pbody{min-width:0}
+.pcard.hasp .pfig{margin:16px 0 10px}
+.pcard.hasp .pfig img{width:100%;height:auto;display:block;border-radius:4px;filter:grayscale(.25)}
+.pcard.hasp .pfig figcaption{margin:6px 0 0;font-size:10px;color:var(--ink-3);font-family:var(--mono);
+  letter-spacing:.06em}
+@media (max-width:820px){.pcard.hasp{grid-template-columns:minmax(0,1fr)}
+  .pcard.hasp .pfig{order:-1;max-width:240px}}
 /* 联图（拼合块）：2/3/4 联，同一图注带，图下各自短注 */
 .gal{display:grid;gap:8px;margin:var(--s3) 0;padding:14px 16px;background:var(--card-2);border-radius:7px}
 .gal.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -179,6 +188,24 @@ b.pn{font-weight:700;color:#f4ead2;letter-spacing:.01em}
 .gal figure.gi img{width:100%;height:auto;max-height:420px;object-fit:contain;background:#0e1015;border-radius:3px}
 .gal figure.gi figcaption{margin:5px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink-3)}
 @media (max-width:900px){.gal.g2,.gal.g3,.gal.g4{grid-template-columns:minmax(0,1fr)}}
+/* 侧图块：文字与图并排，宽度 30/36/45 可选，窄屏堆叠上图下文 */
+.side{display:grid;gap:20px;align-items:start;margin:26px 0 38px}
+.side.w30{grid-template-columns:minmax(0,1fr) 30%}
+.side.w36{grid-template-columns:minmax(0,1fr) 36%}
+.side.w45{grid-template-columns:minmax(0,1fr) 45%}
+.side.rev.w30{grid-template-columns:30% minmax(0,1fr)}
+.side.rev.w36{grid-template-columns:36% minmax(0,1fr)}
+.side.rev.w45{grid-template-columns:45% minmax(0,1fr)}
+.side .stxt{min-width:0}
+.side .stxt>p:first-child{margin-top:0}
+.side .sfig{margin:0}
+.side .sfig img{width:100%;height:auto;display:block;border-radius:3px}
+.side .sfig figcaption{margin:6px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-3);
+  font-family:var(--sans);letter-spacing:.01em}
+@media (max-width:760px){
+  .side.w30,.side.w36,.side.w45,.side.rev.w30,.side.rev.w36,.side.rev.w45{grid-template-columns:minmax(0,1fr)}
+  .side .sfig{order:-1}
+}
 /* 时段分隔带 */
 .band{display:flex;align-items:center;gap:14px;margin:34px 0 16px;
   font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold)}
@@ -350,10 +377,10 @@ b.pn{font-weight:700;color:#f4ead2;letter-spacing:.01em}
 <p><b>图注</b>：厦门达达成员，焚烧作品现场，1986 年 11 月 23 日，厦门新艺术广场；地面白粉书写宣言，立幅"达达展在此结束"。</p>
 <p><b>你去看的时候</b>：圈内圈外分别写了哪些字；作品残骸如何摆放；现场有多少人。</p><figure><img src="终章_files/w26_z2-13_厦门达达_焚烧现场广场_1986.jpg" alt="" loading="lazy"></figure></div>
 <div class="pcard"><div class="who"><b>舒群</b><i class="pen">Shu Qun</i><span>　1958—　吉林洮南生，北方艺术群体组织者之一，理性绘画</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1958 年生于吉林洮南，祖籍安徽旌德，1978 年考入鲁迅美术学院中国画系，1982 年毕业，后任黑龙江省文联《北方文学》杂志美术编辑。</p><h5>问题</h5><p>以冷峻、几何化的图式回应乡土绘画的温情，把理性与形而上思考放进画面的结构秩序。</p><h5>代表作</h5><p>《绝对原则》组画（1985）、《世界美术全集系列》（1991）。</p><h5>今天</h5><p>作为北方群体与理性绘画的理论组织者之一，被收入 85 新潮群体研究章节。</p></div></div>
-<div class="pcard"><div class="who"><b>王广义</b><i class="pen">Wang Guangyi</i><span>　1957—　哈尔滨生，北方艺术群体成员，后以《大批判》系列知名</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1957 年生于哈尔滨，1980 年考入浙江美术学院油画系，1984 年夏毕业，回哈尔滨任教。</p><h5>问题</h5><p>1984 至 1985 年以背向肃立的抽象人物和冷寂极地场景，实践群体主张的理性与秩序。</p><h5>代表作</h5><p>《凝固的北方极地》系列（1984—1985）、《大批判》系列（1990 起）。</p><h5>今天</h5><p>前一段被写入 85 新潮北方群体脉络，后一段成为<a class="term" href="术语表.html#t-52">政治波普⁠<span class="ten">（political pop）</span></a>标签下被讨论较多的图式之一。</p></div></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>王广义</b><i class="pen">Wang Guangyi</i><span>　1957—　哈尔滨生，北方艺术群体成员，后以《大批判》系列知名</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1957 年生于哈尔滨，1980 年考入浙江美术学院油画系，1984 年夏毕业，回哈尔滨任教。</p><h5>问题</h5><p>1984 至 1985 年以背向肃立的抽象人物和冷寂极地场景，实践群体主张的理性与秩序。</p><h5>代表作</h5><p>《凝固的北方极地》系列（1984—1985）、《大批判》系列（1990 起）。</p><h5>今天</h5><p>前一段被写入 85 新潮北方群体脉络，后一段成为<a class="term" href="术语表.html#t-52">政治波普⁠<span class="ten">（political pop）</span></a>标签下被讨论较多的图式之一。</p></div></div><figure class="pfig"><img src="终章_files/pf31_Wang Guangyi.jpg" alt="" loading="lazy"><figcaption>王广义</figcaption></figure></div>
 <div class="pcard"><div class="who"><b>谷文达</b><i class="pen">Gu Wenda</i><span>　1955—　上海生，观念水墨较早的实践者</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1955 年生于上海，1978 年考入浙江美术学院山水画研究生班，师从陆俨少，1981 年毕业留校，1987 年赴美。</p><h5>问题</h5><p>以错字、反字、错位字和水墨装置拆解汉字的可读意义，同时改写传统写意水墨的审美惯例。</p><h5>代表作</h5><p>《遗失的王朝·静则生灵》（1984—1985）、文字系列与《正反的字》（1986）。</p><h5>今天</h5><p>被视为观念水墨与文字解构实践的早期样本，后以人发装置进入国际展览回路。</p></div></div>
 <div class="pcard"><div class="who"><b>黄永砯</b><i class="pen">Huang Yong Ping</i><span>　1954—2019　厦门生，厦门达达成员，观念装置艺术家</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1954 年生于福建厦门，1977 年考入浙江美术学院油画系，1982 年毕业，1989 年起居巴黎，2019 年卒于巴黎。</p><h5>问题</h5><p>把现成品、文本与动作引入创作，以可操作的行动代替中西立场之争。</p><h5>代表作</h5><p>《〈中国绘画史〉与〈现代绘画简史〉在洗衣机里搅拌了两分钟》（1987）、《蝙蝠计划》（2002）。</p><h5>今天</h5><p>被列入中国较早一批观念艺术实践者，作品多进入国际美术馆收藏与双年展体系。</p></div></div>
-<div class="pcard"><div class="who"><b>徐冰</b><i class="pen">Xu Bing</i><span>　1955—　重庆生，版画出身，文字观念工程</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1955 年生于重庆，祖籍浙江温岭，1977 年入中央美院版画系，1981 年毕业留校任教，1987 年获硕士学位，1990 年移居纽约。</p><h5>问题</h5><p>从版画的复数性与间接性出发，把制作过程和文字的意指系统作为作品题目。</p><h5>代表作</h5><p>《五个复数系列》（1987—1988）、《天书》（1987—1991）。</p><h5>今天</h5><p>作为中国当代艺术代表人物之一，作品被多座国际美术馆收藏并进入艺术史教科书。</p></div></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>徐冰</b><i class="pen">Xu Bing</i><span>　1955—　重庆生，版画出身，文字观念工程</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1955 年生于重庆，祖籍浙江温岭，1977 年入中央美院版画系，1981 年毕业留校任教，1987 年获硕士学位，1990 年移居纽约。</p><h5>问题</h5><p>从版画的复数性与间接性出发，把制作过程和文字的意指系统作为作品题目。</p><h5>代表作</h5><p>《五个复数系列》（1987—1988）、《天书》（1987—1991）。</p><h5>今天</h5><p>作为中国当代艺术代表人物之一，作品被多座国际美术馆收藏并进入艺术史教科书。</p></div></div><figure class="pfig"><img src="终章_files/pf37_Xu Bing.jpg" alt="" loading="lazy"><figcaption>徐冰</figcaption></figure></div>
 <div class="pcard"><div class="who"><b>张培力</b><i class="pen">Zhang Peili</i><span>　1957—　杭州生，85 新空间与池社成员，录像艺术早期实践者</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1957 年 11 月生于杭州，1980 年考入浙江美术学院油画系，1984 年毕业，参与组织"85 新空间"展览与池社。</p><h5>问题</h5><p>先以冷峻平涂的绘画剥离情绪与题材，再把录像时间和重复动作变成创作材料。</p><h5>代表作</h5><p>《休止音符》（1985）、《30×30》（1988）。</p><h5>今天</h5><p>被视为中国录像艺术较早的开拓者之一，后期转向录像、摄影与装置教学。</p></div></div>
 <h3>三　1989 年前后：展览、身体与现场</h3>
 <p>1989 年 2 月的中国现代艺术展，是 1985 年以来群体与新潮实践的一次集中集结，也成为这一轮运动在官方美术馆通道内的收尾。展后几年，大型展览通道收窄，一部分艺术家离开美术馆体系，把身体、街头和日常处境作为材料，在北京东村、昆明、郑州、成都等地组织现场实践。作品多无正式展出渠道，靠照片、录像、刊物文章和后来的双年展、档案展进入艺术史。本段九件：一件大展，八件现场作品；涉裸体的现场影像只保留可公开展示者，其余在图注注明。</p>
@@ -446,7 +473,7 @@ b.pn{font-weight:700;color:#f4ead2;letter-spacing:.01em}
 <p>工作顺序是：先设计身体行为现场，拍成照片，筛选剪辑后定为绘画摹本，再以超写实油画完成。画面男子坐姿，周身涂苍白妆彩，表情近乎麻木，手中握一只剥去皮的鸟；苍白、伪装与异化的身体构成诡异图像。石冲 1987 年毕业于湖北美院油画系，此作获第三届中国油画年展银奖，评奖时评委对授金奖有过争论。尹吉男评论，他把行为的当代性与油画手艺的古典性统辖在一个系统里；作品后入泰康美术馆收藏，被视为架上绘画接入身体议题的早期样本。</p>
 <p><b>图注</b>：石冲，《欣慰中的年轻人》，1995，布面油画，152×74 厘米，泰康美术馆藏；展厅陈列照。</p>
 <p><b>你去看的时候</b>：坐姿与手中物件；妆彩覆盖部位；有无手绘痕迹。</p><figure><img src="终章_files/w57_z4-08_石冲欣慰中的年轻人_展厅照_1995.jpg" alt="" loading="lazy"></figure></div>
-<div class="pcard"><div class="who"><b>张晓刚</b><i class="pen">Zhang Xiaogang</i><span>　1958 年生　昆明，家族记忆与集体面孔</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1958 年生于昆明，1978 至 1982 年就读四川美术学院油画系，毕业后在昆明、重庆两地工作，1999 年移居北京。</p><h5>问题</h5><p>把家族老照片里被磨平个性的集体神情，转成平光、同貌、以红线相连的油画图式。</p><h5>代表作</h5><p>《血缘：大家庭》系列（1993—1994）；《失忆与记忆》系列（2002 年起）。</p><h5>今天</h5><p>这套图式是 1990 年代国际双年展与收藏体系识别中国当代绘画的主要样本之一。</p></div></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>张晓刚</b><i class="pen">Zhang Xiaogang</i><span>　1958 年生　昆明，家族记忆与集体面孔</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1958 年生于昆明，1978 至 1982 年就读四川美术学院油画系，毕业后在昆明、重庆两地工作，1999 年移居北京。</p><h5>问题</h5><p>把家族老照片里被磨平个性的集体神情，转成平光、同貌、以红线相连的油画图式。</p><h5>代表作</h5><p>《血缘：大家庭》系列（1993—1994）；《失忆与记忆》系列（2002 年起）。</p><h5>今天</h5><p>这套图式是 1990 年代国际双年展与收藏体系识别中国当代绘画的主要样本之一。</p></div></div><figure class="pfig"><img src="终章_files/pf60_Zhang Xiaogang.jpg" alt="" loading="lazy"><figcaption>张晓刚</figcaption></figure></div>
 <div class="pcard"><div class="who"><b>毛旭辉</b><i class="pen">Mao Xuhui</i><span>　1956 年生　重庆生于昆明，西南"新具象"一路</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1956 年 6 月生于重庆，同年随父母移居昆明，1982 年毕业于云南艺术学院油画专业，曾在昆明市电影公司任美术师，1993 年停薪留职成为职业画家。</p><h5>问题</h5><p>在生命表现之后，把日常静物提炼成承载权力意象的符号图式，同时守住绘画性本身。</p><h5>代表作</h5><p>《家长》系列（1989—1993）；《剪刀》系列（1994 年起）。</p><h5>今天</h5><p>他是 85 新潮西南分支与 90 年代图式化绘画之间连贯的一条线索。</p></div></div>
 <div class="pcard"><div class="who"><b>方力钧</b><i class="pen">Fang Lijun</i><span>　1963 年生　河北邯郸，圆明园画家村与光头形象</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1963 年生于河北邯郸，1983 年毕业于河北轻工业学校陶瓷美术专业，1989 年毕业于中央美术学院版画系，同年入住圆明园附近村落，后形成圆明园画家村。</p><h5>问题</h5><p>用光头、仰视与怪笑的固定形象，记录一代脱离体制的边缘青年的自嘲状态。</p><h5>代表作</h5><p>《系列二》（1991—1992）；木刻《1996.11》（1995）。</p><h5>今天</h5><p>光头形象是玩世现实主义进入 90 年代中国当代艺术常规叙述的视觉代表。</p></div></div>
 <div class="pcard"><div class="who"><b>刘小东</b><i class="pen">Liu Xiaodong</i><span>　1963 年生　辽宁，新生代写实一路</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1963 年生于辽宁，1988 年毕业于中央美术学院油画系，1995 至 1996 年攻读硕士，1994 年起在中央美院油画系任教。</p><h5>问题</h5><p>不美化人物，以写生方式画身边朋友、亲属与日常角落，把写实绘画留在具体经验里。</p><h5>代表作</h5><p>《晚餐》（1991）；《烧耗子》（1998）。</p><h5>今天</h5><p>他的日常写实是 90 年代学院绘画转向生活现场的样本，后来的工地与移民题材沿这条线展开。</p></div></div>
@@ -482,7 +509,7 @@ b.pn{font-weight:700;color:#f4ead2;letter-spacing:.01em}
 <p>2003 年起每年拍一段，2007 年完成，五段约五小时。标题取自魏晋七位文士竹林清谈的典故；七名当代青年被置于山林、城市与港口：第一部在黄山，着西装、提公文包，在松林山石间游走；第二部回到上海，众人在公寓交谈、饮食、演奏；第四部 2006 年在山东威海港口拍摄。全片没有完整情节，对话、声响与音乐断续并置，黑白胶片质感常被与 1930、1940 年代上海电影及黑色电影并读。作品 2007 年随第 52 届威尼斯双年展首次完整面世；艺术史叙述将其看作 2000 年后中国影像从单频道录像走向多段长片的代表样本。</p>
 <p><b>图注</b>：杨福东，《竹林七贤》之一，2003，35 毫米黑白胶片黄山段；全作 2003—2007，五段约五小时。</p>
 <p><b>你去看的时候</b>：服装携带物；场景人物比例；黑白影调与颗粒。</p><figure><img src="终章_files/w71_z5-06_杨福东_竹林七贤黄山群像_2003.jpg" alt="" loading="lazy"></figure></div>
-<div class="pcard"><div class="who"><b>蔡国强</b><i class="pen">Cai Guo-Qiang</i><span>　1957 年生　福建泉州，火药爆破事件与大型装置</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1957 年 12 月生于福建泉州，1981 年入上海戏剧学院舞台美术专业；1986 年赴日本，1995 年移居纽约，以火药、爆破事件与装置为媒介。</p><h5>问题</h5><p>以一次性现场火光处理自然、宇宙与地方历史，把不可留存的事件转化为档案、影像与后续火药画。</p><h5>代表作</h5><p>《万里长城延长一万米：为外星人作的计划第十号》（1993）；2008 年北京奥运会开幕式焰火"大脚印"；《天梯》（2015）。</p><h5>今天</h5><p>他是作品同时进入国际美术馆个展、双年展与公共传播的中国艺术家代表之一，现场事件如何进入收藏与艺术史，是其主要议题。</p></div></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>蔡国强</b><i class="pen">Cai Guo-Qiang</i><span>　1957 年生　福建泉州，火药爆破事件与大型装置</span></div><div class="acct"><div class="lab gold">鉴赏</div><h5>出身</h5><p>1957 年 12 月生于福建泉州，1981 年入上海戏剧学院舞台美术专业；1986 年赴日本，1995 年移居纽约，以火药、爆破事件与装置为媒介。</p><h5>问题</h5><p>以一次性现场火光处理自然、宇宙与地方历史，把不可留存的事件转化为档案、影像与后续火药画。</p><h5>代表作</h5><p>《万里长城延长一万米：为外星人作的计划第十号》（1993）；2008 年北京奥运会开幕式焰火"大脚印"；《天梯》（2015）。</p><h5>今天</h5><p>他是作品同时进入国际美术馆个展、双年展与公共传播的中国艺术家代表之一，现场事件如何进入收藏与艺术史，是其主要议题。</p></div></div><figure class="pfig"><img src="终章_files/pf74_Cai Guo-Qiang.jpg" alt="" loading="lazy"><figcaption>蔡国强</figcaption></figure></div>
 <h2 id="s4">四　同一时间的其他门类</h2>
 <p>绘画之外，1979 至 2000 年前后的建筑、电影、声音与摄影，在同一时段处理同一组问题：脱离既定图解与宣传口径，回到具体的人、土地与日常环境；作品先在现场、录像和展览中被看见，命名与评价随后补上。本节按门类排二十二件作品卡：建筑四件，电影五件，摇滚与实验音乐七件，磁带与港台流行三件，摄影三件。各件末尾说明它与同期绘画争夺的是哪一个问题，便于把门类并置回看。</p>
 <h3>建筑</h3>
@@ -620,9 +647,9 @@ b.pn{font-weight:700;color:#f4ead2;letter-spacing:.01em}
 <p>《厦门达达现代艺术展》1986 年 9 月 28 日至 10 月 5 日在厦门文化宫举行，十三位参展人，作品包括绘画、实物与装置（见 z2-13）。11 月 20 日成员决定焚烧作品，23 日将展出作品搬到宫外新艺术广场集中烧毁；刚下过雨，土场泥泞。黄永砯用石灰在地面写下"达达死了""不消灭艺术生活不得安宁"等字样，林嘉华以黑体字写立幅"达达展在此结束"；大火在白粉画成的圈内点燃，立幅同时烧毁。事后黄永砯撰《焚烧宣言》，在《中国美术报》发表，另撰《厦门达达——一种后现代？》。</p>
 <p>在场与反应分几层。11 月 17 日《中国美术报》头版头条刊出黄永砯文章，配发凡荻评论《厦门达达晚来风急》及作品、场景图片；据参与者回忆，厦大艺术学院曾用校车接教师到群艺馆看展；11 月 29 日晚，成员应厦大美术系、新闻系学生会之邀座谈。本地美术界有动静，社会层面关注有限，据参与者回忆，普通观众对这类作品缺乏判断依据。原定在《美术》1987 年第 1 期刊出的组稿，在当时文化系统自查整顿中被全部撤下。焚烧之后，部分参与者不再从事艺术，群体内部对继续创作还是彻底取消作品，态度分化。</p>
 <p>这件事提出的问题是：作品离开美术馆、被作者亲手销毁之后，还算不算作品；当成品随大火消失，行动、宣言与档案照片中哪一部分承担作品身份。这件事改变了什么：它把"作品能否被创作者取消"推到明面，此后<a class="term" href="术语表.html#t-02">前卫⁠<span class="ten">（avant-garde）</span></a>实践中，行动、文本与档案记录开始与成品并列进入作品的定义。</p>
-<figure><img src="终章_files/f96_z2-13_厦门达达_焚烧现场广场_1986.jpg" alt="" loading="lazy"><figcaption>厦门达达成员，焚烧作品现场，1986 年 11 月 23 日，厦门新艺术广场；双联档案照片，地面白粉书写宣言与"达达展在此结束"立幅，摄影者未详。</figcaption></figure>
+
 <figure><img src="终章_files/f97_zz-05_天书_展场.jpg" alt="" loading="lazy"><figcaption>徐冰，《天书》（全称《析世鉴——世纪末卷》），1987—1991，伪汉字活字版印制线装书、长卷与装置；本图为后续展陈版本的现场照，多机构分藏。</figcaption></figure>
-<figure><img src="终章_files/f98_z3-01_中国现代艺术展_标志海报_1989.jpg" alt="" loading="lazy"><figcaption>《中国现代艺术展》标志"不许掉头"图形与 CHINA/AVANT-GARDE 字样档案照片，1989 年 2 月，北京中国美术馆；摄影者未详。</figcaption></figure>
+
 <div class="gal g2"><div class="galnote">1988—1989 年展场与文献档案</div><figure class="gi"><img src="终章_files/g99_0_zz-09_天书伪汉字书页_原作照_1988.jpg" alt="" loading="lazy"><figcaption>徐冰，《天书》线装书页伪汉字近景，原作照，M+ 藏品页</figcaption></figure><figure class="gi"><img src="终章_files/g99_1_zz-10_现代艺术展现场_档案_1989.jpg" alt="" loading="lazy"><figcaption>1989 年 2 月中国现代艺术展展厅内，档案照片，着制服人员在场</figcaption></figure></div>
 <h4>后感性展与上海双年展外围展｜1999—2000</h4>
 <p>1999 年 1 月 8 日至 9 日，吴美纯、邱志杰策划的"后感性：异形与妄想"在北京芍药居一处公寓地下室举行（见 zz-11 展手记）。展览提前一晚以电话通知，不设公开广告；阚萱拍摄布展过程纪录片；画册印制一千册，当天送出七百多册。参展约二十位青年艺术家，媒介含录像装置、装置与现场行为；序言分"异形"与"妄想"两类，指向身体问题与精神症候。2000 年 11 月第三届上海双年展"海上·上海"在上海美术馆开幕，十八个国家和地区六十七位艺术家带来三百余件作品，装置与影像进入官方展线。展期前后另有非官方外围展，冯博一、艾未未策划的"不合作方式"在上海一处仓库空间举行，参展四十余位艺术家；据当时记述，闭幕前被关闭。</p>
@@ -645,8 +672,8 @@ b.pn{font-weight:700;color:#f4ead2;letter-spacing:.01em}
 
 
 <figure><img src="终章_files/f103_z3-04_芬马六明_女妆记录_1993.jpg" alt="" loading="lazy"><figcaption>马六明，《芬·马六明》，1993，行为摄影，120×79 厘米，北京泰康美术馆藏；本图为着装记录，裸体画面不取用。</figcaption></figure>
-<figure><img src="终章_files/f104_z5-05_孙原彭禹_犬勿近现场_2003.jpg" alt="" loading="lazy"><figcaption>孙原、彭禹，《犬勿近》，2003，现场行为记录，约七分钟影像；2003 年北京今日美术馆《二手现实》展现场，现场记录照片。</figcaption></figure>
-<div class="gal g3"><div class="galnote">三件早期现场的记录照片</div><figure class="gi"><img src="终章_files/g105_0_z3-05_寻人启事_张贴现场_1993.jpg" alt="" loading="lazy"><figcaption>朱发东，《寻人启事》，1993，昆明街头张贴现场，行为记录照片</figcaption></figure><figure class="gi"><img src="终章_files/g105_1_z3-06_此人出售_街头行走_1994.jpg" alt="" loading="lazy"><figcaption>朱发东，《此人出售，价格面议》，1994，北京街头行走记录照片</figcaption></figure><figure class="gi"><img src="终章_files/g105_2_z3-09_洗河_洗冰现场_1995.jpg" alt="" loading="lazy"><figcaption>尹秀珍，《洗河》，1995，成都府南河边冰块堆与红桶，行为现场记录照片</figcaption></figure></div>
+
+<div class="gal g3"><div class="galnote">三件早期现场的记录照片</div></div>
 <h2 id="s7">七　五栏对位表</h2>
 <div class="tw"><table class="tbl"><tr><th>年份</th><th>中国现场</th><th>同时期西方／日本</th><th>同一问题的两种答法</th><th>差在哪里</th></tr><tr><td>1979</td><td>星星美展、无名画会、四月影会在场外自找展场与观众</td><td>西方：观念艺术已进入美术馆与批评的整理叙述；日本：具体派、物派等战后前卫由现场转入回顾与收藏</td><td>作品不经官方评审，能不能被公众看见</td><td>中国先争展出权，西方先争艺术定义权，所处机构位置相反</td></tr><tr><td>1980—1981</td><td>《父亲》《西藏组画》以普通人与日常经验进入青年美展和毕业展</td><td>西方：新表现主义在画廊与市场登场；日本：战后绘画的题材与语言整理持续</td><td>绘画还要不要以人和现实经验为对象</td><td>中国争题材的合法性，西方争绘画媒介在观念艺术之后是否仍然成立</td></tr><tr><td>1985—1986</td><td>北方群体理性绘画、谷文达文字水墨、红色幽默与各地群体结社，《美术思潮》《中国美术报》集中刊发讨论</td><td>西方：后现代主义与新绘画并行，波普与新表现主义同时在市场流通；日本：都市消费社会进入美术视野</td><td>绘画语言要不要脱离题材抒情与叙事图解</td><td>中国以群体宣言和理论讨论先行，西方由画廊、批评与收藏网络驱动，组织方式不同</td></tr><tr><td>1986—1987</td><td>厦门达达焚烧作品、洗衣机搅拌水墨等动作现场</td><td>西方：达达、激浪派与观念艺术的历史已被图录和美术馆整理，现成品与动作作为既有方法被引用；日本：影像与装置进入创作视野</td><td>现成品、动作和文本能不能代替成品绘画</td><td>中国把这些方法当作新事物较早一批试用，西方是在已制度化的观念脉络里再选择</td></tr><tr><td>1988</td><td>张培力《30×30》、丁乙《十示》、徐冰复数系列</td><td>西方：录像与装置作为成熟媒介进入双年展和画廊体系；日本：影像、装置创作在亚洲展脉中获得位置</td><td>时间、重复与符号能不能成为绘画之外的材料</td><td>中国媒介实验缺少配套的放映、收藏与批评渠道，作品多靠档案留存；西方记录与收藏链条相对完整</td></tr><tr><td>1989</td><td>中国现代艺术展，作品、展场约定与现场处置同时构成边界</td><td>西方：冷战末期国际双年展体系成型，身份与地域问题进入策展议题</td><td>一场大型前卫展览如何与场馆、观众和舆论相处</td><td>中国的展览边界以事先约定和现场处置为准，西方双年展的协商主要在策展、评审与市场环节</td></tr><tr><td>1990—1992</td><td>圆明园画家村聚集；1992年广州首届九十年代艺术双年展引入企业集资、评奖与作品买断</td><td>西方：国际画廊与双年展网络向非西方地区扩展</td><td>脱离单位之后，作品靠什么渠道被评价和定价</td><td>中国市场机制在展览中临时搭建，规则与纠纷同时出现；西方定价链条由画廊、批评与拍卖长期磨合而成</td></tr><tr><td>1993—1994</td><td>威尼斯双年展走向东方、香港后89中国新艺术展、悉尼Mao Goes Pop；张晓刚《大家庭》、方力钧《系列二》、刘炜《自画像》（革命家庭系列）一类绘画进入海外展览回路</td><td>西方：后殖民批评与多元文化展览策略进入国际策展</td><td>地方艺术如何进入国际展览回路并被命名</td><td>中国作品由海外策展人与批评家先归类，标签先于创作者自述；西方讨论的是既有身份与地域框架内部的代表权</td></tr><tr><td>1995—1999</td><td>东村与街头行为、玩世与新生代绘画持续出现</td><td>西方：行为与身体实践已被机构收藏史纳入，录像艺术进入常设序列</td><td>身体、日常处境与个人面孔能不能成为作品材料</td><td>中国现场缺少长期放映、出版与收藏配套，作品主要靠照片与档案回流；西方有较完整的记录、收藏与研究链条</td></tr><tr><td>2000年前后</td><td>上海双年展纳入海外艺术家，公立与民营当代展线逐步增设</td><td>西方：全球化展览与市场体系成熟，跨媒介流通成为常规</td><td>一套本土实践如何接入跨国展览、收藏与媒体系统</td><td>中国机构体系在短时间内补课，规则、标准与收藏经验先后到位；西方这套体系经过数十年累积</td></tr></table></div>
 <figure class="vfig"><img src="终章_files/v107_zz-21_美术思潮创刊号封面_1985.jpg" alt="" loading="lazy"><figcaption>《美术思潮》1985年创刊号封面，彭德主编，武汉</figcaption><div class="vnote"><p>这份刊物是85新潮时期集中刊载群体宣言、理论讨论与译文介绍的阵地之一，表中1985—1986年一行所对应的讨论空间，主要由这类刊物和报纸版面提供。</p></div></figure>

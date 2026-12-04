@@ -168,6 +168,15 @@ b.pn{font-weight:700;color:#f4ead2;letter-spacing:.01em}
   color:#948d80;letter-spacing:.02em;margin:-4px 0 8px}
 .pcard .pen{font-style:italic;font-size:12px;font-weight:400;color:#8c857a;
   letter-spacing:.04em;margin-left:10px}
+/* 人物卡带肖像：左文右图，窄屏上图下文 */
+.pcard.hasp{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:22px;padding-right:16px}
+.pcard.hasp .pbody{min-width:0}
+.pcard.hasp .pfig{margin:16px 0 10px}
+.pcard.hasp .pfig img{width:100%;height:auto;display:block;border-radius:4px;filter:grayscale(.25)}
+.pcard.hasp .pfig figcaption{margin:6px 0 0;font-size:10px;color:var(--ink-3);font-family:var(--mono);
+  letter-spacing:.06em}
+@media (max-width:820px){.pcard.hasp{grid-template-columns:minmax(0,1fr)}
+  .pcard.hasp .pfig{order:-1;max-width:240px}}
 /* 联图（拼合块）：2/3/4 联，同一图注带，图下各自短注 */
 .gal{display:grid;gap:8px;margin:var(--s3) 0;padding:14px 16px;background:var(--card-2);border-radius:7px}
 .gal.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -179,6 +188,24 @@ b.pn{font-weight:700;color:#f4ead2;letter-spacing:.01em}
 .gal figure.gi img{width:100%;height:auto;max-height:420px;object-fit:contain;background:#0e1015;border-radius:3px}
 .gal figure.gi figcaption{margin:5px 0 0;font-size:10.5px;line-height:1.5;color:var(--ink-3)}
 @media (max-width:900px){.gal.g2,.gal.g3,.gal.g4{grid-template-columns:minmax(0,1fr)}}
+/* 侧图块：文字与图并排，宽度 30/36/45 可选，窄屏堆叠上图下文 */
+.side{display:grid;gap:20px;align-items:start;margin:26px 0 38px}
+.side.w30{grid-template-columns:minmax(0,1fr) 30%}
+.side.w36{grid-template-columns:minmax(0,1fr) 36%}
+.side.w45{grid-template-columns:minmax(0,1fr) 45%}
+.side.rev.w30{grid-template-columns:30% minmax(0,1fr)}
+.side.rev.w36{grid-template-columns:36% minmax(0,1fr)}
+.side.rev.w45{grid-template-columns:45% minmax(0,1fr)}
+.side .stxt{min-width:0}
+.side .stxt>p:first-child{margin-top:0}
+.side .sfig{margin:0}
+.side .sfig img{width:100%;height:auto;display:block;border-radius:3px}
+.side .sfig figcaption{margin:6px 0 0;font-size:10.5px;line-height:1.55;color:var(--ink-3);
+  font-family:var(--sans);letter-spacing:.01em}
+@media (max-width:760px){
+  .side.w30,.side.w36,.side.w45,.side.rev.w30,.side.rev.w36,.side.rev.w45{grid-template-columns:minmax(0,1fr)}
+  .side .sfig{order:-1}
+}
 /* 时段分隔带 */
 .band{display:flex;align-items:center;gap:14px;margin:34px 0 16px;
   font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold)}
@@ -295,13 +322,13 @@ b.pn{font-weight:700;color:#f4ead2;letter-spacing:.01em}
 <p>卢斯的论证不是审美偏好，而是经济核算：装饰要额外花工时、费材料、增加维护成本，这些开销最终转嫁给使用者；一座城市把资源花在装饰上，就是国力浪费。他由此提出，文化的进步等于有用器物上装饰的剔除。这条主张针对新艺术运动残留的纹样装饰，也针对<a class="term" href="术语表.html#t-18">分离派⁠<span class="ten">（secession）</span></a>把工艺与艺术混在一起的做法。与这篇主张对应的建筑实例，是彼得·贝伦斯 1909 年在柏林设计的 AEG 透平车间：结构是钢框架，山墙面是整面玻璃，侧墙由立柱和格窗划分，表面没有纹样、线脚，比例来自结构本身；车间既是工业厂房，又被处理成有纪念性的整体形象，工业生产不再伪装成古典宫殿。格罗皮乌斯、密斯·凡·德·罗和勒·柯布西耶都曾在贝伦斯事务所工作过，这条线索后来汇入现代建筑主脉。</p><figure><img src="第四讲_files/w37_04-08_AEG透平车间_1909.jpg" alt="" loading="lazy"></figure></div>
 <div class="acct"><div class="lab gold">鉴赏</div><h5>解决了什么问题</h5><p>把建筑与器物的装饰问题，从趣味争论转成成本与社会核算的论证。</p><h5>好在哪（可指认的地方）</h5><p>车间外观结构清晰，钢柱与玻璃窗直接划分立面；没有附加纹样，秩序来自开间比例。</p><h5>吹在哪（可疑之处）</h5><p>"少即是多"在卢斯那里首先是成本核算，不是后世提炼的美学口号；一概否定装饰抹掉了工艺传统和地方性。</p><h5>影响为何大</h5><p><a class="term" href="术语表.html#t-01">现代主义⁠<span class="ten">（modernism）</span></a>建筑的反装饰纲领由此确立，<a class="term" href="术语表.html#t-17">包豪斯⁠<span class="ten">（bauhaus）</span></a>和后来的国际风格都继承了这条线。</p><h5>局限在哪</h5><p>这套纲领战后大规模推广，造成千篇一律的城市面貌；对民间装饰传统的轻蔑带有阶级偏见。</p><p class="cap"><b>你去看的时候</b>：建筑表面有没有多余线脚；结构构件与装饰是否分离；比例秩序来自哪里。</p><p class="cap"><b>图注</b>：阿道夫·卢斯，《装饰与罪恶》，1908 年前后写成的讲演（1913 年法语刊出）；彼得·贝伦斯，AEG 透平车间，1909，柏林，历史照片。</p></div>
 <h3>人物小传</h3>
-<div class="pcard"><div class="who"><b>亨利·马蒂斯</b><i class="pen">Henri Matisse</i><span>　1869—1954　法国，野兽派核心</span></div><p><b>出身｜</b> 北部批发商家庭，二十岁因病居家开始学画，受过完整学院素描训练，早年随西涅克接触分色点彩。 <b>问题｜</b> 反对颜色必须服从对象固有色，主张颜色本身承担画面结构；早期靠斯坦因兄妹一类私人藏家支持。 <b>代表作｜</b> 《戴帽子的女人》《生活的欢乐》《舞蹈》《红色画室》。 <b>今天｜</b> 晚年被归入延续法国绘画传统的一脉；色彩解放的示范经教学与博物馆收藏扩散到二十世纪绘画。</p></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>亨利·马蒂斯</b><i class="pen">Henri Matisse</i><span>　1869—1954　法国，野兽派核心</span></div><p><b>出身｜</b> 北部批发商家庭，二十岁因病居家开始学画，受过完整学院素描训练，早年随西涅克接触分色点彩。 <b>问题｜</b> 反对颜色必须服从对象固有色，主张颜色本身承担画面结构；早期靠斯坦因兄妹一类私人藏家支持。 <b>代表作｜</b> 《戴帽子的女人》《生活的欢乐》《舞蹈》《红色画室》。 <b>今天｜</b> 晚年被归入延续法国绘画传统的一脉；色彩解放的示范经教学与博物馆收藏扩散到二十世纪绘画。</p></div><figure class="pfig"><img src="第四讲_files/pf40_Henri Matisse.jpg" alt="" loading="lazy"><figcaption>亨利·马蒂斯</figcaption></figure></div>
 <div class="pcard"><div class="who"><b>莫里斯·德·弗拉芒克</b><i class="pen">Maurice de Vlaminck</i><span>　1876—1958　法国，野兽派粗猛一路</span></div><p><b>出身｜</b> 靠自行车比赛和提琴演奏谋生，未受学院训练，1900 年前后与德朗相识后转入绘画。 <b>问题｜</b> 用高纯度、硬碰硬的色块处理风景，拒绝把颜色压在固有色和单一光源之下。 <b>代表作｜</b> 《布日瓦尔的塞纳河畔》及一批河畔风景。 <b>今天｜</b> 1910 年代后画法转暗；艺术史把他放在法国野兽派与德国表现主义之间的过渡位置。</p></div>
 <div class="pcard"><div class="who"><b>巴勃罗·毕加索</b><i class="pen">Pablo Picasso</i><span>　1881—1973　西班牙，定居巴黎，立体主义共同创立者</span></div><p><b>出身｜</b> 巴塞罗那学院训练出身，少年素描功底在同代人之上；1900 年到巴黎，经历蓝色、玫瑰时期后转向更硬的造型语言。 <b>问题｜</b> 反对单一视点和古典人体规范在画面上的垄断；《亚维农少女》完成后九年未能公开露面。 <b>代表作｜</b> 《亚维农少女》《弹曼陀林的少女》《有藤编椅的静物》。 <b>今天｜</b> 与布拉克的合作被两人自己比作登山搭档；方法可拆解、可传授，进入教科书后成为立体主义标准范例。</p></div>
-<div class="pcard"><div class="who"><b>乔治·布拉克</b><i class="pen">Georges Braque</i><span>　1882—1963　法国，立体主义共同创立者</span></div><p><b>出身｜</b> 勒阿弗尔装饰画匠家庭，少年学装潢手艺，同时上美术学校夜校；先受野兽派色彩影响，1907 年与毕加索相识。 <b>问题｜</b> 把塞尚关于体积和结构的提示推进到块面并置；长期不接受"立体主义"这个外人给的名字。 <b>代表作｜</b> 《埃斯塔克的房子》及 1909 至 1914 年间的分析立体主义静物。 <b>今天｜</b> 1914 年应征入伍打断合作；他在静物、文字与材料之间的实验，是综合立体主义的另一条来路。</p></div>
-<div class="pcard"><div class="who"><b>胡安·格里斯</b><i class="pen">Juan Gris</i><span>　1887—1927　西班牙，定居巴黎，综合立体主义</span></div><p><b>出身｜</b> 1906 年到巴黎，起初以插画谋生，1910 年前后转入立体主义，进入毕加索、布拉克的圈子。 <b>问题｜</b> 在块面拆解之外强调平面秩序、色块布局与设计感，把立体主义方法扩展到肖像题材。 <b>代表作｜</b> 《毕加索肖像》及 1912 年以后一批静物与人物构成。 <b>今天｜</b> 被看作综合立体主义的系统整理者；装饰性与构成感对后来的平面设计有直接影响。</p></div>
-<div class="pcard"><div class="who"><b>马塞尔·杜尚</b><i class="pen">Marcel Duchamp</i><span>　1887—1968　法裔美国，从立体主义分出的观念路线</span></div><p><b>出身｜</b> 受过学院训练，早年画过立体主义倾向的作品；1912 年《下楼的裸女二号》之后逐步放弃油画。 <b>问题｜</b> 不满足于在既有绘画语言内做实验，后来把注意力转到选择、署名与语境如何决定一件东西是否成为作品。 <b>代表作｜</b> 《下楼的裸女二号》；下一讲涉及的《泉》与《大玻璃》。 <b>今天｜</b> 1915 年移居纽约；从绘画转向观念创作的这一步，是连接本讲与第六讲现成品线索的桥梁。</p></div>
-<div class="pcard"><div class="who"><b>恩斯特·路德维希·基希纳</b><i class="pen">Ernst Ludwig Kirchner</i><span>　1880—1938　德国，桥社发起人之一</span></div><p><b>出身｜</b> 德累斯顿学过建筑，绘画主要靠自学；1905 年与布莱尔、黑克尔、施密特-罗特卢夫创立桥社。 <b>问题｜</b> 用尖角造型和酸色搭配传达城市情绪，反对学院素描与完成度标准。 <b>代表作｜</b> 《柏林街道》及一批柏林街景与风景<a class="term" href="术语表.html#t-42">版画⁠<span class="ten">（print）</span></a>。 <b>今天｜</b> 1911 年移居柏林，1913 年桥社解散；1937 年作品被列为"堕落艺术"撤除，战后才重新进入展出体系。</p></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>乔治·布拉克</b><i class="pen">Georges Braque</i><span>　1882—1963　法国，立体主义共同创立者</span></div><p><b>出身｜</b> 勒阿弗尔装饰画匠家庭，少年学装潢手艺，同时上美术学校夜校；先受野兽派色彩影响，1907 年与毕加索相识。 <b>问题｜</b> 把塞尚关于体积和结构的提示推进到块面并置；长期不接受"立体主义"这个外人给的名字。 <b>代表作｜</b> 《埃斯塔克的房子》及 1909 至 1914 年间的分析立体主义静物。 <b>今天｜</b> 1914 年应征入伍打断合作；他在静物、文字与材料之间的实验，是综合立体主义的另一条来路。</p></div><figure class="pfig"><img src="第四讲_files/pf43_Georges Braque.jpg" alt="" loading="lazy"><figcaption>乔治·布拉克</figcaption></figure></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>胡安·格里斯</b><i class="pen">Juan Gris</i><span>　1887—1927　西班牙，定居巴黎，综合立体主义</span></div><p><b>出身｜</b> 1906 年到巴黎，起初以插画谋生，1910 年前后转入立体主义，进入毕加索、布拉克的圈子。 <b>问题｜</b> 在块面拆解之外强调平面秩序、色块布局与设计感，把立体主义方法扩展到肖像题材。 <b>代表作｜</b> 《毕加索肖像》及 1912 年以后一批静物与人物构成。 <b>今天｜</b> 被看作综合立体主义的系统整理者；装饰性与构成感对后来的平面设计有直接影响。</p></div><figure class="pfig"><img src="第四讲_files/pf44_Juan Gris.jpg" alt="" loading="lazy"><figcaption>胡安·格里斯</figcaption></figure></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>马塞尔·杜尚</b><i class="pen">Marcel Duchamp</i><span>　1887—1968　法裔美国，从立体主义分出的观念路线</span></div><p><b>出身｜</b> 受过学院训练，早年画过立体主义倾向的作品；1912 年《下楼的裸女二号》之后逐步放弃油画。 <b>问题｜</b> 不满足于在既有绘画语言内做实验，后来把注意力转到选择、署名与语境如何决定一件东西是否成为作品。 <b>代表作｜</b> 《下楼的裸女二号》；下一讲涉及的《泉》与《大玻璃》。 <b>今天｜</b> 1915 年移居纽约；从绘画转向观念创作的这一步，是连接本讲与第六讲现成品线索的桥梁。</p></div><figure class="pfig"><img src="第四讲_files/pf45_Marcel Duchamp.jpg" alt="" loading="lazy"><figcaption>马塞尔·杜尚</figcaption></figure></div>
+<div class="pcard hasp"><div class="pbody"><div class="who"><b>恩斯特·路德维希·基希纳</b><i class="pen">Ernst Ludwig Kirchner</i><span>　1880—1938　德国，桥社发起人之一</span></div><p><b>出身｜</b> 德累斯顿学过建筑，绘画主要靠自学；1905 年与布莱尔、黑克尔、施密特-罗特卢夫创立桥社。 <b>问题｜</b> 用尖角造型和酸色搭配传达城市情绪，反对学院素描与完成度标准。 <b>代表作｜</b> 《柏林街道》及一批柏林街景与风景<a class="term" href="术语表.html#t-42">版画⁠<span class="ten">（print）</span></a>。 <b>今天｜</b> 1911 年移居柏林，1913 年桥社解散；1937 年作品被列为"堕落艺术"撤除，战后才重新进入展出体系。</p></div><figure class="pfig"><img src="第四讲_files/pf46_Ernst Ludwig Kirchner.jpg" alt="" loading="lazy"><figcaption>恩斯特·路德维希·基希纳</figcaption></figure></div>
 <div class="pcard"><div class="who"><b>翁贝托·波丘尼</b><i class="pen">Umberto Boccioni</i><span>　1882—1916　意大利，未来主义绘画与雕塑核心</span></div><p><b>出身｜</b> 学画于罗马，早期受分色主义训练；1910 年签署《未来主义绘画宣言》，1912 年走访巴黎吸收立体主义块面处理。 <b>问题｜</b> 主张雕塑不该是一块静止体块，而要表现形体与空间之间的相互作用；绘画要把运动与环境能量画出来。 <b>代表作｜</b> 《城市的兴起》《空间中连续的唯一形体》。 <b>今天｜</b> 1915 年应征入伍，1916 年坠马身亡，三十三岁，方法没来得及展开；其战争与军国主义立场须与形式贡献分开评价。</p></div>
 <div class="pcard"><div class="who"><b>贾科莫·巴拉</b><i class="pen">Giacomo Balla</i><span>　1871—1958　意大利，未来主义绘画，运动叠加一路</span></div><p><b>出身｜</b> 都灵出身，早年做风俗画与插图，在罗马教过波丘尼和塞韦里尼；1910 年签署未来主义绘画宣言。 <b>问题｜</b> 把连续摄影的顺序逻辑搬上画布，让快速移动对象的重影成为画面本身。 <b>代表作｜</b> 《快速飞翔的狗》及 1912 年前后一批运动题材绘画。 <b>今天｜</b> 后期转向较保守的<a class="term" href="术语表.html#t-41">具象⁠<span class="ten">（figurative）</span></a>画法；重复并置画法被看作动画与视觉机制研究的先声。</p></div>
 <div class="pcard"><div class="who"><b>阿道夫·卢斯</b><i class="pen">Adolf Loos</i><span>　1870—1933　奥地利，建筑理论家与建筑师</span></div><p><b>出身｜</b> 曾赴美考察，接触芝加哥学派实践，1890 年代定居维也纳；与分离派的装饰主张对立。 <b>问题｜</b> 从工时、材料和维护成本论证装饰是浪费，把装饰问题从趣味争论转成社会核算。 <b>代表作｜</b> 《装饰与罪恶》讲演；1911 年米歇尔广场住宅。 <b>今天｜</b> 其立场带有精英色彩，把部分民间装饰传统斥为落后，这一点今天需要明确批判；反装饰纲领后来汇入现代建筑主脉。</p></div>
