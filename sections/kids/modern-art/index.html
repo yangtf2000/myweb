@@ -19,6 +19,15 @@ body{margin:0;background:var(--bg-page);color:var(--ink-1);
   font-family:var(--serif);font-size:15.5px;font-weight:330;line-height:1.7}
 .wrap{max-width:1120px;margin:0 auto;padding:26px 18px 64px}
 
+/* 页顶各讲跳转条 */
+.chapbar{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:8px 18px;
+  background:rgba(11,13,18,.96);border-bottom:1px solid rgba(200,164,90,.16);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em}
+.chapbar::-webkit-scrollbar{display:none}
+.chapbar a{flex:0 0 auto;color:#6f6b64;text-decoration:none;padding:3px 7px;
+  border:1px solid transparent;border-radius:2px;white-space:nowrap}
+.chapbar a:hover{color:#d6cfc0;border-color:rgba(200,164,90,.34)}
+.chapbar a.cur{color:#e8d6a8;border-color:rgba(200,164,90,.5);background:rgba(200,164,90,.08)}
 /* 封面主视觉：底图铺满，标题压在图上 */
 .hero{position:relative;overflow:hidden;border:1px solid rgba(200,164,90,.24);
   border-radius:2px;background:#0d0f14;
@@ -86,7 +95,7 @@ body{margin:0;background:var(--bg-page);color:var(--ink-1);
 .note{margin:34px 0 0;font-family:var(--kai);font-style:italic;font-size:13.5px;color:#8b857b;
   text-align:center;line-height:1.9}
 </style></head>
-<body><div class="wrap">
+<body><div class="chapbar"><a href="封面.html" class="cur">封面</a><a href="前言.html">前言</a><a href="第一讲.html">第一讲</a><a href="第二讲.html">第二讲</a><a href="第三讲.html">第三讲</a><a href="第四讲.html">第四讲</a><a href="第五讲.html">第五讲</a><a href="第六讲.html">第六讲</a><a href="第七讲.html">第七讲</a><a href="第八讲.html">第八讲</a><a href="第九讲.html">第九讲</a><a href="第十讲.html">第十讲</a><a href="终章.html">终章</a><a href="术语表.html">术语表</a></div><div class="wrap">
 <div class="hero"><img src="封面_files/cover.jpg" alt=""><div class="scrim"></div><div class="frame"></div>
 <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
 <div class="txt">
