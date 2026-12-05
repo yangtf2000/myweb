@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="760" height="340" fill="#ffffff"/>
+  <text x="380" y="32" text-anchor="middle" font-size="20" fill="#1a2b45" font-weight="bold">激活函数：给每一层加一道「弯」</text>
+
+  <!-- 三个面板 -->
+  <!-- Sigmoid -->
+  <rect x="25" y="52" width="228" height="240" rx="8" fill="#f4f7fb" stroke="#c4d3e4"/>
+  <text x="139" y="78" text-anchor="middle" font-size="16" fill="#33507a" font-weight="bold">Sigmoid</text>
+  <line x1="45" y1="255" x2="235" y2="255" stroke="#9fb3c8" stroke-width="1.2"/>
+  <line x1="139" y1="95" x2="139" y2="265" stroke="#9fb3c8" stroke-width="1.2"/>
+  <!-- sigmoid curve: y = 255 - 150/(1+exp(-(x-139)/18)) -->
+  <polyline fill="none" stroke="#3b6fb5" stroke-width="2.5" points="55,255 75,254 95,251 110,246 120,238 130,223 139,180 148,137 158,122 168,115 185,108 210,105 230,105"/>
+  <text x="139" y="282" text-anchor="middle" font-size="12" fill="#5a6f8a">把任意数压到 0～1</text>
+  <text x="139" y="302" text-anchor="middle" font-size="12" fill="#5a6f8a">可当概率看，但两端会饱和</text>
+
+  <!-- ReLU -->
+  <rect x="266" y="52" width="228" height="240" rx="8" fill="#f4f7fb" stroke="#c4d3e4"/>
+  <text x="380" y="78" text-anchor="middle" font-size="16" fill="#33507a" font-weight="bold">ReLU</text>
+  <line x1="285" y1="255" x2="476" y2="255" stroke="#9fb3c8" stroke-width="1.2"/>
+  <line x1="380" y1="95" x2="380" y2="265" stroke="#9fb3c8" stroke-width="1.2"/>
+  <polyline fill="none" stroke="#3b6fb5" stroke-width="2.5" points="295,255 380,255 400,232 420,209 440,186 460,163 476,144"/>
+  <text x="380" y="282" text-anchor="middle" font-size="12" fill="#5a6f8a">负数直接截成 0，正数原样放行</text>
+  <text x="380" y="302" text-anchor="middle" font-size="12" fill="#5a6f8a">算得快，深层也好练</text>
+
+  <!-- Softmax -->
+  <rect x="507" y="52" width="228" height="240" rx="8" fill="#f4f7fb" stroke="#c4d3e4"/>
+  <text x="621" y="78" text-anchor="middle" font-size="16" fill="#33507a" font-weight="bold">Softmax</text>
+  <text x="621" y="118" text-anchor="middle" font-size="13" fill="#33507a">一组分数：</text>
+  <text x="621" y="140" text-anchor="middle" font-size="15" fill="#1a2b45">2.0　1.0　0.1</text>
+  <line x1="560" y1="158" x2="682" y2="158" stroke="#3b6fb5" stroke-width="2" marker-end="url(#arr)"/>
+  <defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#3b6fb5"/></marker></defs>
+  <text x="621" y="182" text-anchor="middle" font-size="13" fill="#33507a">变成概率：</text>
+  <text x="621" y="204" text-anchor="middle" font-size="15" fill="#1a2b45">0.66　0.24　0.10</text>
+  <text x="621" y="282" text-anchor="middle" font-size="12" fill="#5a6f8a">把一组分数翻译成概率</text>
+  <text x="621" y="302" text-anchor="middle" font-size="12" fill="#5a6f8a">加起来等于 1，用在输出层</text>
+
+  <text x="380" y="325" text-anchor="middle" font-size="13" fill="#5a6f8a">前两个让每一层能「掰弯」，最后这个把结果变成能读的概率</text>
+</svg>
