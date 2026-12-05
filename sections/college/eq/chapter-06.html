@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情商课 · 自洽指南 — 第 6 章</title>
+<style>
+:root{
+  /* 藕荷米配色：正文色/辅助色按 WCAG 4.5:1 加深 */
+  --paper:#e9e0dd;
+  --sheet:#f7f1ef;
+  --ink:#332d2e;
+  --ink-soft:#4b4143;
+  --ink-faint:#6b5d5f;
+  --accent:#85535e;
+  --accent-line:#c0a5aa;
+  --line:#cbb9b7;
+  --line-soft:#e7dcda;
+  --card:#fcf7f5;
+  --card-good:#efe1de;
+  --card-open:#f5ecea;
+  /* 字号阶梯：约 1.25 比例，收拢原先散落的字号 */
+  --text-xs:12px;
+  --text-sm:14px;
+  --text-base:16px;
+  --text-md:18px;
+  --text-lg:20px;
+  --text-xl:24px;
+  --text-2xl:30px;
+  --text-3xl:36px;
+  /* 间距：4px 网格 */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px;
+  --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px;
+  --sp-16:64px; --sp-18:72px; --sp-20:80px;
+  --serif:Georgia,"Songti SC","STSong","SimSun",serif;
+  --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--text-base);line-height:1.85;-webkit-font-smoothing:antialiased}
+.sheet{max-width:920px;margin:0 auto;background:var(--sheet);box-shadow:0 1px 3px rgba(61,51,52,.10),0 14px 44px rgba(61,51,52,.14)}
+.pad{padding:0 var(--sp-18)}
+.masthead{position:sticky;top:0;z-index:20;background:rgba(226,213,210,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.masthead-in{max-width:920px;margin:0 auto;padding:var(--sp-3) var(--sp-18);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);flex-wrap:wrap}
+.masthead .brand{font-family:var(--serif);font-size:var(--text-sm);letter-spacing:.04em;font-weight:600}
+.masthead .brand span{color:var(--accent)}
+.masthead nav{display:flex;gap:var(--sp-5);font-size:var(--text-xs);letter-spacing:.06em;flex-wrap:wrap}
+.masthead nav a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.masthead nav a:hover{color:var(--accent);border-bottom-color:var(--accent-line)}
+.masthead nav a.cur{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+
+.cover{position:relative;overflow:hidden;padding:var(--sp-20) var(--sp-18);text-align:center;background:#1a2634}
+
+
+.cover-inner{position:relative;z-index:1}
+.cover .kicker{font-size:var(--text-xs);letter-spacing:.28em;color:#bcd3e8}
+.cover h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,62px);line-height:1.22;margin:var(--sp-6) 0 var(--sp-3);letter-spacing:.02em;color:#f4f8fb}
+.cover h1 em{font-style:normal;color:#d8e7f3}
+.cover .dek{font-family:var(--serif);font-size:var(--text-lg);color:#dbe7f0;letter-spacing:.05em}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#8fb4d4,transparent);margin:var(--sp-10) 0}
+.cover .oneline{font-size:var(--text-base);color:#e2edf4;max-width:520px;margin:0 auto}
+.cover .meta{margin-top:var(--sp-12);font-size:var(--text-xs);color:#b9cada;letter-spacing:.08em;line-height:2}
+.cover .sample-tag{display:inline-block;margin-top:var(--sp-6);padding:var(--sp-1) var(--sp-3);border:1px solid #7f9cb4;border-radius:20px;font-size:var(--text-xs);letter-spacing:.12em;color:#cfe0ed}
+.cover .enter{display:inline-block;margin-top:var(--sp-8);padding:var(--sp-2) var(--sp-6);background:#dce9f2;color:#223246;border-radius:3px;font-size:var(--text-sm);letter-spacing:.08em;text-decoration:none;font-weight:600}
+
+.kicker{font-size:var(--text-xs);letter-spacing:.2em;color:var(--accent);font-weight:600}
+.sec-title{font-family:var(--serif);font-size:var(--text-2xl);font-weight:600;line-height:1.4;margin:var(--sp-2) 0 var(--sp-8)}
+.block{padding:var(--sp-16) 0;border-top:1px solid var(--line-soft)}
+.block:first-child{border-top:0}
+.prose{font-size:var(--text-base);line-height:1.9;color:var(--ink);margin:0 0 var(--sp-6)}
+.prose strong{color:var(--ink);font-weight:600}
+.prose .term{color:var(--accent);font-weight:600}
+.prose .quote{font-family:var(--serif);font-style:italic;color:var(--ink)}
+.prose.opener{font-family:var(--serif);font-size:var(--text-md);color:var(--ink);line-height:1.85;background:var(--card-open);padding:var(--sp-4) var(--sp-5);border-left:3px solid var(--accent-line);margin-bottom:var(--sp-6)}
+
+.say{margin:var(--sp-4) 0 var(--sp-6);padding:var(--sp-2) var(--sp-5);background:var(--card);border-left:3px solid var(--line)}
+.say p{font-size:var(--text-sm);line-height:1.85;margin-bottom:0;padding:var(--sp-2) 0}
+.say .bad{border-bottom:1px dashed var(--line)}
+.say .lbl{display:inline-block;min-width:66px;font-size:var(--text-xs);font-weight:600;letter-spacing:.06em;margin-right:var(--sp-2)}
+.say .bad .lbl{color:var(--ink-faint)}
+.say .bad .txt{color:var(--ink-soft)}
+.say .good{margin:0 calc(-1 * var(--sp-5));padding:var(--sp-3) var(--sp-5);background:var(--card-good);border-left:3px solid var(--accent)}
+.say .good .lbl{color:var(--accent)}
+.say .good .txt{color:var(--ink)}
+
+.tab{width:100%;border-collapse:collapse;font-size:var(--text-sm);margin:var(--sp-2) 0 var(--sp-6)}
+.tab th,.tab td{text-align:left;padding:var(--sp-3) var(--sp-2);border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.8}
+.tab th{color:var(--ink);font-weight:600;font-size:var(--text-xs);letter-spacing:.04em;background:var(--card)}
+.tab td{color:var(--ink-soft)}
+.tab tr:nth-child(even) td{background:var(--card-open)}
+.tab td b{color:var(--ink);font-weight:600}
+
+.chapter{padding:var(--sp-20) 0 var(--sp-2)}
+.chapter .num{font-family:var(--serif);font-size:76px;line-height:1;color:var(--accent);letter-spacing:-.02em}
+.chapter h2{font-family:var(--serif);font-size:var(--text-3xl);font-weight:600;line-height:1.35;margin:var(--sp-1) 0 var(--sp-3)}
+.chapter .lead{font-family:var(--serif);font-size:var(--text-md);color:var(--ink-soft);max-width:680px;margin-bottom:var(--sp-5)}
+.chapter .outline{padding:var(--sp-4) var(--sp-5);background:var(--card);border-left:2px solid var(--accent-line);font-size:var(--text-sm);color:var(--ink-faint);line-height:1.85}
+.chapter .outline b{color:var(--ink-soft);font-weight:600}
+.turn{margin:var(--sp-16) 0 0;padding-top:var(--sp-2)}
+.turn h3{font-family:var(--serif);font-size:var(--text-xl);font-weight:600;color:var(--ink);margin-bottom:var(--sp-4);padding-bottom:var(--sp-3);border-bottom:1px solid var(--line)}
+.subhead{font-family:var(--serif);font-size:var(--text-md);font-weight:600;color:var(--ink);margin:var(--sp-8) 0 var(--sp-3);padding-left:var(--sp-3);border-left:2px solid var(--accent-line)}
+.points{list-style:none;margin:0 0 var(--sp-6);padding:0}
+.points li{position:relative;padding-left:var(--sp-5);margin-bottom:var(--sp-2);font-size:var(--text-sm);line-height:1.9;color:var(--ink-soft)}
+.points li:before{content:"";position:absolute;left:1px;top:13px;width:8px;height:1px;background:var(--accent-line)}
+.points li b{color:var(--ink);font-weight:600}
+.fig{margin:var(--sp-10) 0 var(--sp-2);text-align:center;background:var(--card-open);padding:var(--sp-5) var(--sp-5) var(--sp-3);border:1px solid var(--line-soft)}
+.fig svg{width:100%;height:auto;max-width:720px}
+.fig figcaption{font-size:var(--text-xs);color:var(--ink-faint);letter-spacing:.06em;margin-top:var(--sp-3)}
+.endnote{padding:var(--sp-16) 0 var(--sp-20);text-align:center;border-top:1px solid var(--line-soft);margin-top:var(--sp-16)}
+.endnote p{font-size:var(--text-sm);color:var(--ink-faint);line-height:2}
+
+.pager{display:flex;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-6) var(--sp-18) var(--sp-10);border-top:1px solid var(--line);font-size:var(--text-sm);letter-spacing:.04em}
+.pager a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.pager a:hover{color:var(--accent);border-bottom-color:var(--accent-line)}
+.pager .spacer{flex:1}
+footer.foot{border-top:1px solid var(--line);padding:var(--sp-5) var(--sp-18);font-size:var(--text-xs);color:var(--ink-faint);display:flex;justify-content:space-between;letter-spacing:.05em;flex-wrap:wrap;gap:var(--sp-2)}
+
+@media(max-width:680px){.pad{padding:0 var(--sp-6)}.masthead-in{padding:var(--sp-3) var(--sp-6)}.masthead nav{gap:var(--sp-3);font-size:var(--text-xs)}.cover{padding:var(--sp-16) var(--sp-6)}.pager,footer.foot{padding-left:var(--sp-6);padding-right:var(--sp-6)}}
+@media print{
+  :root{--paper:#e2d5d2;--sheet:#f1e9e7;--ink:#3d3334;--ink-soft:#52454a;--ink-faint:#756264;--accent:#895c5e;--accent-line:#bfa6a6;--line:#c9b8b5;--line-soft:#e3d6d3;--card:#faf2f0;--card-good:#e8d6d3;--card-open:#f6eae8}
+  body{background:var(--paper)}.cover{background:#1a2634}.sheet{box-shadow:none;max-width:none}.masthead{position:static}.masthead nav{display:none}
+  .block,.turn{break-inside:avoid}
+}
+
+.masthead nav .sep{color:var(--line);font-weight:400}
+.masthead nav a{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="brand">情商课 <span>·</span> 自洽指南</div>
+    <nav><a href="index.html">封面</a><a href="read-first.html">读前须知</a><a href="foreword.html">前言</a><span class="sep">│</span><a href="chapter-01.html">01</a><a href="chapter-02.html">02</a><a href="chapter-03.html">03</a><a href="chapter-04.html">04</a><a href="chapter-05.html">05</a><a href="chapter-06.html" class="cur">06</a><a href="chapter-07.html">07</a><a href="chapter-08.html">08</a><a href="chapter-09.html">09</a><a href="chapter-10.html">10</a><a href="chapter-11.html">11</a><a href="chapter-12.html">12</a><span class="sep">│</span><a href="chapter-13.html">13</a><a href="chapter-14.html">14</a><a href="appendix.html">附录</a></nav>
+  </div>
+</header>
+<div class="sheet">
+<section class="chapter" id="ch6">
+  <div class="pad">
+    <div class="kicker">第六章</div>
+    <div class="num">06</div>
+    <h2>逆境情商　从挫折走向成功</h2>
+    <p class="lead">这一章要解决一件事：事情砸下来之后，怎么让自己重新站起来。</p>
+    <div class="outline"><b>本章学什么</b>　6.1 了解压力 / 6.2 化解压力之道 / 6.3 越挫越勇 走向成功 / 6.4 章节测验（课程原有，本书不设题，章末改为实操总结）</div>
+  </div>
+
+  <div class="pad">
+    <div class="turn">
+      <h3>连着三件事砸下来</h3>
+      <p class="prose opener">那半个月史蒂夫连着碰到三件事。周一的成绩单上有一门课挂了，周五的建模比赛答辩，他们组停在第二轮，隔了一周，实习申请回了一封拒信。三件事单看都不算大，摞在一起，他连着几晚睡不踏实。他起初把它们当成一件大事——“我大概不行”，后来才慢慢分开处理。</p>
+
+      <div class="subhead">场面一：成绩单上的红字</div>
+      <p class="prose">成绩单是周一早上在宿舍刷出来的。史蒂夫盯着那门课的红字看了很久，第一反应是当天就补，晚上通宵把书过一遍。他真这么做了，凌晨两点合上书，什么也没记住，第二天课上整个人发飘。托尔看他眼下青了一块，说：“你这是跟自己较劲。”</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“我没事，接着干，今晚就把书看完。”——身体已经发虚，硬撑只会把下一件事也拖垮。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“今晚先睡够，明天上午把那几章重新排一遍。”——先把身体稳住，再谈补救。</span></p>
+      </div>
+      <p class="prose">压力有来源，也有身体这一层。挂科是来源，心跳快、睡不着、看不进字是身体在反应。史蒂夫把身体的信号当成软弱，想用更狠的安排压过去，结果事没补上，人先空了。先睡一觉不是逃避，是把处理事情的本钱先攒回来。</p>
+
+      <div class="subhead">场面二：答辩结束之后</div>
+      <p class="prose">周五答辩完，他们组的模型停在第二轮。回宿舍的路上，组员都不说话。史蒂夫憋了半天，说：“我说句实话啊，就是评委没看懂。”彼得低着头没接。晚上他翻本子，第一行写“评委没看懂”，第二行写“我们的第三组数据确实没跑完”，写到这里停住了。娜塔莎端着水杯路过，扫了一眼那两行：“第二行比第一行有用。”</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“评委没看懂，下次换个评委就好了。”——把原因全放在外面，下回还是一样。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“第三组数据没跑完，下次提前一天留出校验时间。”——只挑自己能改的一处，事情就有下文。</span></p>
+      </div>
+      <p class="prose">挫折之后，人很容易先找一个外部解释，因为那样最省事。史蒂夫写的第一行就是这样。娜塔莎没有说“别找借口”，只点了点第二行。第二行写的是一件具体没做的事，能改，也能验证。挫折变成可复盘的流程，靠的就是从第一行挪到第二行。</p>
+
+      <div class="subhead">场面三：那封拒信</div>
+      <p class="prose">隔了一周，史蒂夫收到实习单位的拒信，正文只有一句“感谢投递”。他把手机给彼得看，彼得说自己也投了七家，全没回音，最近天天刷招聘软件，刷到凌晨，白天反而起不来。史蒂夫原本想劝他“再投几家”，话到嘴边停了——彼得的问题不在投得少。</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“你就是投得不够多，接着投。”——把目标不清当成努力不够，越催越乱。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“你先说清楚想进哪一类岗位，一周挑三家，比海投强。”——目标收窄了，力气才有着落。</span></p>
+      </div>
+      <p class="prose">彼得那阵子的状态，和常说的“内卷”“躺平”是同一个根：不知道自己要什么，只能跟着别人跑，跑累了就索性不动。海投是内卷的一种，躺平是它停下来之后的模样。史蒂夫把这句说出来，彼得愣了一下，说“我确实没想过要哪一类”。目标一清，七家变成三家，晚上也不用刷到凌晨了。</p>
+    </div>
+
+    <div class="turn">
+      <h3>压力从哪来，恢复按什么顺序</h3>
+      <p class="prose">课程里讲压力的来源，任务压过来、结果不确定、别人的评价悬在头上，都能让人进入紧绷状态。压力本身不是坏事，它让人动起来；坏的是一直绷着没有恢复。心理学讲应对，把它分成两类：一类处理事情本身，比如补考怎么准备；一类处理身体和情绪，比如先睡够、先吃东西。两类的顺序有讲究——身体稳不住的时候，处理事情那一类根本用不上。</p>
+      <p class="prose">挫折之后怎么恢复，步骤比意志力管用。史蒂夫把那次答辩写成四行，贴在本子第一页：发生了什么，身体什么反应，哪一处能改，下一次哪天做。四行写完，那件事就从一团难受变成一件有下文的事。越挫越勇的说法落到纸上，就是这样四行。</p>
+      <figure class="fig">
+        <svg viewBox="0 0 720 178" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="挫折之后的恢复流程：挫折发生、安顿身体、只写事实、找一处能改、定下次时间">
+          <text x="24" y="28" font-family="sans-serif" font-size="12" fill="#6b5d5f">挫折之后，按顺序走四步</text>
+          <g font-family="sans-serif">
+            <rect x="24" y="54" width="116" height="60" rx="4" fill="#f5ecea" stroke="#c0a5aa"/>
+            <text x="82" y="80" text-anchor="middle" font-size="14" fill="#332d2e" font-weight="600">挫折发生</text>
+            <text x="82" y="100" text-anchor="middle" font-size="10" fill="#4b4143">先别下结论</text>
+            <rect x="163" y="54" width="116" height="60" rx="4" fill="#fcf7f5" stroke="#cbb9b7"/>
+            <text x="221" y="80" text-anchor="middle" font-size="14" fill="#85535e" font-weight="600">安顿身体</text>
+            <text x="221" y="100" text-anchor="middle" font-size="10" fill="#4b4143">睡、吃、走一圈</text>
+            <rect x="302" y="54" width="116" height="60" rx="4" fill="#fcf7f5" stroke="#cbb9b7"/>
+            <text x="360" y="80" text-anchor="middle" font-size="14" fill="#85535e" font-weight="600">只写事实</text>
+            <text x="360" y="100" text-anchor="middle" font-size="10" fill="#4b4143">不写“我不行”</text>
+            <rect x="441" y="54" width="116" height="60" rx="4" fill="#fcf7f5" stroke="#cbb9b7"/>
+            <text x="499" y="80" text-anchor="middle" font-size="14" fill="#85535e" font-weight="600">找一处能改</text>
+            <text x="499" y="100" text-anchor="middle" font-size="10" fill="#4b4143">只挑一件</text>
+            <rect x="580" y="54" width="116" height="60" rx="4" fill="#fcf7f5" stroke="#cbb9b7"/>
+            <text x="638" y="80" text-anchor="middle" font-size="14" fill="#85535e" font-weight="600">定下次时间</text>
+            <text x="638" y="100" text-anchor="middle" font-size="10" fill="#4b4143">回到行动</text>
+          </g>
+          <g stroke="#c0a5aa" stroke-width="1.4" fill="none">
+            <path d="M142 84 h18 m-6 -5 l6 5 -6 5"/>
+            <path d="M281 84 h18 m-6 -5 l6 5 -6 5"/>
+            <path d="M420 84 h18 m-6 -5 l6 5 -6 5"/>
+            <path d="M559 84 h18 m-6 -5 l6 5 -6 5"/>
+          </g>
+        </svg>
+        <figcaption>四步都能当天做完；身体稳住之后再谈复盘。</figcaption>
+      </figure>
+      <p class="prose">这一段的学理来自心理学对压力与应对的研究，也接得上积极心理学里关于恢复的讨论。课程说“化解压力之道”，讲的是给紧绷找一个出口；说“越挫越勇”，讲的是把一次失败变成能改动下一步的资料。两句话合成一个动作：先安顿身体，再回头看事。</p>
+    </div>
+
+    <div class="turn">
+      <h3>四端之外，还有韧性</h3>
+      <p class="prose">孟子讲“四端”，恻隐、羞恶、辞让、是非，说的是人心里那几处向善的起点。同一位孟子，也讲韧的一面：《孟子·告子下》里有“必先苦其心志，劳其筋骨”，讲的是人在难处里被磨出承受力。这两面并不冲突——四端告诉你该往哪儿走，韧性让你在半路上还能走。把四端读成“我应当善良”就够了，把韧性读成“我必须硬扛”就偏了；苦其心志说的是考验会来，人不必主动去找苦吃。</p>
+      <p class="prose">现在的两个热词，内卷和躺平，看着相反，根子是同一个：目标不是自己的。跟着别人的时间表跑，跑到哪里算赢说不清，于是只能加码；加到跑不动，就干脆停下。史蒂夫劝彼得那段话能用的原因，就是把“跟着大家投”换成“你挑哪三类岗位”。目标一旦是自己的，加码和停下都不必了，剩下的只是按自己的节奏做。</p>
+    </div>
+
+    <div class="turn">
+      <h3>拿去用：先安顿身体</h3>
+      <p class="prose">事情砸下来的当天，先做一件不用动脑的事：睡一觉，吃顿饭，或者下楼走一圈。身体稳了，再打开本子写那四行。对同学说“我今天状态不好，明天再对”，对方能接住；对老师或领导说“这份东西我明天上午给您，今晚我先把它理清楚”，比硬交一份发飘的东西稳妥。</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“我没事，今晚就能交，别等。”——嘴上说没事，手上的东西经不起看。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“今晚先缓一下，明天上午我把改好的版本给您。”——给了明确时间，也保住了交付质量。</span></p>
+      </div>
+    </div>
+
+    <div class="turn">
+      <h3>实操总结</h3>
+      <p class="prose opener">这一章的原则只有一条：先安顿身体，再处理事情；把一次失败写成能照着改的四行。下面四件事可以今天就动手。</p>
+      <ul class="points">
+        <li><b>安顿</b>　难受的当天，先睡够或走一圈，不做决定。</li>
+        <li><b>四行</b>　写发生什么、身体反应、能改哪一处、下次哪天做，各一行。</li>
+        <li><b>原话</b>　“今晚先缓一下，明天上午我把改好的版本给您。”</li>
+        <li><b>练习</b>　这一周记一次小挫折，按四行写完，第二天照着第三行改一处。</li>
+      </ul>
+    </div>
+
+    <div class="endnote"><p>本章完。</p></div>
+  </div>
+</section>
+<div class="pager"><a href="chapter-05.html">← 05</a><a href="chapter-07.html">07 →</a></div>
+<footer class="foot">
+  <span>情商课 · 自洽指南</span>
+  <span>第 6 章</span>
+</footer>
+</div>
+</body>
+</html>

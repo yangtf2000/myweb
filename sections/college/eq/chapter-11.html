@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情商课 · 自洽指南 — 第 11 章</title>
+<style>
+:root{
+  /* 藕荷米配色：正文色/辅助色按 WCAG 4.5:1 加深 */
+  --paper:#e9e0dd;
+  --sheet:#f7f1ef;
+  --ink:#332d2e;
+  --ink-soft:#4b4143;
+  --ink-faint:#6b5d5f;
+  --accent:#85535e;
+  --accent-line:#c0a5aa;
+  --line:#cbb9b7;
+  --line-soft:#e7dcda;
+  --card:#fcf7f5;
+  --card-good:#efe1de;
+  --card-open:#f5ecea;
+  /* 字号阶梯：约 1.25 比例，收拢原先散落的字号 */
+  --text-xs:12px;
+  --text-sm:14px;
+  --text-base:16px;
+  --text-md:18px;
+  --text-lg:20px;
+  --text-xl:24px;
+  --text-2xl:30px;
+  --text-3xl:36px;
+  /* 间距：4px 网格 */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px;
+  --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px;
+  --sp-16:64px; --sp-18:72px; --sp-20:80px;
+  --serif:Georgia,"Songti SC","STSong","SimSun",serif;
+  --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--text-base);line-height:1.85;-webkit-font-smoothing:antialiased}
+.sheet{max-width:920px;margin:0 auto;background:var(--sheet);box-shadow:0 1px 3px rgba(61,51,52,.10),0 14px 44px rgba(61,51,52,.14)}
+.pad{padding:0 var(--sp-18)}
+.masthead{position:sticky;top:0;z-index:20;background:rgba(226,213,210,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.masthead-in{max-width:920px;margin:0 auto;padding:var(--sp-3) var(--sp-18);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);flex-wrap:wrap}
+.masthead .brand{font-family:var(--serif);font-size:var(--text-sm);letter-spacing:.04em;font-weight:600}
+.masthead .brand span{color:var(--accent)}
+.masthead nav{display:flex;gap:var(--sp-5);font-size:var(--text-xs);letter-spacing:.06em;flex-wrap:wrap}
+.masthead nav a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.masthead nav a:hover{color:var(--accent);border-bottom-color:var(--accent-line)}
+.masthead nav a.cur{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+
+.cover{position:relative;overflow:hidden;padding:var(--sp-20) var(--sp-18);text-align:center;background:#1a2634}
+
+
+.cover-inner{position:relative;z-index:1}
+.cover .kicker{font-size:var(--text-xs);letter-spacing:.28em;color:#bcd3e8}
+.cover h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,62px);line-height:1.22;margin:var(--sp-6) 0 var(--sp-3);letter-spacing:.02em;color:#f4f8fb}
+.cover h1 em{font-style:normal;color:#d8e7f3}
+.cover .dek{font-family:var(--serif);font-size:var(--text-lg);color:#dbe7f0;letter-spacing:.05em}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#8fb4d4,transparent);margin:var(--sp-10) 0}
+.cover .oneline{font-size:var(--text-base);color:#e2edf4;max-width:520px;margin:0 auto}
+.cover .meta{margin-top:var(--sp-12);font-size:var(--text-xs);color:#b9cada;letter-spacing:.08em;line-height:2}
+.cover .sample-tag{display:inline-block;margin-top:var(--sp-6);padding:var(--sp-1) var(--sp-3);border:1px solid #7f9cb4;border-radius:20px;font-size:var(--text-xs);letter-spacing:.12em;color:#cfe0ed}
+.cover .enter{display:inline-block;margin-top:var(--sp-8);padding:var(--sp-2) var(--sp-6);background:#dce9f2;color:#223246;border-radius:3px;font-size:var(--text-sm);letter-spacing:.08em;text-decoration:none;font-weight:600}
+
+.kicker{font-size:var(--text-xs);letter-spacing:.2em;color:var(--accent);font-weight:600}
+.sec-title{font-family:var(--serif);font-size:var(--text-2xl);font-weight:600;line-height:1.4;margin:var(--sp-2) 0 var(--sp-8)}
+.block{padding:var(--sp-16) 0;border-top:1px solid var(--line-soft)}
+.block:first-child{border-top:0}
+.prose{font-size:var(--text-base);line-height:1.9;color:var(--ink);margin:0 0 var(--sp-6)}
+.prose strong{color:var(--ink);font-weight:600}
+.prose .term{color:var(--accent);font-weight:600}
+.prose .quote{font-family:var(--serif);font-style:italic;color:var(--ink)}
+.prose.opener{font-family:var(--serif);font-size:var(--text-md);color:var(--ink);line-height:1.85;background:var(--card-open);padding:var(--sp-4) var(--sp-5);border-left:3px solid var(--accent-line);margin-bottom:var(--sp-6)}
+
+.say{margin:var(--sp-4) 0 var(--sp-6);padding:var(--sp-2) var(--sp-5);background:var(--card);border-left:3px solid var(--line)}
+.say p{font-size:var(--text-sm);line-height:1.85;margin-bottom:0;padding:var(--sp-2) 0}
+.say .bad{border-bottom:1px dashed var(--line)}
+.say .lbl{display:inline-block;min-width:66px;font-size:var(--text-xs);font-weight:600;letter-spacing:.06em;margin-right:var(--sp-2)}
+.say .bad .lbl{color:var(--ink-faint)}
+.say .bad .txt{color:var(--ink-soft)}
+.say .good{margin:0 calc(-1 * var(--sp-5));padding:var(--sp-3) var(--sp-5);background:var(--card-good);border-left:3px solid var(--accent)}
+.say .good .lbl{color:var(--accent)}
+.say .good .txt{color:var(--ink)}
+
+.tab{width:100%;border-collapse:collapse;font-size:var(--text-sm);margin:var(--sp-2) 0 var(--sp-6)}
+.tab th,.tab td{text-align:left;padding:var(--sp-3) var(--sp-2);border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.8}
+.tab th{color:var(--ink);font-weight:600;font-size:var(--text-xs);letter-spacing:.04em;background:var(--card)}
+.tab td{color:var(--ink-soft)}
+.tab tr:nth-child(even) td{background:var(--card-open)}
+.tab td b{color:var(--ink);font-weight:600}
+
+.chapter{padding:var(--sp-20) 0 var(--sp-2)}
+.chapter .num{font-family:var(--serif);font-size:76px;line-height:1;color:var(--accent);letter-spacing:-.02em}
+.chapter h2{font-family:var(--serif);font-size:var(--text-3xl);font-weight:600;line-height:1.35;margin:var(--sp-1) 0 var(--sp-3)}
+.chapter .lead{font-family:var(--serif);font-size:var(--text-md);color:var(--ink-soft);max-width:680px;margin-bottom:var(--sp-5)}
+.chapter .outline{padding:var(--sp-4) var(--sp-5);background:var(--card);border-left:2px solid var(--accent-line);font-size:var(--text-sm);color:var(--ink-faint);line-height:1.85}
+.chapter .outline b{color:var(--ink-soft);font-weight:600}
+.turn{margin:var(--sp-16) 0 0;padding-top:var(--sp-2)}
+.turn h3{font-family:var(--serif);font-size:var(--text-xl);font-weight:600;color:var(--ink);margin-bottom:var(--sp-4);padding-bottom:var(--sp-3);border-bottom:1px solid var(--line)}
+.subhead{font-family:var(--serif);font-size:var(--text-md);font-weight:600;color:var(--ink);margin:var(--sp-8) 0 var(--sp-3);padding-left:var(--sp-3);border-left:2px solid var(--accent-line)}
+.points{list-style:none;margin:0 0 var(--sp-6);padding:0}
+.points li{position:relative;padding-left:var(--sp-5);margin-bottom:var(--sp-2);font-size:var(--text-sm);line-height:1.9;color:var(--ink-soft)}
+.points li:before{content:"";position:absolute;left:1px;top:13px;width:8px;height:1px;background:var(--accent-line)}
+.points li b{color:var(--ink);font-weight:600}
+.fig{margin:var(--sp-10) 0 var(--sp-2);text-align:center;background:var(--card-open);padding:var(--sp-5) var(--sp-5) var(--sp-3);border:1px solid var(--line-soft)}
+.fig svg{width:100%;height:auto;max-width:720px}
+.fig figcaption{font-size:var(--text-xs);color:var(--ink-faint);letter-spacing:.06em;margin-top:var(--sp-3)}
+.endnote{padding:var(--sp-16) 0 var(--sp-20);text-align:center;border-top:1px solid var(--line-soft);margin-top:var(--sp-16)}
+.endnote p{font-size:var(--text-sm);color:var(--ink-faint);line-height:2}
+
+.pager{display:flex;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-6) var(--sp-18) var(--sp-10);border-top:1px solid var(--line);font-size:var(--text-sm);letter-spacing:.04em}
+.pager a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.pager a:hover{color:var(--accent);border-bottom-color:var(--accent-line)}
+.pager .spacer{flex:1}
+footer.foot{border-top:1px solid var(--line);padding:var(--sp-5) var(--sp-18);font-size:var(--text-xs);color:var(--ink-faint);display:flex;justify-content:space-between;letter-spacing:.05em;flex-wrap:wrap;gap:var(--sp-2)}
+
+@media(max-width:680px){.pad{padding:0 var(--sp-6)}.masthead-in{padding:var(--sp-3) var(--sp-6)}.masthead nav{gap:var(--sp-3);font-size:var(--text-xs)}.cover{padding:var(--sp-16) var(--sp-6)}.pager,footer.foot{padding-left:var(--sp-6);padding-right:var(--sp-6)}}
+@media print{
+  :root{--paper:#e2d5d2;--sheet:#f1e9e7;--ink:#3d3334;--ink-soft:#52454a;--ink-faint:#756264;--accent:#895c5e;--accent-line:#bfa6a6;--line:#c9b8b5;--line-soft:#e3d6d3;--card:#faf2f0;--card-good:#e8d6d3;--card-open:#f6eae8}
+  body{background:var(--paper)}.cover{background:#1a2634}.sheet{box-shadow:none;max-width:none}.masthead{position:static}.masthead nav{display:none}
+  .block,.turn{break-inside:avoid}
+}
+
+.masthead nav .sep{color:var(--line);font-weight:400}
+.masthead nav a{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="brand">情商课 <span>·</span> 自洽指南</div>
+    <nav><a href="index.html">封面</a><a href="read-first.html">读前须知</a><a href="foreword.html">前言</a><span class="sep">│</span><a href="chapter-01.html">01</a><a href="chapter-02.html">02</a><a href="chapter-03.html">03</a><a href="chapter-04.html">04</a><a href="chapter-05.html">05</a><a href="chapter-06.html">06</a><a href="chapter-07.html">07</a><a href="chapter-08.html">08</a><a href="chapter-09.html">09</a><a href="chapter-10.html">10</a><a href="chapter-11.html" class="cur">11</a><a href="chapter-12.html">12</a><span class="sep">│</span><a href="chapter-13.html">13</a><a href="chapter-14.html">14</a><a href="appendix.html">附录</a></nav>
+  </div>
+</header>
+<div class="sheet">
+<section class="chapter" id="ch11">
+  <div class="pad">
+    <div class="kicker">第十一章</div>
+    <div class="num">11</div>
+    <h2>中国传统文化与情商</h2>
+    <p class="lead">这一章要把传统文化里的几条做人规矩，放回今天的饭桌、班级群和实习单位里，看它们各自解决什么问题。</p>
+    <div class="outline"><b>本章学什么</b>　11.1 中国传统文化之儒家文化 / 11.2 中华传统文化与情商五大能力 / 11.3 中西方文化差异之比较 / 11.4 章节测验（课程原有，本书不设题，章末改为实操总结）</div>
+  </div>
+
+  <div class="pad">
+    <div class="turn">
+      <h3>本土思想怎样安排关系</h3>
+      <p class="prose opener">前面十章从自己讲到别人，这里回头看本土思想怎样安排这些关系：一个人怎么看待自己，怎么对长辈说话，怎么和意见不同的人共事，怎么对待陌生人的难处，怎么在利益面前停一步。文化在这里提供的是理解关系的语言，读到一条规矩，要能说出它今天落在谁身上、该怎么开口。</p>
+      <p class="prose">课程说的情商五大能力，可以按前面各章的叫法排成认识自己、管理自己、激励自己、知人和待人。六个文化概念与它们有一一可查的对应：忠恕从认识自己出发，推到知人；礼和和而不同落在待人；恻隐落在知人；不争落在管理自己；兼爱把对自己的要求推及没有交情的人，也连着激励自己去做一件具体的事。这些概念不等于现代心理学的另一个名称，它们本来回答的是古人自己那个时代的问题。</p>
+      <p class="prose">触龙先接情绪、邹忌从自己开口、晏子不失态、蔺相如留退路，前面各章已经讲过，这里遇到相近处只回指一句。</p>
+    </div>
+
+    <div class="turn">
+      <h3>六条规矩各自管什么</h3>
+
+      <div class="subhead">忠恕：先把自己的位置说清</div>
+      <p class="prose">除夕夜七点，家里的饭桌摆上最后一道菜。三姑给史蒂夫夹了一筷子鱼，顺口说“你表哥今年拿了奖学金，你可得争气”。表舅跟着笑：“警校辛苦是辛苦，就是以后工资不高。”史蒂夫握着筷子，心里那句“您别拿我比”已经到了嘴边。他想起《左传·僖公三十年》里的烛之武：秦晋围郑，他夜里出城，不替郑国求情，只跟秦伯讲灭了郑对秦国没有好处，还会多出晋国这个邻邦。“越国以鄙远，君知其难也”，话是从秦伯的账本上算出来的，郑国因此得救。</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“您再这么比，我就不吃了。”——话硬，长辈下不来台，被比较这件事反倒成了饭桌的中心。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“三姑，我知道您是想问我过得好不好。成绩我在准备，被比着说我心里不好受。饭桌上咱们聊点高兴的，行吗？”——自己的界线说到了，长辈的关心也接住了。</span></p>
+      </div>
+      <p class="prose">忠恕在这里分成两步。忠是把自己这一端做实：史蒂夫清楚自己不想被比较，也不想让三姑在饭桌上难堪。恕是推己及人：他也知道长辈问这些，往往是在找一个能开口的关心。忠恕不是忍，是把自己的界线说清，也不把对方推到难堪处。烛之武留给后人的启发正在这里，说服要从对方的处境起算。</p>
+
+      <div class="subhead">礼：话放在合适的场合</div>
+      <p class="prose">周三下午四点，史蒂夫拿着一份值日调整申请在队部走廊等弗瑞。弗瑞开完会出来，他迎上去第一句是“您为什么总不解释”。弗瑞停了半步，说“按程序交”，就走进办公室。史蒂夫站在原地，觉得那句话被硬生生挡了回来。彼得在旁边小声说：“你刚才像在审他。”</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“您为什么总不解释？大家都有意见。”——在走廊拦人，问题还没说清，姿态先成了对抗。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“大队长，占用您两分钟。申请我放在这儿，想请教哪一步需要补。”——场合、时间和材料都交代了，对方才知道从哪里接。</span></p>
+      </div>
+      <p class="prose">礼是分寸，它要求话放在合适的场合、合适的位置上。对同学说“你这个安排不合理”，对方听得见；对弗瑞这样说，他只听见冒犯。礼不取消问题，它保住把问题说下去的通道。权力在上的人往往要顾全局，解释未必省得掉，材料却一定省不掉。</p>
+
+      <div class="subhead">和而不同：分歧留在事上</div>
+      <p class="prose">周四晚上，社团活动室的白板还亮着。托尔要把招新海报全部换成大字，说远处才看得见；史蒂夫坚持留下流程说明，说人来了不知道怎么做。两个人围着白板站了十分钟，谁也不肯收手，其他干事干脆低头看手机。</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“你根本不懂，出了事你负责。”——分歧从海报跳到人，事情反而没人管了。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“你担心没人看见，我担心人来了不知道怎么做。字号你定，流程那一栏我来写，十点一起看。”——两个担心都落在可动手的部分。</span></p>
+      </div>
+      <p class="prose">和而不同在这里有操作含义：分歧留在事上，关系保持在桌面上。朋友之间可以直说不同意见，直说之后还要给对方一件能做的事。把担心拆成进度和标准两栏，谁管哪一栏就清楚了。</p>
+
+      <div class="subhead">恻隐：看见乱处，给一条下一步</div>
+      <p class="prose">周六上午九点四十，地铁口有个迷路的人举着手机问路，说要找附属诊疗点，手里还攥着一张写错地址的纸。托尔边走边说“往右吧”，史蒂夫也赶着去实习，走了两步又停住。那人还站在原地，把手机屏翻来翻去。</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“往右吧，我也赶时间。”——给了方向，对方仍旧不知道该走到哪里。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“我现在赶着进站，没法带您过去。前面警务岗能查地址，我陪您走到路口。”——帮到哪一步说在前面，给的路也走得通。</span></p>
+      </div>
+      <p class="prose">恻隐是看见别人乱了，先停一下，再问他能走到哪一步。对陌生人要把时间边界说在前头，免得答应了又甩手；对父母可以把关心接住，再说自己要什么。恻隐开启一次帮忙，边界决定这次帮到哪里为止，两者都不能省。</p>
+
+      <div class="subhead">不争：把力气留给事情</div>
+      <p class="prose">周一中午十一点半，班级群里为了值日表已经改了三版。一个陌生号冒出一句“有人就会挑刺”，群里跟着起哄。史蒂夫打了一段八百字，准备把每次改表的时间贴出来，彼得在旁边看了一眼：“你回三句，这事就变成你和他吵了。”</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“我把记录全贴出来，谁对谁错一目了然。”——证据够了，值日还没人做。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“表我明天早上去改，水桶我先换。群里的争论先停，私人问题找我。”——安排往前走了一步，火也降了一格。</span></p>
+      </div>
+      <p class="prose">道家讲不争，落到今天的班级群里，是把力气从赢嘴挪到办成事。对陌生号不必逐句回，对同班同学要把安排落到具体动作。不争也没有把事情吞下去：表还是要改，水桶还是要换，只是不再围着那句挑衅打转。第八章那把三问尺子在这一处同样用得上：值日表改三版算不上底线，不值得为此把全班的火点起来；为的是让值日排下去，不是争那句“有人挑刺”谁对。</p>
+
+      <div class="subhead">兼爱：对没有交情的人也给体谅</div>
+      <p class="prose">九月社团招新结束后，食堂里人声很吵。新来的转学生端着盘子坐在角落，低头看群消息。彼得说：“他不主动，我们也没办法。”史蒂夫端着盘子过去，问能不能一起坐，又把签到流程拍给他，顺手记下要写一份公共说明。</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“你自己不看群，怪谁。”——话里有理，新同学以后更不敢问。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“这份流程我拍给你。以后看不懂的地方问我，我在群里也写一份。”——眼前的人接住了，后来的人也省了事。</span></p>
+      </div>
+      <p class="prose">墨家讲兼爱，说的正是把体谅给到没有交情的人。熟人可以照顾面子，陌生同学更需要把信息放在公共处。做起这件事并不难，一次主动招呼、一份写清楚的说明，就能让沉默的人有路可走。</p>
+    </div>
+
+    <div class="turn">
+      <h3>中西差异：落到今天的校园和职场</h3>
+      <p class="prose opener">中西方差异常被说成价值高低，今天用起来却先要看场合。</p>
+      <p class="prose">社团活动室里，同学请人帮忙会先说“辛苦你一下”“回头请你喝奶茶”，把关系放在事前面；实习单位会议室里，带教更关心谁负责、什么时候交、出错找谁，把责任和凭据放在前面。两种做法各有它管的场面：熟人之间只抛规则，人会觉得自己被当成工具；制度场合只讲人情，事情做完也没有依据。</p>
+      <p class="prose">史蒂夫第一次交实习周报，只写“本周主要在熟悉业务”，带教让他重写。他后来把格式改成“事项、进度、待确认”，三行写清，带教才点头。到了社团找人帮忙，他还是先问“这周忙不忙，能不能帮我看十分钟”，再把材料递过去。对熟人先给关系位置，对制度先给事实和责任，这是同一套本事换了对象。</p>
+      <p class="prose">学理上来路在社会心理学对社会规范与角色期待的讨论：关系里的“应该”随场景改变。文化差异落到今天，最先影响的是开场白和凭据，不必先争哪边更文明。</p>
+    </div>
+
+    <div class="turn">
+      <h3>厚黑学这面镜子</h3>
+      <p class="prose opener">李宗吾写《厚黑学》时自述是“游戏文字”，这话给读者留了一道门：先看清它描述过什么，再决定哪些不能学。</p>
+      <p class="prose">周日下午，宿舍楼门口站着一位话术漂亮的业务员。他把“为你好”说了三遍，又说名额今晚就关，不报名就是不留后路。史蒂夫差点被那股热络推着签字，娜塔莎从楼里出来，只问一句：“合同编号给我看看。”业务员笑着绕开，史蒂夫也就站住了。</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“你这话听着像骗人，别跟我讲。”——判断也许没错，对方却立刻换上一副受委屈的样子。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“优惠、退款条件、合同编号，我想带回去看一遍。今天不签，需要时我联系你。”——不拆穿对方，把决定权拿回来。</span></p>
+      </div>
+      <p class="prose">它看对的地方，是关系里确有表演，也有人靠漂亮话让人放弃判断；它错的地方，是把这种场面扩成全部人情，好像每次让步都出于算计。长远关系靠可预期，一个人说到做到，别人才敢把事交给他。看破表演，目的是把决定权拿回来；照着表演，是把别人当成可以操纵的对象。</p>
+    </div>
+
+    <div class="turn">
+      <h3>拿去用：先站住自己的位置</h3>
+      <p class="prose opener">站得住，是既说得出自己的需要，也留得下对方的面子。这一句放到具体场合，要换成能说出口的话。</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“我说句实话啊，你这人太计较。”——自己站住了，关系却被推远了一步。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“我这边能帮的是改这一页，别的部分顾不上；你看这样行不行？”——边界说清了，对方还有商量的余地。</span></p>
+      </div>
+      <p class="prose">对同学可以再直接一些，对老师、领导要先给材料和时间，对父母先把关心接住再说自己的难处，对陌生人要把能帮到哪一步讲明。同一份分寸换说法，才不会在一种关系里管用，在另一种关系里惹祸。</p>
+    </div>
+
+    <div class="turn">
+      <h3>实操总结</h3>
+      <p class="prose opener">这一章的原则只有一条：文化概念要能落到一次开口或者一次停手。下面几件事可以照着做。</p>
+      <ul class="points">
+        <li><b>忠恕</b>　开口前想一句：我希望对方怎样对我，我这句话又会把对方放在什么位置。</li>
+        <li><b>礼与分寸</b>　对老师、领导先给材料和时间；对同学可以直接，但落到能改的事。</li>
+        <li><b>和而不同</b>　分歧写成两件可分工的事，争进度还是争标准，先把人从判断题里拿出来。</li>
+        <li><b>恻隐与不争</b>　对陌生人的难处先给可达的下一步；群里的争执先停，回到具体安排。</li>
+        <li><b>原话</b>　“我知道您是想问我过得好不好。被比着说我心里不好受，咱们聊点高兴的，行吗？”</li>
+        <li><b>练习</b>　这一周各挑一次饭桌、班级群和社团场合，写下自己用过的那句话，以及对方接住没有。</li>
+      </ul>
+    </div>
+
+    <div class="endnote"><p>本章完。</p></div>
+  </div>
+</section>
+<div class="pager"><a href="chapter-10.html">← 10</a><a href="chapter-12.html">12 →</a></div>
+<footer class="foot">
+  <span>情商课 · 自洽指南</span>
+  <span>第 11 章</span>
+</footer>
+</div>
+</body>
+</html>

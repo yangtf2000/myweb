@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情商课 · 自洽指南 — 第 13 章</title>
+<style>
+:root{
+  /* 藕荷米配色：正文色/辅助色按 WCAG 4.5:1 加深 */
+  --paper:#e9e0dd;
+  --sheet:#f7f1ef;
+  --ink:#332d2e;
+  --ink-soft:#4b4143;
+  --ink-faint:#6b5d5f;
+  --accent:#85535e;
+  --accent-line:#c0a5aa;
+  --line:#cbb9b7;
+  --line-soft:#e7dcda;
+  --card:#fcf7f5;
+  --card-good:#efe1de;
+  --card-open:#f5ecea;
+  /* 字号阶梯：约 1.25 比例，收拢原先散落的字号 */
+  --text-xs:12px;
+  --text-sm:14px;
+  --text-base:16px;
+  --text-md:18px;
+  --text-lg:20px;
+  --text-xl:24px;
+  --text-2xl:30px;
+  --text-3xl:36px;
+  /* 间距：4px 网格 */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px;
+  --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px;
+  --sp-16:64px; --sp-18:72px; --sp-20:80px;
+  --serif:Georgia,"Songti SC","STSong","SimSun",serif;
+  --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--text-base);line-height:1.85;-webkit-font-smoothing:antialiased}
+.sheet{max-width:920px;margin:0 auto;background:var(--sheet);box-shadow:0 1px 3px rgba(61,51,52,.10),0 14px 44px rgba(61,51,52,.14)}
+.pad{padding:0 var(--sp-18)}
+.masthead{position:sticky;top:0;z-index:20;background:rgba(226,213,210,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.masthead-in{max-width:920px;margin:0 auto;padding:var(--sp-3) var(--sp-18);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);flex-wrap:wrap}
+.masthead .brand{font-family:var(--serif);font-size:var(--text-sm);letter-spacing:.04em;font-weight:600}
+.masthead .brand span{color:var(--accent)}
+.masthead nav{display:flex;gap:var(--sp-5);font-size:var(--text-xs);letter-spacing:.06em;flex-wrap:wrap}
+.masthead nav a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.masthead nav a:hover{color:var(--accent);border-bottom-color:var(--accent-line)}
+.masthead nav a.cur{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+
+.cover{position:relative;overflow:hidden;padding:var(--sp-20) var(--sp-18);text-align:center;background:#1a2634}
+
+
+.cover-inner{position:relative;z-index:1}
+.cover .kicker{font-size:var(--text-xs);letter-spacing:.28em;color:#bcd3e8}
+.cover h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,62px);line-height:1.22;margin:var(--sp-6) 0 var(--sp-3);letter-spacing:.02em;color:#f4f8fb}
+.cover h1 em{font-style:normal;color:#d8e7f3}
+.cover .dek{font-family:var(--serif);font-size:var(--text-lg);color:#dbe7f0;letter-spacing:.05em}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#8fb4d4,transparent);margin:var(--sp-10) 0}
+.cover .oneline{font-size:var(--text-base);color:#e2edf4;max-width:520px;margin:0 auto}
+.cover .meta{margin-top:var(--sp-12);font-size:var(--text-xs);color:#b9cada;letter-spacing:.08em;line-height:2}
+.cover .sample-tag{display:inline-block;margin-top:var(--sp-6);padding:var(--sp-1) var(--sp-3);border:1px solid #7f9cb4;border-radius:20px;font-size:var(--text-xs);letter-spacing:.12em;color:#cfe0ed}
+.cover .enter{display:inline-block;margin-top:var(--sp-8);padding:var(--sp-2) var(--sp-6);background:#dce9f2;color:#223246;border-radius:3px;font-size:var(--text-sm);letter-spacing:.08em;text-decoration:none;font-weight:600}
+
+.kicker{font-size:var(--text-xs);letter-spacing:.2em;color:var(--accent);font-weight:600}
+.sec-title{font-family:var(--serif);font-size:var(--text-2xl);font-weight:600;line-height:1.4;margin:var(--sp-2) 0 var(--sp-8)}
+.block{padding:var(--sp-16) 0;border-top:1px solid var(--line-soft)}
+.block:first-child{border-top:0}
+.prose{font-size:var(--text-base);line-height:1.9;color:var(--ink);margin:0 0 var(--sp-6)}
+.prose strong{color:var(--ink);font-weight:600}
+.prose .term{color:var(--accent);font-weight:600}
+.prose .quote{font-family:var(--serif);font-style:italic;color:var(--ink)}
+.prose.opener{font-family:var(--serif);font-size:var(--text-md);color:var(--ink);line-height:1.85;background:var(--card-open);padding:var(--sp-4) var(--sp-5);border-left:3px solid var(--accent-line);margin-bottom:var(--sp-6)}
+
+.say{margin:var(--sp-4) 0 var(--sp-6);padding:var(--sp-2) var(--sp-5);background:var(--card);border-left:3px solid var(--line)}
+.say p{font-size:var(--text-sm);line-height:1.85;margin-bottom:0;padding:var(--sp-2) 0}
+.say .bad{border-bottom:1px dashed var(--line)}
+.say .lbl{display:inline-block;min-width:66px;font-size:var(--text-xs);font-weight:600;letter-spacing:.06em;margin-right:var(--sp-2)}
+.say .bad .lbl{color:var(--ink-faint)}
+.say .bad .txt{color:var(--ink-soft)}
+.say .good{margin:0 calc(-1 * var(--sp-5));padding:var(--sp-3) var(--sp-5);background:var(--card-good);border-left:3px solid var(--accent)}
+.say .good .lbl{color:var(--accent)}
+.say .good .txt{color:var(--ink)}
+
+.tab{width:100%;border-collapse:collapse;font-size:var(--text-sm);margin:var(--sp-2) 0 var(--sp-6)}
+.tab th,.tab td{text-align:left;padding:var(--sp-3) var(--sp-2);border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.8}
+.tab th{color:var(--ink);font-weight:600;font-size:var(--text-xs);letter-spacing:.04em;background:var(--card)}
+.tab td{color:var(--ink-soft)}
+.tab tr:nth-child(even) td{background:var(--card-open)}
+.tab td b{color:var(--ink);font-weight:600}
+
+.chapter{padding:var(--sp-20) 0 var(--sp-2)}
+.chapter .num{font-family:var(--serif);font-size:76px;line-height:1;color:var(--accent);letter-spacing:-.02em}
+.chapter h2{font-family:var(--serif);font-size:var(--text-3xl);font-weight:600;line-height:1.35;margin:var(--sp-1) 0 var(--sp-3)}
+.chapter .lead{font-family:var(--serif);font-size:var(--text-md);color:var(--ink-soft);max-width:680px;margin-bottom:var(--sp-5)}
+.chapter .outline{padding:var(--sp-4) var(--sp-5);background:var(--card);border-left:2px solid var(--accent-line);font-size:var(--text-sm);color:var(--ink-faint);line-height:1.85}
+.chapter .outline b{color:var(--ink-soft);font-weight:600}
+.turn{margin:var(--sp-16) 0 0;padding-top:var(--sp-2)}
+.turn h3{font-family:var(--serif);font-size:var(--text-xl);font-weight:600;color:var(--ink);margin-bottom:var(--sp-4);padding-bottom:var(--sp-3);border-bottom:1px solid var(--line)}
+.subhead{font-family:var(--serif);font-size:var(--text-md);font-weight:600;color:var(--ink);margin:var(--sp-8) 0 var(--sp-3);padding-left:var(--sp-3);border-left:2px solid var(--accent-line)}
+.points{list-style:none;margin:0 0 var(--sp-6);padding:0}
+.points li{position:relative;padding-left:var(--sp-5);margin-bottom:var(--sp-2);font-size:var(--text-sm);line-height:1.9;color:var(--ink-soft)}
+.points li:before{content:"";position:absolute;left:1px;top:13px;width:8px;height:1px;background:var(--accent-line)}
+.points li b{color:var(--ink);font-weight:600}
+.fig{margin:var(--sp-10) 0 var(--sp-2);text-align:center;background:var(--card-open);padding:var(--sp-5) var(--sp-5) var(--sp-3);border:1px solid var(--line-soft)}
+.fig svg{width:100%;height:auto;max-width:720px}
+.fig figcaption{font-size:var(--text-xs);color:var(--ink-faint);letter-spacing:.06em;margin-top:var(--sp-3)}
+.endnote{padding:var(--sp-16) 0 var(--sp-20);text-align:center;border-top:1px solid var(--line-soft);margin-top:var(--sp-16)}
+.endnote p{font-size:var(--text-sm);color:var(--ink-faint);line-height:2}
+
+.pager{display:flex;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-6) var(--sp-18) var(--sp-10);border-top:1px solid var(--line);font-size:var(--text-sm);letter-spacing:.04em}
+.pager a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.pager a:hover{color:var(--accent);border-bottom-color:var(--accent-line)}
+.pager .spacer{flex:1}
+footer.foot{border-top:1px solid var(--line);padding:var(--sp-5) var(--sp-18);font-size:var(--text-xs);color:var(--ink-faint);display:flex;justify-content:space-between;letter-spacing:.05em;flex-wrap:wrap;gap:var(--sp-2)}
+
+@media(max-width:680px){.pad{padding:0 var(--sp-6)}.masthead-in{padding:var(--sp-3) var(--sp-6)}.masthead nav{gap:var(--sp-3);font-size:var(--text-xs)}.cover{padding:var(--sp-16) var(--sp-6)}.pager,footer.foot{padding-left:var(--sp-6);padding-right:var(--sp-6)}}
+@media print{
+  :root{--paper:#e2d5d2;--sheet:#f1e9e7;--ink:#3d3334;--ink-soft:#52454a;--ink-faint:#756264;--accent:#895c5e;--accent-line:#bfa6a6;--line:#c9b8b5;--line-soft:#e3d6d3;--card:#faf2f0;--card-good:#e8d6d3;--card-open:#f6eae8}
+  body{background:var(--paper)}.cover{background:#1a2634}.sheet{box-shadow:none;max-width:none}.masthead{position:static}.masthead nav{display:none}
+  .block,.turn{break-inside:avoid}
+}
+
+.masthead nav .sep{color:var(--line);font-weight:400}
+.masthead nav a{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="brand">情商课 <span>·</span> 自洽指南</div>
+    <nav><a href="index.html">封面</a><a href="read-first.html">读前须知</a><a href="foreword.html">前言</a><span class="sep">│</span><a href="chapter-01.html">01</a><a href="chapter-02.html">02</a><a href="chapter-03.html">03</a><a href="chapter-04.html">04</a><a href="chapter-05.html">05</a><a href="chapter-06.html">06</a><a href="chapter-07.html">07</a><a href="chapter-08.html">08</a><a href="chapter-09.html">09</a><a href="chapter-10.html">10</a><a href="chapter-11.html">11</a><a href="chapter-12.html">12</a><span class="sep">│</span><a href="chapter-13.html" class="cur">13</a><a href="chapter-14.html">14</a><a href="appendix.html">附录</a></nav>
+  </div>
+</header>
+<div class="sheet">
+<section class="chapter" id="ch13">
+  <div class="pad">
+    <div class="kicker">第十三章</div>
+    <div class="num">13</div>
+    <h2>阅读</h2>
+    <p class="lead">原课程此处资料不完整，只保留可见的节标题“13.1 阅读”。本章据这一节展开，讲读书怎样变成手上的本事。</p>
+    <div class="outline"><b>本章学什么</b>　13.1 阅读（截图仅见此节，后续内容未显示；原课程资料不完整）</div>
+  </div>
+
+  <div class="pad">
+    <div class="turn">
+      <h3>案例讲道理</h3>
+      <p class="prose opener">原课程资料不完整，以下只据“阅读”这一节展开。读书能不能长本事，差别通常在读之前和读之后，不在这本书买没买。</p>
+
+      <div class="subhead">场面一：折了角，没有带走一句话</div>
+      <p class="prose">周二晚上十点，史蒂夫在宿舍翻《非暴力沟通》，把“观察与评论”那一页折了角。托尔从浴室出来，随口问他看这个做什么。史蒂夫顺口回：“你这叫评论。”托尔把毛巾往肩上一搭：“那我说什么，观察？”两个人笑了几声，书合上了。史蒂夫后来在本子上写：看不懂，用不上。</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“我看完一章还是不会说话，这书没用。”——一次阅读被当成一次期末考试。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“我只练一句：把“你从来不听我”改成“昨天我说值日时，你低头看手机”。”——书里的概念落到一句能说的话上。</span></p>
+      </div>
+      <p class="prose">能长本事的读法先缩范围。一章只拿一句，拿去放在明天的场面里试一次。读书的进度因此慢下来，用得上的部分却留得住。史蒂夫那晚真正缺的不是更多页，是把折角处改写成自己的话。</p>
+
+      <div class="subhead">场面二：四本书一起翻开</div>
+      <p class="prose">周四下午，图书馆靠窗那一排，娜塔莎看见史蒂夫借了四本书：《思考，快与慢》《被讨厌的勇气》《关键对话》《乡土中国》。他说要趁假期一起读完。娜塔莎把最上面那本挪开，问：“你这周到底卡在哪？”他答不上来，只说“哪儿都不行”。娜塔莎说：“那就先别四本一起读，挑一本能帮你开口的。”</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“书单越全越好，四本一起读才算系统。”——系统的书单掩住了眼前的问题。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“我这周卡在说出需求，先读《关键对话》里谈开场的两章，读完试一次。”——一次只解决一个卡点。</span></p>
+      </div>
+      <p class="prose">阅读从问题开始，选书才有依据。书单可以长，眼下这一本要短。先读到能动手的地方，再往回补背景，用得出来的才是自己的东西。</p>
+
+      <div class="subhead">场面三：一句原典放在饭桌上</div>
+      <p class="prose">周日早上，史蒂夫在家里书桌前翻开《论语》浅注选本，第一句停在“己所不欲，勿施于人”。他本想在旁边写一段感想，写了半天只有“做人要善良”五个字。他把那行划掉，改写成一句：“饭桌上被比较时，我不想别人这样说，我也就不拿这话评价别人。”</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“传统读物离生活太远，读完只能写点感想。”——感想停在纸上，下周还是老样子。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“这句先放到这顿饭上试一次，看我会不会把比较的话咽回去。”——原句有了要去的场合。</span></p>
+      </div>
+      <p class="prose">传统读物从原典浅注读起，一句原句配一个眼前的场面，就够读上一阵。注释帮读者过文字关，场面帮读者过理解关。读到能用在自己身上的地方，就把它记下来。</p>
+    </div>
+
+    <div class="turn">
+      <h3>原理收束：让书接上眼前的问题</h3>
+      <p class="prose">读书能长本事，靠的是主动加工。带着问题选书，注意就有了方向；读到一句能用的话，把它改写成自己的动作，记忆才有了挂钩。心理学对注意和记忆的解释在这里够用：只划线的那页过几天就模糊，用过一次的那句还能被想起来。</p>
+      <p class="prose">每本书只问三件事：它回答我哪一环，哪一句我明天能用，用完哪里没接住。三件事写在一页纸上，比整本抄笔记更用得上。读完仍用不上，可以先换书或者换环，不必把一本公认的好书读成自己的失败记录。</p>
+      <p class="prose">前面各章反复出现五个环节：认识自己、需求明确、目标清晰、说出需求、有效沟通。每一环先读一本，不必一次买齐五本。</p>
+      <table class="tab">
+        <tr><th>卡住的环</th><th>先读</th><th>为什么从这本起手</th></tr>
+        <tr><td>认识自己</td><td>《被讨厌的勇气》</td><td>借课题分离分清别人的评价和自己的选择，适合从“我到底要什么”读起。</td></tr>
+        <tr><td>需求明确</td><td>《非暴力沟通》</td><td>观察、感受、需要、请求四步，能把“我不舒服”拆成说得清的东西。</td></tr>
+        <tr><td>目标清晰</td><td>《思考，快与慢》</td><td>看清判断里常走的捷径，再把“提升自己”改成能检验的目标。</td></tr>
+        <tr><td>说出需求</td><td>《关键对话》</td><td>专门处理有情绪、有风险谈话的开场，适合练第一次开口。</td></tr>
+        <tr><td>有效沟通</td><td>《乡土中国》</td><td>解释熟人社会里的关系和面子，让人看清同一句话在哪种关系里会走样。</td></tr>
+      </table>
+      <p class="prose">五本书都在讲人和人之间的事，切入处不同。挑书时看自己卡在哪一环，读到相关章节就可以停，把那一节里能用的句子抄进本子，下一周拿去试。</p>
+    </div>
+
+    <div class="turn">
+      <h3>文化与现代：原典从浅注读起</h3>
+      <p class="prose">传统读物容易在两种读法之间摆偏：一种直接读白话故事，把原句丢掉；另一种一上手就啃考据，读两页搁下。适合本课程的是带简短注释的选本，原句保留，注释只解答字面和场景。读到“己所不欲，勿施于人”，就放回饭桌；读到“不争”，就放回班级群；读到“父母之爱子，则为之计深远”，就想起第七章触龙说过的话。</p>
+      <p class="prose">现代解释类的书也按同一办法读。《乡土中国》讲熟人社会，读的时候对照家族群里的追问和实习单位里的签字流程，就能知道同一句话在哪一边会走样。原典给尺度，现代解释给场景，两边都落到眼前的事，书才算翻开过。</p>
+    </div>
+
+    <div class="turn">
+      <h3>拿去用：从卡住的那一环读起</h3>
+      <p class="prose opener">选书之前先写一句自己眼前的事，写完再翻目录。书替你解决那一句里的问题，其余部分留到需要时再读。</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“我最近状态不好，先买十本书放床头。”——买书给了安慰，卡点还在原地。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“我这两天卡在拒绝同学，先读《关键对话》里谈开场的那一章，今晚试一句。”——书、场景和动作连在了一起。</span></p>
+      </div>
+      <p class="prose">对父母可以选家庭关系那部分，对同学选分工那部分，对陌生人选边界那部分。同一本书不必从头读到尾，读到能用的一句就停，也是一种完整的读法。</p>
+    </div>
+
+    <div class="turn">
+      <h3>实操总结</h3>
+      <p class="prose opener">这一章的原则是让书接上眼前的问题。读得少不要紧，读到的一句要能被用出来。</p>
+      <ul class="points">
+        <li><b>选书</b>　写下一句卡住的场景，再对照五环挑一本先读。</li>
+        <li><b>读法</b>　每次只带一个问题，折角处写一句自己的话。</li>
+        <li><b>原话</b>　“我这两天卡在拒绝同学，先读谈开场的那一章，今晚试一句。”</li>
+        <li><b>传统</b>　原典选带浅注的选本，一次读一句，配一个眼前的场面。</li>
+        <li><b>练习</b>　一周内把读到的某一句用一次，隔天记下对方反应。</li>
+      </ul>
+    </div>
+
+    <div class="endnote"><p>本章完。</p></div>
+  </div>
+</section>
+<div class="pager"><a href="chapter-12.html">← 12</a><a href="chapter-14.html">14 →</a></div>
+<footer class="foot">
+  <span>情商课 · 自洽指南</span>
+  <span>第 13 章</span>
+</footer>
+</div>
+</body>
+</html>

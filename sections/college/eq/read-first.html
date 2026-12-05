@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情商课 · 自洽指南 — 读前须知</title>
+<style>
+:root{
+  /* 藕荷米配色：正文色/辅助色按 WCAG 4.5:1 加深 */
+  --paper:#e9e0dd;
+  --sheet:#f7f1ef;
+  --ink:#332d2e;
+  --ink-soft:#4b4143;
+  --ink-faint:#6b5d5f;
+  --accent:#85535e;
+  --accent-line:#c0a5aa;
+  --line:#cbb9b7;
+  --line-soft:#e7dcda;
+  --card:#fcf7f5;
+  --card-good:#efe1de;
+  --card-open:#f5ecea;
+  /* 字号阶梯：约 1.25 比例，收拢原先散落的字号 */
+  --text-xs:12px;
+  --text-sm:14px;
+  --text-base:16px;
+  --text-md:18px;
+  --text-lg:20px;
+  --text-xl:24px;
+  --text-2xl:30px;
+  --text-3xl:36px;
+  /* 间距：4px 网格 */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px;
+  --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px;
+  --sp-16:64px; --sp-18:72px; --sp-20:80px;
+  --serif:Georgia,"Songti SC","STSong","SimSun",serif;
+  --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--text-base);line-height:1.85;-webkit-font-smoothing:antialiased}
+.sheet{max-width:920px;margin:0 auto;background:var(--sheet);box-shadow:0 1px 3px rgba(61,51,52,.10),0 14px 44px rgba(61,51,52,.14)}
+.pad{padding:0 var(--sp-18)}
+.masthead{position:sticky;top:0;z-index:20;background:rgba(226,213,210,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.masthead-in{max-width:920px;margin:0 auto;padding:var(--sp-3) var(--sp-18);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);flex-wrap:wrap}
+.masthead .brand{font-family:var(--serif);font-size:var(--text-sm);letter-spacing:.04em;font-weight:600}
+.masthead .brand span{color:var(--accent)}
+.masthead nav{display:flex;gap:var(--sp-5);font-size:var(--text-xs);letter-spacing:.06em;flex-wrap:wrap}
+.masthead nav a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.masthead nav a:hover{color:var(--accent);border-bottom-color:var(--accent-line)}
+.masthead nav a.cur{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+
+.cover{position:relative;overflow:hidden;padding:var(--sp-20) var(--sp-18);text-align:center;background:#1a2634}
+
+
+.cover-inner{position:relative;z-index:1}
+.cover .kicker{font-size:var(--text-xs);letter-spacing:.28em;color:#bcd3e8}
+.cover h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,62px);line-height:1.22;margin:var(--sp-6) 0 var(--sp-3);letter-spacing:.02em;color:#f4f8fb}
+.cover h1 em{font-style:normal;color:#d8e7f3}
+.cover .dek{font-family:var(--serif);font-size:var(--text-lg);color:#dbe7f0;letter-spacing:.05em}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#8fb4d4,transparent);margin:var(--sp-10) 0}
+.cover .oneline{font-size:var(--text-base);color:#e2edf4;max-width:520px;margin:0 auto}
+.cover .meta{margin-top:var(--sp-12);font-size:var(--text-xs);color:#b9cada;letter-spacing:.08em;line-height:2}
+.cover .sample-tag{display:inline-block;margin-top:var(--sp-6);padding:var(--sp-1) var(--sp-3);border:1px solid #7f9cb4;border-radius:20px;font-size:var(--text-xs);letter-spacing:.12em;color:#cfe0ed}
+.cover .enter{display:inline-block;margin-top:var(--sp-8);padding:var(--sp-2) var(--sp-6);background:#dce9f2;color:#223246;border-radius:3px;font-size:var(--text-sm);letter-spacing:.08em;text-decoration:none;font-weight:600}
+
+.kicker{font-size:var(--text-xs);letter-spacing:.2em;color:var(--accent);font-weight:600}
+.sec-title{font-family:var(--serif);font-size:var(--text-2xl);font-weight:600;line-height:1.4;margin:var(--sp-2) 0 var(--sp-8)}
+.block{padding:var(--sp-16) 0;border-top:1px solid var(--line-soft)}
+.block:first-child{border-top:0}
+.prose{font-size:var(--text-base);line-height:1.9;color:var(--ink);margin:0 0 var(--sp-6)}
+.prose strong{color:var(--ink);font-weight:600}
+.prose .term{color:var(--accent);font-weight:600}
+.prose .quote{font-family:var(--serif);font-style:italic;color:var(--ink)}
+.prose.opener{font-family:var(--serif);font-size:var(--text-md);color:var(--ink);line-height:1.85;background:var(--card-open);padding:var(--sp-4) var(--sp-5);border-left:3px solid var(--accent-line);margin-bottom:var(--sp-6)}
+
+.say{margin:var(--sp-4) 0 var(--sp-6);padding:var(--sp-2) var(--sp-5);background:var(--card);border-left:3px solid var(--line)}
+.say p{font-size:var(--text-sm);line-height:1.85;margin-bottom:0;padding:var(--sp-2) 0}
+.say .bad{border-bottom:1px dashed var(--line)}
+.say .lbl{display:inline-block;min-width:66px;font-size:var(--text-xs);font-weight:600;letter-spacing:.06em;margin-right:var(--sp-2)}
+.say .bad .lbl{color:var(--ink-faint)}
+.say .bad .txt{color:var(--ink-soft)}
+.say .good{margin:0 calc(-1 * var(--sp-5));padding:var(--sp-3) var(--sp-5);background:var(--card-good);border-left:3px solid var(--accent)}
+.say .good .lbl{color:var(--accent)}
+.say .good .txt{color:var(--ink)}
+
+.tab{width:100%;border-collapse:collapse;font-size:var(--text-sm);margin:var(--sp-2) 0 var(--sp-6)}
+.tab th,.tab td{text-align:left;padding:var(--sp-3) var(--sp-2);border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.8}
+.tab th{color:var(--ink);font-weight:600;font-size:var(--text-xs);letter-spacing:.04em;background:var(--card)}
+.tab td{color:var(--ink-soft)}
+.tab tr:nth-child(even) td{background:var(--card-open)}
+.tab td b{color:var(--ink);font-weight:600}
+
+.chapter{padding:var(--sp-20) 0 var(--sp-2)}
+.chapter .num{font-family:var(--serif);font-size:76px;line-height:1;color:var(--accent);letter-spacing:-.02em}
+.chapter h2{font-family:var(--serif);font-size:var(--text-3xl);font-weight:600;line-height:1.35;margin:var(--sp-1) 0 var(--sp-3)}
+.chapter .lead{font-family:var(--serif);font-size:var(--text-md);color:var(--ink-soft);max-width:680px;margin-bottom:var(--sp-5)}
+.chapter .outline{padding:var(--sp-4) var(--sp-5);background:var(--card);border-left:2px solid var(--accent-line);font-size:var(--text-sm);color:var(--ink-faint);line-height:1.85}
+.chapter .outline b{color:var(--ink-soft);font-weight:600}
+.turn{margin:var(--sp-16) 0 0;padding-top:var(--sp-2)}
+.turn h3{font-family:var(--serif);font-size:var(--text-xl);font-weight:600;color:var(--ink);margin-bottom:var(--sp-4);padding-bottom:var(--sp-3);border-bottom:1px solid var(--line)}
+.subhead{font-family:var(--serif);font-size:var(--text-md);font-weight:600;color:var(--ink);margin:var(--sp-8) 0 var(--sp-3);padding-left:var(--sp-3);border-left:2px solid var(--accent-line)}
+.points{list-style:none;margin:0 0 var(--sp-6);padding:0}
+.points li{position:relative;padding-left:var(--sp-5);margin-bottom:var(--sp-2);font-size:var(--text-sm);line-height:1.9;color:var(--ink-soft)}
+.points li:before{content:"";position:absolute;left:1px;top:13px;width:8px;height:1px;background:var(--accent-line)}
+.points li b{color:var(--ink);font-weight:600}
+.fig{margin:var(--sp-10) 0 var(--sp-2);text-align:center;background:var(--card-open);padding:var(--sp-5) var(--sp-5) var(--sp-3);border:1px solid var(--line-soft)}
+.fig svg{width:100%;height:auto;max-width:720px}
+.fig figcaption{font-size:var(--text-xs);color:var(--ink-faint);letter-spacing:.06em;margin-top:var(--sp-3)}
+.endnote{padding:var(--sp-16) 0 var(--sp-20);text-align:center;border-top:1px solid var(--line-soft);margin-top:var(--sp-16)}
+.endnote p{font-size:var(--text-sm);color:var(--ink-faint);line-height:2}
+
+.pager{display:flex;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-6) var(--sp-18) var(--sp-10);border-top:1px solid var(--line);font-size:var(--text-sm);letter-spacing:.04em}
+.pager a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.pager a:hover{color:var(--accent);border-bottom-color:var(--accent-line)}
+.pager .spacer{flex:1}
+footer.foot{border-top:1px solid var(--line);padding:var(--sp-5) var(--sp-18);font-size:var(--text-xs);color:var(--ink-faint);display:flex;justify-content:space-between;letter-spacing:.05em;flex-wrap:wrap;gap:var(--sp-2)}
+
+@media(max-width:680px){.pad{padding:0 var(--sp-6)}.masthead-in{padding:var(--sp-3) var(--sp-6)}.masthead nav{gap:var(--sp-3);font-size:var(--text-xs)}.cover{padding:var(--sp-16) var(--sp-6)}.pager,footer.foot{padding-left:var(--sp-6);padding-right:var(--sp-6)}}
+@media print{
+  :root{--paper:#e2d5d2;--sheet:#f1e9e7;--ink:#3d3334;--ink-soft:#52454a;--ink-faint:#756264;--accent:#895c5e;--accent-line:#bfa6a6;--line:#c9b8b5;--line-soft:#e3d6d3;--card:#faf2f0;--card-good:#e8d6d3;--card-open:#f6eae8}
+  body{background:var(--paper)}.cover{background:#1a2634}.sheet{box-shadow:none;max-width:none}.masthead{position:static}.masthead nav{display:none}
+  .block,.turn{break-inside:avoid}
+}
+
+.masthead nav .sep{color:var(--line);font-weight:400}
+.masthead nav a{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="brand">情商课 <span>·</span> 自洽指南</div>
+    <nav><a href="index.html">封面</a><a href="read-first.html" class="cur">读前须知</a><a href="foreword.html">前言</a><span class="sep">│</span><a href="chapter-01.html">01</a><a href="chapter-02.html">02</a><a href="chapter-03.html">03</a><a href="chapter-04.html">04</a><a href="chapter-05.html">05</a><a href="chapter-06.html">06</a><a href="chapter-07.html">07</a><a href="chapter-08.html">08</a><a href="chapter-09.html">09</a><a href="chapter-10.html">10</a><a href="chapter-11.html">11</a><a href="chapter-12.html">12</a><span class="sep">│</span><a href="chapter-13.html">13</a><a href="chapter-14.html">14</a><a href="appendix.html">附录</a></nav>
+  </div>
+</header>
+<div class="sheet">
+<section class="block" id="read">
+  <div class="pad">
+    <div class="kicker">读前须知</div>
+    <h2 class="sec-title">开始之前要认得的几件事</h2>
+
+    <p class="prose opener">这本书按大学选修课原有的十四章写成。书里反复出场的人物、他们之间的关系、案例的读法，以及学理的来路，都集中放在这一页。</p>
+
+    <div class="turn">
+      <h3>反复出场的人</h3>
+      <p class="prose">主人公借用漫威角色作人格代号，读者看到代号就知道他的脾气。社会上只出现一次的人物直接用身份称呼，三姑就是三姑，迷路的人就是迷路的人，套上代号反而失真。警校只是把规矩和血性这对矛盾放得最集中的一处舞台，普通大学、社团和实习单位里同样存在，它不是本书的边界。</p>
+      <table class="tab">
+        <tr><th>代号</th><th>身份</th><th>他管什么</th></tr>
+        <tr><td><b>史蒂夫</b></td><td>主人公</td><td>理想主义、仗义、有脾气；最大的坎是把“对”看得比“接得住”更重</td></tr>
+        <tr><td><b>托尔</b></td><td>舍友</td><td>直来直去，把冒犯当真诚</td></tr>
+        <tr><td><b>彼得</b></td><td>同学</td><td>什么都答应，忙到崩溃</td></tr>
+        <tr><td><b>娜塔莎</b></td><td>高年级</td><td>看透不说透，关键处递一句话</td></tr>
+        <tr><td><b>奇异博士</b></td><td>老师</td><td>严格但讲理，肯点不哄</td></tr>
+        <tr><td><b>弗瑞</b></td><td>学校领导</td><td>讲程序、不解释，教向上说话的分寸</td></tr>
+        <tr><td><b>托尼</b></td><td>以后的领导</td><td>当年跟你辩的人，现在你得听他的</td></tr>
+      </table>
+      <p class="prose">史蒂夫的固定毛病贯穿全书。他心里想的是“这事不对，我得说”，到了嘴边就成了当众一句“这样不行”。十四章写下来，他一次次学着把想说的话变成说得出口、对方也接得住的话。他怕听的三个字是“你不懂”，一听见就上头；他有个不给人看的本子，专记当天哪句不该说，第二天照犯。</p>
+    </div>
+
+    <div class="turn">
+      <h3>七类关系，四组处境</h3>
+      <p class="prose">同一句话用在不同人身上，后果会很不一样。在同学之间直说算坦诚，对领导直说成了冒犯，对父母直说叫顶嘴，对陌生人直说可能惹祸。书里每条方法都写明对谁能用、对谁得换个说法。七类关系按亲疏和权力两条轴归成四组。</p>
+      <figure class="fig">
+        <svg viewBox="0 0 720 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="七类关系按亲疏与权力两轴分成四组">
+          <line x1="66" y1="322" x2="690" y2="322" stroke="#c0a5aa" stroke-width="1.4"/>
+          <line x1="66" y1="322" x2="66" y2="34" stroke="#c0a5aa" stroke-width="1.4"/>
+          <text x="690" y="344" text-anchor="end" font-family="sans-serif" font-size="12" fill="#6b5d5f">关系越亲近 →</text>
+          <text x="58" y="30" text-anchor="end" font-family="sans-serif" font-size="12" fill="#6b5d5f">权力越高</text>
+          <g font-family="sans-serif">
+            <rect x="80" y="44" width="286" height="122" rx="4" fill="#fcf7f5" stroke="#cbb9b7"/>
+            <text x="96" y="68" font-size="13" fill="#85535e" font-weight="600">权力在上 · 关系较远</text>
+            <text x="96" y="92" font-size="14" fill="#332d2e" font-weight="600">老师 · 领导</text>
+            <text x="96" y="116" font-size="11.5" fill="#4b4143">有话不敢说，说了怕被记</text>
+            <text x="96" y="137" font-size="11.5" fill="#4b4143">难在非理性要求、该不该出头</text>
+            <rect x="382" y="44" width="286" height="122" rx="4" fill="#fcf7f5" stroke="#cbb9b7"/>
+            <text x="398" y="68" font-size="13" fill="#85535e" font-weight="600">权力在上 · 关系最近</text>
+            <text x="398" y="92" font-size="14" fill="#332d2e" font-weight="600">父母</text>
+            <text x="398" y="116" font-size="11.5" fill="#4b4143">关心和越界缠在一起</text>
+            <text x="398" y="137" font-size="11.5" fill="#4b4143">纯讲道理一定输</text>
+            <rect x="80" y="184" width="286" height="122" rx="4" fill="#f5ecea" stroke="#cbb9b7"/>
+            <text x="96" y="208" font-size="13" fill="#85535e" font-weight="600">没有关系基础</text>
+            <text x="96" y="232" font-size="14" fill="#332d2e" font-weight="600">陌生人</text>
+            <text x="96" y="256" font-size="11.5" fill="#4b4143">难在判断帮不帮、帮到哪</text>
+            <text x="96" y="277" font-size="11.5" fill="#4b4143">直说可能惹祸</text>
+            <rect x="382" y="184" width="286" height="122" rx="4" fill="#f5ecea" stroke="#cbb9b7"/>
+            <text x="398" y="208" font-size="13" fill="#85535e" font-weight="600">平辈 · 靠得近</text>
+            <text x="398" y="232" font-size="14" fill="#332d2e" font-weight="600">同学 · 朋友 · 熟人</text>
+            <text x="398" y="256" font-size="11.5" fill="#4b4143">直说叫坦诚，合作有分工</text>
+            <text x="398" y="277" font-size="11.5" fill="#4b4143">熟人不掏心，面子架住你</text>
+          </g>
+        </svg>
+        <figcaption>位置不同，同一句话的后果也不同。</figcaption>
+      </figure>
+      <p class="prose">领导的非理性要求和该不该出头，是史蒂夫反复撞上的一堵墙。这个具体问题在第八章完整讲一次，给出出头前的三问尺子；第四章讲它情绪上的表现，第七章用触龙说赵太后给出解法，第十一章从礼和不争的角度回看。其余各章只在情境相同时回指一句，不重复展开。</p>
+    </div>
+
+    <div class="turn">
+      <h3>案例怎么读</h3>
+      <p class="prose">每章的案例都按同样的次序写：先摆场景，交代时间、地点、人物、动作和原话；再看错在哪里；然后换一种说法，看事情有什么不同；最后点出这一场要说明的规律。道理从案例里长出来，不先贴一段原理再举例。读者可以先看人物开口，自己判断问题出在哪，再往下核对。</p>
+      <p class="prose">每个案例都并排列出两种说法。一种是把事办砸的原话，一种是换了说法之后的说法。两者放在一处，差在哪里一目了然。书里不把话术当灵丹，话能不能管用，取决于说话的人有没有看清对面那个人。</p>
+    </div>
+
+    <div class="turn">
+      <h3>学理从哪来</h3>
+      <p class="prose">这本书要当学术读物站住，讲道理就得有出处。心理学讨论情绪的分类、调节与自我认知，是社会意识与自我觉察两章的骨架；社会心理学与社会学讨论角色、权力距离和人情面子，是知人、待人两章的骨架；传播学讨论倾听与反馈、话的三层；本土思想里有儒家的忠恕与礼、道家的不争、墨家的兼爱、孟子的四端；非暴力沟通把观察、感受、需要、请求分成四步，作为贯穿多章的操作框架，用一次讲清，各处回指。古代案例标明原文出处，节目里的金句标明真实说话人，归属不确定的一概不冒认。热点例子随用随查，不写死在书里。</p>
+    </div>
+
+    <div class="turn">
+      <h3>按眼前的事查</h3>
+      <p class="prose">读到某处卡住时，可以先在这张表里找到对应的位置，再翻到那一章看具体的来龙去脉。</p>
+      <table class="tab">
+        <tr><th>眼前的事</th><th>面对的是谁</th><th>先做这一步</th><th>翻哪一章</th></tr>
+        <tr><td>说不清自己怎么了</td><td>自己</td><td>把难受改写成具体需求</td><td>第 1 至 3 章</td></tr>
+        <tr><td>气到手抖、当场硬顶</td><td>自己</td><td>情绪最高时不做决定</td><td>第 4 章</td></tr>
+        <tr><td>定计划执行不下去</td><td>自己</td><td>把“提升自己”换成一个具体动作</td><td>第 5 章</td></tr>
+        <tr><td>挂科、竞赛失利、实习被拒</td><td>自己</td><td>先安顿身体，再处理事情</td><td>第 6 章</td></tr>
+        <tr><td>被批评、被问、被催</td><td>老师 / 领导 / 父母</td><td>先问清对方要什么结果</td><td>第 7、8 章</td></tr>
+        <tr><td>宿舍作息、小组作业</td><td>同学 / 朋友</td><td>先说事实，不先定性</td><td>第 8 章</td></tr>
+        <tr><td>被抢功、被推活、想拒绝</td><td>熟人 / 权威者</td><td>拒绝事，不否定人</td><td>第 8 章</td></tr>
+        <tr><td>非理性要求、要不要出头</td><td>领导</td><td>过一遍三问尺子</td><td>第 8 章</td></tr>
+        <tr><td>对方话里不对劲、被绕住</td><td>任何人</td><td>复述原话，再看推论跳了哪一步</td><td>第 8 章逻辑专节</td></tr>
+        <tr><td>分手、纠缠、被控制</td><td>亲密关系</td><td>说需求，不说指责</td><td>第 9 章</td></tr>
+        <tr><td>什么都做得不错却总觉得不够</td><td>自己</td><td>把“我是不是不行”换成“这件事我要什么结果”</td><td>第 10 章</td></tr>
+        <tr><td>饭桌上被比较、被人用话术对付</td><td>熟人 / 陌生人</td><td>关系里先站住一个自己</td><td>第 11 章</td></tr>
+      </table>
+      <p class="prose">还有一张更小的急救卡，留给气到手抖的时刻：先闭嘴，喝一口水，把想发的消息存进草稿箱；等手不抖了，再决定要不要发、发给谁、改成什么话。这三件事写在第 4 章里，那里说明了为什么气头上不适合做任何决定。</p>
+    </div>
+  </div>
+</section>
+<div class="pager"><a href="index.html">← 封面</a><a href="foreword.html">前言 →</a></div>
+<footer class="foot">
+  <span>情商课 · 自洽指南</span>
+  <span>读前须知</span>
+</footer>
+</div>
+</body>
+</html>

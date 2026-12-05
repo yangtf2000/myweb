@@ -38,6 +38,7 @@
     'chem':         S + '<path d="M20 8 H28"/><path d="M22 8 V18 L13 33 A4 4 0 0 0 16.5 39 H31.5 A4 4 0 0 0 35 33 L26 18 V8"/><path d="M17.5 27 H30.5" opacity=".6"/><circle cx="23" cy="33.5" r="1.1"/><circle cx="28" cy="35.5" r=".9" opacity=".7"/>' + E,
     'daxue':        S + '<path d="M9 36 H17 V30 H25 V24 H33 V18 H39"/><path d="M9 36 V41 H41"/><path d="M17 30 H25"/><path d="M25 24 H33"/><path d="M33 18 H39" opacity=".6"/>' + E,
     'modern-art':   S + '<rect x="10" y="10" width="28" height="24" rx="2"/><path d="M10 31 L18 23 L24 29 L31 21 L38 27"/><circle cx="30" cy="17" r="2.2"/><path d="M14 40 H34" opacity=".45"/>' + E,
+    'eq':           S + '<circle cx="13" cy="18" r="4"/><path d="M7 36 C7 28 19 28 19 36"/><circle cx="35" cy="18" r="4"/><path d="M29 36 C29 28 41 28 41 36"/><path d="M19 24 H29" opacity=".6"/><path d="M19 30 H29" opacity=".4"/>' + E,
     '_fallback':     S + '<circle cx="24" cy="24" r="6"/>' + E
   };
 

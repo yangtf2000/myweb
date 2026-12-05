@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情商课 · 自洽指南 — 第 5 章</title>
+<style>
+:root{
+  /* 藕荷米配色：正文色/辅助色按 WCAG 4.5:1 加深 */
+  --paper:#e9e0dd;
+  --sheet:#f7f1ef;
+  --ink:#332d2e;
+  --ink-soft:#4b4143;
+  --ink-faint:#6b5d5f;
+  --accent:#85535e;
+  --accent-line:#c0a5aa;
+  --line:#cbb9b7;
+  --line-soft:#e7dcda;
+  --card:#fcf7f5;
+  --card-good:#efe1de;
+  --card-open:#f5ecea;
+  /* 字号阶梯：约 1.25 比例，收拢原先散落的字号 */
+  --text-xs:12px;
+  --text-sm:14px;
+  --text-base:16px;
+  --text-md:18px;
+  --text-lg:20px;
+  --text-xl:24px;
+  --text-2xl:30px;
+  --text-3xl:36px;
+  /* 间距：4px 网格 */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px;
+  --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px;
+  --sp-16:64px; --sp-18:72px; --sp-20:80px;
+  --serif:Georgia,"Songti SC","STSong","SimSun",serif;
+  --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--text-base);line-height:1.85;-webkit-font-smoothing:antialiased}
+.sheet{max-width:920px;margin:0 auto;background:var(--sheet);box-shadow:0 1px 3px rgba(61,51,52,.10),0 14px 44px rgba(61,51,52,.14)}
+.pad{padding:0 var(--sp-18)}
+.masthead{position:sticky;top:0;z-index:20;background:rgba(226,213,210,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.masthead-in{max-width:920px;margin:0 auto;padding:var(--sp-3) var(--sp-18);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);flex-wrap:wrap}
+.masthead .brand{font-family:var(--serif);font-size:var(--text-sm);letter-spacing:.04em;font-weight:600}
+.masthead .brand span{color:var(--accent)}
+.masthead nav{display:flex;gap:var(--sp-5);font-size:var(--text-xs);letter-spacing:.06em;flex-wrap:wrap}
+.masthead nav a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.masthead nav a:hover{color:var(--accent);border-bottom-color:var(--accent-line)}
+.masthead nav a.cur{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+
+.cover{position:relative;overflow:hidden;padding:var(--sp-20) var(--sp-18);text-align:center;background:#1a2634}
+
+
+.cover-inner{position:relative;z-index:1}
+.cover .kicker{font-size:var(--text-xs);letter-spacing:.28em;color:#bcd3e8}
+.cover h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,62px);line-height:1.22;margin:var(--sp-6) 0 var(--sp-3);letter-spacing:.02em;color:#f4f8fb}
+.cover h1 em{font-style:normal;color:#d8e7f3}
+.cover .dek{font-family:var(--serif);font-size:var(--text-lg);color:#dbe7f0;letter-spacing:.05em}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#8fb4d4,transparent);margin:var(--sp-10) 0}
+.cover .oneline{font-size:var(--text-base);color:#e2edf4;max-width:520px;margin:0 auto}
+.cover .meta{margin-top:var(--sp-12);font-size:var(--text-xs);color:#b9cada;letter-spacing:.08em;line-height:2}
+.cover .sample-tag{display:inline-block;margin-top:var(--sp-6);padding:var(--sp-1) var(--sp-3);border:1px solid #7f9cb4;border-radius:20px;font-size:var(--text-xs);letter-spacing:.12em;color:#cfe0ed}
+.cover .enter{display:inline-block;margin-top:var(--sp-8);padding:var(--sp-2) var(--sp-6);background:#dce9f2;color:#223246;border-radius:3px;font-size:var(--text-sm);letter-spacing:.08em;text-decoration:none;font-weight:600}
+
+.kicker{font-size:var(--text-xs);letter-spacing:.2em;color:var(--accent);font-weight:600}
+.sec-title{font-family:var(--serif);font-size:var(--text-2xl);font-weight:600;line-height:1.4;margin:var(--sp-2) 0 var(--sp-8)}
+.block{padding:var(--sp-16) 0;border-top:1px solid var(--line-soft)}
+.block:first-child{border-top:0}
+.prose{font-size:var(--text-base);line-height:1.9;color:var(--ink);margin:0 0 var(--sp-6)}
+.prose strong{color:var(--ink);font-weight:600}
+.prose .term{color:var(--accent);font-weight:600}
+.prose .quote{font-family:var(--serif);font-style:italic;color:var(--ink)}
+.prose.opener{font-family:var(--serif);font-size:var(--text-md);color:var(--ink);line-height:1.85;background:var(--card-open);padding:var(--sp-4) var(--sp-5);border-left:3px solid var(--accent-line);margin-bottom:var(--sp-6)}
+
+.say{margin:var(--sp-4) 0 var(--sp-6);padding:var(--sp-2) var(--sp-5);background:var(--card);border-left:3px solid var(--line)}
+.say p{font-size:var(--text-sm);line-height:1.85;margin-bottom:0;padding:var(--sp-2) 0}
+.say .bad{border-bottom:1px dashed var(--line)}
+.say .lbl{display:inline-block;min-width:66px;font-size:var(--text-xs);font-weight:600;letter-spacing:.06em;margin-right:var(--sp-2)}
+.say .bad .lbl{color:var(--ink-faint)}
+.say .bad .txt{color:var(--ink-soft)}
+.say .good{margin:0 calc(-1 * var(--sp-5));padding:var(--sp-3) var(--sp-5);background:var(--card-good);border-left:3px solid var(--accent)}
+.say .good .lbl{color:var(--accent)}
+.say .good .txt{color:var(--ink)}
+
+.tab{width:100%;border-collapse:collapse;font-size:var(--text-sm);margin:var(--sp-2) 0 var(--sp-6)}
+.tab th,.tab td{text-align:left;padding:var(--sp-3) var(--sp-2);border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.8}
+.tab th{color:var(--ink);font-weight:600;font-size:var(--text-xs);letter-spacing:.04em;background:var(--card)}
+.tab td{color:var(--ink-soft)}
+.tab tr:nth-child(even) td{background:var(--card-open)}
+.tab td b{color:var(--ink);font-weight:600}
+
+.chapter{padding:var(--sp-20) 0 var(--sp-2)}
+.chapter .num{font-family:var(--serif);font-size:76px;line-height:1;color:var(--accent);letter-spacing:-.02em}
+.chapter h2{font-family:var(--serif);font-size:var(--text-3xl);font-weight:600;line-height:1.35;margin:var(--sp-1) 0 var(--sp-3)}
+.chapter .lead{font-family:var(--serif);font-size:var(--text-md);color:var(--ink-soft);max-width:680px;margin-bottom:var(--sp-5)}
+.chapter .outline{padding:var(--sp-4) var(--sp-5);background:var(--card);border-left:2px solid var(--accent-line);font-size:var(--text-sm);color:var(--ink-faint);line-height:1.85}
+.chapter .outline b{color:var(--ink-soft);font-weight:600}
+.turn{margin:var(--sp-16) 0 0;padding-top:var(--sp-2)}
+.turn h3{font-family:var(--serif);font-size:var(--text-xl);font-weight:600;color:var(--ink);margin-bottom:var(--sp-4);padding-bottom:var(--sp-3);border-bottom:1px solid var(--line)}
+.subhead{font-family:var(--serif);font-size:var(--text-md);font-weight:600;color:var(--ink);margin:var(--sp-8) 0 var(--sp-3);padding-left:var(--sp-3);border-left:2px solid var(--accent-line)}
+.points{list-style:none;margin:0 0 var(--sp-6);padding:0}
+.points li{position:relative;padding-left:var(--sp-5);margin-bottom:var(--sp-2);font-size:var(--text-sm);line-height:1.9;color:var(--ink-soft)}
+.points li:before{content:"";position:absolute;left:1px;top:13px;width:8px;height:1px;background:var(--accent-line)}
+.points li b{color:var(--ink);font-weight:600}
+.fig{margin:var(--sp-10) 0 var(--sp-2);text-align:center;background:var(--card-open);padding:var(--sp-5) var(--sp-5) var(--sp-3);border:1px solid var(--line-soft)}
+.fig svg{width:100%;height:auto;max-width:720px}
+.fig figcaption{font-size:var(--text-xs);color:var(--ink-faint);letter-spacing:.06em;margin-top:var(--sp-3)}
+.endnote{padding:var(--sp-16) 0 var(--sp-20);text-align:center;border-top:1px solid var(--line-soft);margin-top:var(--sp-16)}
+.endnote p{font-size:var(--text-sm);color:var(--ink-faint);line-height:2}
+
+.pager{display:flex;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-6) var(--sp-18) var(--sp-10);border-top:1px solid var(--line);font-size:var(--text-sm);letter-spacing:.04em}
+.pager a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.pager a:hover{color:var(--accent);border-bottom-color:var(--accent-line)}
+.pager .spacer{flex:1}
+footer.foot{border-top:1px solid var(--line);padding:var(--sp-5) var(--sp-18);font-size:var(--text-xs);color:var(--ink-faint);display:flex;justify-content:space-between;letter-spacing:.05em;flex-wrap:wrap;gap:var(--sp-2)}
+
+@media(max-width:680px){.pad{padding:0 var(--sp-6)}.masthead-in{padding:var(--sp-3) var(--sp-6)}.masthead nav{gap:var(--sp-3);font-size:var(--text-xs)}.cover{padding:var(--sp-16) var(--sp-6)}.pager,footer.foot{padding-left:var(--sp-6);padding-right:var(--sp-6)}}
+@media print{
+  :root{--paper:#e2d5d2;--sheet:#f1e9e7;--ink:#3d3334;--ink-soft:#52454a;--ink-faint:#756264;--accent:#895c5e;--accent-line:#bfa6a6;--line:#c9b8b5;--line-soft:#e3d6d3;--card:#faf2f0;--card-good:#e8d6d3;--card-open:#f6eae8}
+  body{background:var(--paper)}.cover{background:#1a2634}.sheet{box-shadow:none;max-width:none}.masthead{position:static}.masthead nav{display:none}
+  .block,.turn{break-inside:avoid}
+}
+
+.masthead nav .sep{color:var(--line);font-weight:400}
+.masthead nav a{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="brand">情商课 <span>·</span> 自洽指南</div>
+    <nav><a href="index.html">封面</a><a href="read-first.html">读前须知</a><a href="foreword.html">前言</a><span class="sep">│</span><a href="chapter-01.html">01</a><a href="chapter-02.html">02</a><a href="chapter-03.html">03</a><a href="chapter-04.html">04</a><a href="chapter-05.html" class="cur">05</a><a href="chapter-06.html">06</a><a href="chapter-07.html">07</a><a href="chapter-08.html">08</a><a href="chapter-09.html">09</a><a href="chapter-10.html">10</a><a href="chapter-11.html">11</a><a href="chapter-12.html">12</a><span class="sep">│</span><a href="chapter-13.html">13</a><a href="chapter-14.html">14</a><a href="appendix.html">附录</a></nav>
+  </div>
+</header>
+<div class="sheet">
+<section class="chapter" id="ch5">
+  <div class="pad">
+    <div class="kicker">第五章</div>
+    <div class="num">05</div>
+    <h2>自助　神奇的自我暗示</h2>
+    <p class="lead">这一章要解决一件事：想让自己往前走，该对自己说什么话。</p>
+    <div class="outline"><b>本章学什么</b>　5.1 自我激励的内涵与作用 / 5.2 潜在的力量让你“无所不能” / 5.3 自助 寻找前进的助推器 / 5.4 自助 确立自己的人生目标 / 5.5 章节测验（课程原有，本书不设题，章末改为实操总结）</div>
+  </div>
+
+  <div class="pad">
+    <div class="turn">
+      <h3>贴在墙上的话，为什么没管用</h3>
+      <p class="prose opener">史蒂夫在书桌上方贴了一张纸，写着“变强”，下面列了五点四十起床、晨跑三公里、睡前读二十页的安排。头两天他照着做了，第三天早上下雨，他躺了几分钟，心想反正今天不算，翻了个身。那张纸还贴着，字没有褪色，他也不再看它。晚上他在本子上写“我怎么连这点都坚持不了”，写完把笔扔在桌上。</p>
+
+      <div class="subhead">场面一：贴在墙上的那张纸</div>
+      <p class="prose">史蒂夫把那张纸给托尔看，说这叫自我激励，写下来就能逼自己。托尔瞄了一眼：“你写'变强'，跟喊口号有什么两样。”史蒂夫当时没接话。第四天他起得更晚，看见那张纸只觉得心里发紧，反倒绕着走。</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“我一定要变强，我必须做到。”——话越重，第二天没做到时越觉得自己不行。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“今天五点四十起来，先把鞋穿好出门。”——一句当天能做完的话，才推得动人。</span></p>
+      </div>
+      <p class="prose">史蒂夫后来才明白，那张纸上的话没有错，问题在它太大、太远，也没有连到一个具体动作。“变强”是结果，结果不能靠一句话直接喊出来；能喊出来的是早上穿鞋出门这个动作。心理学讲的自我暗示，起作用的地方正在这里：反复对自己说的话会改变注意力和行动，但前提是我相信这句话，而且它指着一件今天做得了的事。</p>
+
+      <div class="subhead">场面二：等我再准备准备</div>
+      <p class="prose">系里开会征集意见，史蒂夫提前写了一条，是关于晚自习安排的想法。轮到他时，他摸了摸口袋里的纸，说“我还没想好，下次再说”。散会后娜塔莎在走廊叫他：“你那份东西写了三天了吧。”史蒂夫说：“我再提升提升，等准备充分了讲。”</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“等我准备好了再说，现在说不清楚。”——把开口的时间推给一个永远不会到的“够好”。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“我今天讲一条，就讲晚自习那件，讲不清的地方大家问。”——先开口，再在回应里补。</span></p>
+      </div>
+      <p class="prose">娜塔莎没有劝他胆大，只说了一句：“你不是在准备，你是在等一个不存在的日子。”史蒂夫回去翻本子，发现自己写“提升自己”写了十几页，没有一页写明提升到哪一步就可以开口。他把“提升自己”当成无限期的准备，其实是把开口这件事无限期往后推。这不是胆量问题，是目标没定——不知道说到什么程度算够，就永远觉得不够。</p>
+
+      <div class="subhead">场面三：两个层次的目标</div>
+      <p class="prose">下周还有一次小组讨论，史蒂夫去找奇异博士问怎么准备。他原以为会被教训一顿，奇异博士只问他两句：“你想让这件事落成什么样？还有，哪一件事你绝不能让它发生？”史蒂夫愣了一下，在纸上写了两行：我要把晚自习那条意见讲完，中间不自己先泄气；不能让有理的同学替我背锅，也不能当众把话说砸。</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“我要在讨论里表现好。”——“表现好”没有标准，做完也不知道成没成。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“我要把那条意见讲完；不能让明明有理的人替我背锅。”——一句话里既有要到的地方，也有不退的底线。</span></p>
+      </div>
+      <p class="prose">奇异博士看了那两行，说这样就够了。他解释说，目标有两层：一层是“我要什么”，指出往哪儿走；一层是“我不能让什么”，划出不能让步的地方。只有前一层，人容易在过程里不断降低标准；只有后一层，人又容易处处紧张。两层都在，话就有了分寸。</p>
+    </div>
+
+    <div class="turn">
+      <h3>暗示要落在动作上，目标要有两层</h3>
+      <p class="prose">自我暗示落到课程里，讲的是注意力的挪动。反复对自己说的话，会改变我把注意力放在哪儿；注意力放在哪儿，我就更容易看见对应的机会；看见机会之后，动作才跟上来。史蒂夫写“变强”的时候，注意力放在“我还不够强”上，于是每天早上都在评估自己，而不是穿鞋出门。改成“今天先把鞋穿好”，注意力就落到了一个当天能打勾的动作上。</p>
+      <p class="prose">目标那一层，靠的是两个方向的分工。“我要什么”给出趋近的方向，让人知道往哪儿使劲；“我不能让什么”给出回避的底线，让人知道什么时候该停。课程里讲自我激励的作用，讲的是它能把注意力从评价自己转到办事上；讲潜在的力量，讲的是一个人相信自己能做到时，愿意多试一次。但“无所不能”这四个字要打个折扣：暗示能调动的是行动，它替不了你把事做完。</p>
+      <figure class="fig">
+        <svg viewBox="0 0 720 196" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="目标的两层：我要什么指出方向，我不能让什么划出底线">
+          <text x="24" y="28" font-family="sans-serif" font-size="12" fill="#6b5d5f">目标有两层：我要什么，我不能让什么</text>
+          <g font-family="sans-serif">
+            <rect x="24" y="46" width="300" height="92" rx="4" fill="#fcf7f5" stroke="#cbb9b7"/>
+            <text x="40" y="72" font-size="14" fill="#85535e" font-weight="600">我要什么（趋近）</text>
+            <text x="40" y="98" font-size="12" fill="#4b4143">把这次发言讲完，中间不停</text>
+            <text x="40" y="120" font-size="11" fill="#6b5d5f">指出往哪儿走</text>
+            <rect x="396" y="46" width="300" height="92" rx="4" fill="#f5ecea" stroke="#c0a5aa"/>
+            <text x="412" y="72" font-size="14" fill="#85535e" font-weight="600">我不能让什么（底线）</text>
+            <text x="412" y="98" font-size="12" fill="#4b4143">不能让有理的人替我背锅</text>
+            <text x="412" y="120" font-size="11" fill="#6b5d5f">划出不能退的那一步</text>
+            <path d="M174 138 L300 152 M290 149 L300 152 L296 141" stroke="#c0a5aa" stroke-width="1.3" fill="none"/>
+            <path d="M546 138 L420 152 M430 149 L420 152 L424 141" stroke="#c0a5aa" stroke-width="1.3" fill="none"/>
+            <rect x="160" y="154" width="400" height="34" rx="4" fill="#fcf7f5" stroke="#cbb9b7"/>
+            <text x="360" y="176" text-anchor="middle" font-size="12" fill="#332d2e">合起来：我要把事实说清，不能让有理的人替我背锅。</text>
+          </g>
+        </svg>
+        <figcaption>目标写成两层，一句话里既有要到的地方，也有不退的底线。</figcaption>
+      </figure>
+      <p class="prose">这一段的学理来自心理学里的自我暗示与目标设定研究。有效的话要具体，也要可信。笼统的口号所以失灵，是因为它既指不到动作，又在不自觉地提醒你离目标还差多远。落到操作上，把想对自己说的话改写成今天能做完的一件事。</p>
+    </div>
+
+    <div class="turn">
+      <h3>立志与修身，复盘与审判</h3>
+      <p class="prose">儒家讲“立志”，《论语》里说孔子“吾十有五而志于学”，志立下来，后面的功夫才有方向；《大学》讲“修身齐家治国平天下”，修身是落到自己身上的那一层，是一天一天做的事。两句话合起来看，正好对上目标的两层：立志回答“我要什么”，修身回答“我今天做什么”。史蒂夫那张“变强”的纸只写了志，没写修身，所以贴了一周就成了墙纸。</p>
+      <p class="prose">现在常说的“复盘”，本来是把手做过的事重新过一遍，看哪一步能改。史蒂夫的本子有一阵写偏了，满页都是“我怎么又这样”，通篇在给自己定罪，没有一行写下一步。审判和复盘的分别很清楚：前者盯着人，越写越觉得自己不行；后者盯着事，写完知道下回改哪一句。他把那句“我怎么又这样”改成“'我说句实话'把人推远了，下次先问一句”，本子才重新有用。</p>
+    </div>
+
+    <div class="turn">
+      <h3>拿去用：先把话说出口</h3>
+      <p class="prose">认识自己是为了能开口。把自己打磨到无可挑剔才肯露面，那一步永远不会来。对着同学，把“我还没准备好”换成今天就能讲的一句；对着老师和领导，把“我想得还不成熟”换成“我有一条不成熟的建议，想先讲给您听”。对方接住之后，再补细节也来得及。</p>
+      <div class="say">
+        <p class="bad"><span class="lbl">坏的说法</span><span class="txt">“等我把自己提升好了，再来谈这件事。”——开口的日子被推给一个没有日期的将来。</span></p>
+        <p class="good"><span class="lbl">好的说法</span><span class="txt">“这件事我现在说一条，说完您再问我补。”——先让话落地，再在回应里修正。</span></p>
+      </div>
+    </div>
+
+    <div class="turn">
+      <h3>实操总结</h3>
+      <p class="prose opener">这一章的原则只有一条：把想对自己说的话，改成今天能做完的一件事，并且给它划一条不能退的线。下面四件事可以今天就动手。</p>
+      <ul class="points">
+        <li><b>定两层</b>　写下一个“我要”和一个“我不能让”，各不超过一行。</li>
+        <li><b>换句话</b>　把“我要变强”改成“今天先把鞋穿好出门”，贴回原处。</li>
+        <li><b>原话</b>　“这件事我现在说一条，说完您再问我补。”</li>
+        <li><b>练习</b>　这一周遇三次想说没说的话，当天说出口，晚上只在复盘本上写一行：哪句好使，下回改哪句。</li>
+      </ul>
+    </div>
+
+    <div class="endnote"><p>本章完。</p></div>
+  </div>
+</section>
+<div class="pager"><a href="chapter-04.html">← 04</a><a href="chapter-06.html">06 →</a></div>
+<footer class="foot">
+  <span>情商课 · 自洽指南</span>
+  <span>第 5 章</span>
+</footer>
+</div>
+</body>
+</html>
